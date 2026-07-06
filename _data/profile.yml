@@ -1,0 +1,75 @@
+primary_name: "Luís F. Gomes"
+secondary_name: ""
+navbar_name: "Luís F. Gomes"
+
+positions:
+- name: PhD Candidate, Software Engineering
+- name: Carnegie Mellon University & University of Porto
+
+email: "lfgomes@andrew.cmu.edu"
+cv_link: /assets/cv.pdf
+gscholar: ndwFploAAAAJ
+github: luisgomes24
+# twitter: your_twitter_id
+linkedin: luisgomes24
+
+short_bio_text_justify: false
+short_bio: >-
+  <p>
+    I am a PhD candidate in Software Engineering at <strong>Carnegie Mellon University</strong>
+    and the <strong>University of Porto</strong> (CMU Portugal dual degree), graduating in August 2026.
+    My research builds <strong>agentic LLM systems for software engineering</strong> — assistants that
+    turn sketches into code and code into visual documentation — together with the
+    <strong>evaluation methodology</strong> needed to measure whether they actually work.
+  </p>
+  <p>
+    My work spans agentic pipelines with self-review loops, LLM-as-judge metrics validated against
+    human evaluation, and controlled studies of how developers work with AI inside the IDE. I have
+    published at <strong>ICSE</strong> and <strong>ASE</strong>, the top venues in software engineering.
+  </p>
+  <p>
+    <strong>I am on the job market</strong>, seeking Research Scientist / Research Engineer roles in
+    AI for software engineering, agents, and reasoning. I am authorized to work in the US (F-1 OPT)
+    and the EU (Portuguese citizen).
+  </p>
+
+portrait_url: /assets/images/photos/portrait.jpg
+# portrait_caption: >-
+#   Optional caption.
+
+education:
+- name: Carnegie Mellon University
+  position: >-
+    School of Computer Science <br/>
+    Ph.D. in Software Engineering (CMU Portugal)
+  date: Aug. 2021 - Aug. 2026
+- name: University of Porto
+  position: >-
+    Ph.D. in Computer Science (CMU Portugal) <br/>
+    Dual Degree
+  date: Aug. 2021 - Aug. 2026
+- name: University of Minho
+  position: B.Sc. + M.Sc. in Computer Science (Intelligent Systems & Data Science)
+  date: Sep. 2015 - Aug. 2021
+
+experience:
+- name: Singapore Management University
+  position: Visiting PhD Researcher (with David Lo)
+  date: Jan. 2025 - Nov. 2025
+- name: Fashable
+  position: Affiliate AI Researcher (startup)
+  date: 2022 - 2025
+- name: Hubs
+  position: Data Science Intern, Amsterdam
+  date: 2021
+- name: Instituto Superior Técnico
+  position: Junior Software Engineer
+  date: 2020 - 2021
+
+awards:
+- name: CMU Portugal Fellowship
+  date: 2021 - 2026
+- name: Huawei Scholarship — Top Students in Portugal (top 1%)
+  date: 2023
+- name: FCT Research Fellowships (×2)
+  date: 2018 - 2021
