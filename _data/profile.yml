@@ -18,19 +18,29 @@ short_bio: >-
   <p>
     I am a PhD candidate in Software Engineering at <strong>Carnegie Mellon University</strong>
     and the <strong>University of Porto</strong> (CMU Portugal dual degree), graduating in August 2026.
-    My research builds <strong>agentic LLM systems for software engineering</strong> — assistants that
-    turn sketches into code and code into visual documentation — together with the
-    <strong>evaluation methodology</strong> needed to measure whether they actually work.
   </p>
   <p>
-    My work spans agentic pipelines with self-review loops, LLM-as-judge metrics validated against
-    human evaluation, and controlled studies of how developers work with AI inside the IDE. I have
-    published at <strong>ICSE</strong> and <strong>ASE</strong>, the top venues in software engineering.
+    The goal of my research is to make software development more accessible and trustworthy through
+    <strong>agentic LLM systems</strong>, paired with the <strong>evaluation methodology</strong>
+    needed to know whether they actually work. I work towards this goal across three threads:
   </p>
+  <ol>
+    <li>
+      <strong>Visual interfaces to code</strong> — agentic systems that turn hand-drawn sketches
+      into runnable code and code into visual documentation (SPLASH'23, ICSE'25);
+    </li>
+    <li>
+      <strong>Evaluation methodology</strong> — LLM-as-judge metrics validated against human
+      evaluation, and reference-free frameworks for scoring generated artifacts (ASE'26);
+    </li>
+    <li>
+      <strong>Developer studies</strong> — controlled experiments on how developers work with
+      AI assistants inside the IDE (ICSE'25).
+    </li>
+  </ol>
   <p>
-    <strong>I am on the job market</strong>, seeking Research Scientist / Research Engineer roles in
-    AI for software engineering, agents, and reasoning. I am authorized to work in the US (F-1 OPT)
-    and the EU (Portuguese citizen).
+    Open to <strong>Research Scientist / Research Engineer </strong> roles in
+    AI for software engineering, agents, and reasoning.
   </p>
 
 portrait_url: /assets/images/photos/portrait.jpg
@@ -39,30 +49,57 @@ portrait_url: /assets/images/photos/portrait.jpg
 
 education:
 - name: Carnegie Mellon University
+  logo: /assets/images/badges/cmu.png
   position: >-
     School of Computer Science <br/>
     Ph.D. in Software Engineering (CMU Portugal)
   date: Aug. 2021 - Aug. 2026
+  collaborators:
+  - name: Jonathan Aldrich
+    url: https://www.cs.cmu.edu/~aldrich/
+  - name: Vincent Hellendoorn
+    url: https://vhellendoorn.github.io/
 - name: University of Porto
+  logo: /assets/images/badges/uporto.png
   position: >-
     Ph.D. in Computer Science (CMU Portugal) <br/>
     Dual Degree
   date: Aug. 2021 - Aug. 2026
+  collaborators:
+  - name: Rui Abreu
+    url: https://rui-maranhao.github.io/
 - name: University of Minho
+  logo: /assets/images/badges/uminho.png
   position: B.Sc. + M.Sc. in Computer Science (Intelligent Systems & Data Science)
   date: Sep. 2015 - Aug. 2021
+  collaborators:
+  - name: César Analide
+    url: https://algoritmi.uminho.pt/user/cesar-analide-de-freitas-e-silva-da-costa-rodrigues/
+  - name: Elisabete Freitas
+    url: http://civil.uminho.pt/efreitas/
 
 experience:
 - name: Singapore Management University
-  position: Visiting PhD Researcher (with David Lo)
+  logo: /assets/images/badges/smu.png
+  position: Visiting PhD Researcher
   date: Jan. 2025 - Nov. 2025
+  collaborators:
+  - name: David Lo
+    url: http://www.mysmu.edu/faculty/davidlo/
+  - name: Xin Zhou
+    url: https://xin-zhou.info/
+  - name: Kisub Kim
+    url: https://kisubkim.com/
 - name: Fashable
+  logo: /assets/images/badges/fashable.png
   position: Affiliate AI Researcher (startup)
   date: 2022 - 2025
 - name: Hubs
+  logo: /assets/images/badges/hubs.png
   position: Data Science Intern, Amsterdam
   date: 2021
 - name: Instituto Superior Técnico
+  logo: /assets/images/badges/ist.png
   position: Junior Software Engineer
   date: 2020 - 2021
 
