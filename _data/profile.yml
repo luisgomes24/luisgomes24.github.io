@@ -20,22 +20,24 @@ short_bio: >-
     and the <strong>University of Porto</strong> (CMU Portugal dual degree), graduating in August 2026.
   </p>
   <p>
-    The goal of my research is to make software development more accessible and trustworthy through
-    <strong>agentic LLM systems</strong>, paired with the <strong>evaluation methodology</strong>
-    needed to know whether they actually work. I work towards this goal across three threads:
+    Developers naturally think and communicate in sketches, yet software is built purely through
+    text. My research makes sketches a first-class interface to code, across three big ideas:
   </p>
   <ol>
     <li>
-      <strong>Visual interfaces to code</strong> — agentic systems that turn hand-drawn sketches
-      into runnable code and code into visual documentation (SPLASH'23, ICSE'25);
+      <strong>Code generation from sketches</strong> — a Visual Code Assistant that turns
+      hand-drawn ML sketches into runnable notebooks
+      (<a href="/assets/papers/ml-sketches-icse25.pdf" target="_blank">ICSE'25</a>);
     </li>
     <li>
-      <strong>Evaluation methodology</strong> — LLM-as-judge metrics validated against human
-      evaluation, and reference-free frameworks for scoring generated artifacts (ASE'26);
+      <strong>Code explanation with sketches</strong> — agentic systems that generate visual
+      documentation from source code: VisDocSketcher
+      (<a href="/assets/papers/visdocsketcher.pdf" target="_blank">arXiv'25</a>) and JupyterDraw;
     </li>
     <li>
-      <strong>Developer studies</strong> — controlled experiments on how developers work with
-      AI assistants inside the IDE (ICSE'25).
+      <strong>Code–sketch co-evolution</strong> — Visual Loop, a development environment that
+      keeps code and sketches in bidirectional synchronization
+      (<a href="/assets/papers/visual-loop-forge26.pdf" target="_blank">FORGE'26</a>).
     </li>
   </ol>
   <p>
@@ -67,16 +69,11 @@ education:
   date: Aug. 2021 - Aug. 2026
   collaborators:
   - name: Rui Abreu
-    url: https://rui-maranhao.github.io/
+    url: https://ruimaranhao.com/
 - name: University of Minho
   logo: /assets/images/badges/uminho.png
   position: B.Sc. + M.Sc. in Computer Science (Intelligent Systems & Data Science)
   date: Sep. 2015 - Aug. 2021
-  collaborators:
-  - name: César Analide
-    url: https://algoritmi.uminho.pt/user/cesar-analide-de-freitas-e-silva-da-costa-rodrigues/
-  - name: Elisabete Freitas
-    url: http://civil.uminho.pt/efreitas/
 
 experience:
 - name: Singapore Management University
@@ -86,14 +83,6 @@ experience:
   collaborators:
   - name: David Lo
     url: http://www.mysmu.edu/faculty/davidlo/
-  - name: Xin Zhou
-    url: https://xin-zhou.info/
-  - name: Kisub Kim
-    url: https://kisubkim.com/
-- name: Fashable
-  logo: /assets/images/badges/fashable.png
-  position: Affiliate AI Researcher (startup)
-  date: 2022 - 2025
 - name: Hubs
   logo: /assets/images/badges/hubs.png
   position: Data Science Intern, Amsterdam

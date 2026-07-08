@@ -4,6 +4,7 @@ date:           2025-05-01 00:01:00 +0000
 selected:       true
 pub:            "International Conference on Software Engineering (ICSE)"
 pub_date:       "2025"
+core:           "A*"
 abstract: >-
   A VSCode assistant that turns hand-drawn ML workflow sketches into runnable Jupyter notebooks
   (79% structural accuracy, 49% reduction in coding), with a 19-participant developer study and an
@@ -13,6 +14,8 @@ authors:
   - Jonathan Aldrich
   - Rui Abreu
   - Vincent Hellendoorn
+cover: /assets/images/covers/ml-sketches-icse25.png
+paper_url: /assets/papers/ml-sketches-icse25.pdf
 links:
-  Code: https://github.com/luisgomes24
+  arXiv: https://arxiv.org/abs/2412.13386
 ---

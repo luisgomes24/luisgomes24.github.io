@@ -9,4 +9,8 @@ abstract: >-
   machine learning development.
 authors:
   - Luís F. Gomes
+cover: /assets/images/covers/visual-sketching-splash23.png
+paper_url: /assets/papers/visual-sketching-splash23.pdf
+links:
+  DOI: https://doi.org/10.1145/3618305.3623588
 ---

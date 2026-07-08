@@ -1,11 +1,9 @@
 ---
 title:          "VisDocSketcher: Towards Scalable Visual Documentation with Agentic Systems"
-date:           2026-01-15 00:01:00 +0000
+date:           2025-09-15 00:01:00 +0000
 selected:       true
-pub:            "International Conference on Software Engineering (ICSE)"
-pub_pre:        "Submitted to "
-pub_last:       ' <span class="badge badge-pill badge-publication badge-warning">Under Review</span>'
-pub_date:       "2026"
+pub:            "arXiv preprint"
+pub_date:       "2025"
 abstract: >-
   An agentic LLM system that generates high-level visual documentation from source code,
   paired with AutoSketchEval — a reference-free evaluation framework (inspired by autoencoder
@@ -16,6 +14,8 @@ authors:
   - Xin Zhou
   - David Lo
   - Rui Abreu
+cover: /assets/images/covers/visdocsketcher.png
+paper_url: /assets/papers/visdocsketcher.pdf
 links:
-  Code: https://github.com/luisgomes24
+  arXiv: https://arxiv.org/abs/2509.11942
 ---

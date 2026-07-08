@@ -1,4 +1,11 @@
 @charset "utf-8";
+
+:root {
+    --accent: #234e9d;
+    --accent-dark: #18376f;
+    --accent-soft: rgba(35, 78, 157, 0.08);
+}
+
 body {
     font-family: "Lato", sans-serif;
     font-weight: 400;
@@ -7,7 +14,74 @@ body {
 
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: "Fira Sans", sans-serif;
     font-weight: 700;
+}
+
+/* Identity: ink accent on warm paper */
+.bg-light {
+    background-color: #f6f4ee !important;
+}
+
+a {
+    color: var(--accent);
+}
+
+a:hover {
+    color: var(--accent-dark);
+}
+
+.navbar-brand {
+    font-weight: 800;
+}
+
+.navbar-brand::after {
+    content: ".";
+    color: var(--accent);
+}
+
+/* Section headers inside cards (Education, News, Selected Publications, ...) */
+.card h6 {
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    font-size: .8rem;
+    color: #495057;
+}
+
+.card h6 .fas,
+.card h6 .fab {
+    color: var(--accent);
+}
+
+/* Accent bar under page/card titles */
+.card .h3::after,
+h2[id^="year-"]::after {
+    content: "";
+    display: block;
+    width: 2.2rem;
+    height: .26rem;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-top: .4rem;
+}
+
+.nav-pills .nav-link {
+    color: var(--accent);
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--accent);
+}
+
+.figure-img {
+    border-radius: 0.8rem;
+}
+
+.badge-core {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(35, 78, 157, 0.3);
+    font-weight: 600;
 }
 
 .card {
