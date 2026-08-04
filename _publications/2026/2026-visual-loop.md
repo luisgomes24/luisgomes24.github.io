@@ -17,4 +17,6 @@ authors:
   - Rui Abreu
 cover: /assets/images/covers/visual-loop-forge26.png
 paper_url: /assets/papers/visual-loop-forge26.pdf
+links:
+  DOI: https://doi.org/10.1145/3793655.3793729
 ---

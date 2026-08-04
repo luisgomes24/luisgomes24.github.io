@@ -1,13 +1,15 @@
 ---
-title:          "An LLM-as-Judge Metric for Bridging the Gap with Human Evaluation in SE Tasks"
-date:           2026-01-10 00:01:00 +0000
+title:          "SE-Jury: An LLM-as-Ensemble-Judge Metric for Narrowing the Gap with Human Evaluation in SE"
+date:           2025-11-16 00:01:00 +0000
 selected:       true
 pub:            "International Conference on Automated Software Engineering (ASE)"
-pub_date:       "2026"
+pub_date:       "2025"
 core:           "A*"
 abstract: >-
-  A study of LLM-as-judge metrics for software engineering tasks, calibrated to bridge the gap
-  with human evaluation across a range of SE benchmarks.
+  SE-Jury is an LLM-as-ensemble-judge metric that combines five distinct evaluation strategies to
+  assess the functional correctness of generated software artifacts, with a dynamic team selection
+  mechanism that picks the optimal subset of evaluators — cutting LLM API costs by ~50% while
+  maintaining evaluation accuracy.
 authors:
   - Xin Zhou
   - Kisub Kim
@@ -15,6 +17,8 @@ authors:
   - Martin Weyssow
   - Luís F. Gomes
   - Guang Yang
+  - Kui Liu
+  - Xin Xia
   - David Lo
 cover: /assets/images/covers/llm-judge-ase26.png
 paper_url: /assets/papers/llm-judge-ase26.pdf

@@ -32,7 +32,9 @@ short_bio: >-
     <li>
       <strong>Code explanation with sketches</strong> — agentic systems that generate visual
       documentation from source code: VisDocSketcher
-      (<a href="/assets/papers/visdocsketcher.pdf" target="_blank">arXiv'25</a>) and JupyterDraw;
+      (<a href="/assets/papers/visdocsketcher.pdf" target="_blank">arXiv'25</a>) and JupyterDraw
+      (<a href="/assets/papers/jupyterdraw-preprint.pdf" target="_blank">preprint'26</a>), whose
+      diagrams help reviewers catch flaws in AI-generated code;
     </li>
     <li>
       <strong>Code–sketch co-evolution</strong> — Visual Loop, a development environment that
@@ -40,6 +42,14 @@ short_bio: >-
       (<a href="/assets/papers/visual-loop-forge26.pdf" target="_blank">FORGE'26</a>).
     </li>
   </ol>
+  <p>
+    Running through all three is the question of how to <strong>evaluate</strong> generated
+    artifacts at scale, from ensemble LLM-as-judge metrics calibrated against human raters
+    (<a href="/assets/papers/llm-judge-ase26.pdf" target="_blank">ASE'25</a>) to reference-free
+    scoring of diagrams with no ground truth
+    (<a href="/assets/papers/visdocsketcher.pdf" target="_blank">AutoSketchEval</a>).
+    <a href="/publications">See all publications <i class="fas fa-angle-double-right"></i></a>
+  </p>
   <p>
     Open to <strong>Research Scientist / Research Engineer </strong> roles in
     AI for software engineering, agents, and reasoning.
