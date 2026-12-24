@@ -1,0 +1,126 @@
+---
+layout: default
+title: Teaching
+permalink: /teaching/
+description: Courses taught by Luís F. Gomes at Carnegie Mellon and the University of Porto, with small demos of ideas from each.
+---
+<header class="page-head wrap">
+  <h1>Teaching</h1>
+  <p>Three courses at two universities, as a teaching assistant. For each one, here is an idea students meet in it, turned into something you can poke at. I made these demos for this page; they are not course material.</p>
+</header>
+
+<section class="course wrap" id="ml-in-production">
+  <h2>Machine Learning in Production</h2>
+  <p class="meta">17-745, Carnegie Mellon University. Spring 2026</p>
+  <p>How to build, ship and look after software that has a model inside. Topics include MLOps and continuous integration with Docker and Kafka, monitoring with Prometheus and Grafana, and agents, from LLM-as-a-judge to MCP security.</p>
+  <div class="demo" id="drift">
+    <h3>Would your monitoring notice?</h3>
+    <p>A film recommender slowly gets worse because its users are changing. Set the alert, then see when it wakes you up.</p>
+    <label for="limit">Alert when accuracy falls below <output>80</output>%</label>
+    <input type="range" id="limit" min="60" max="92" value="80">
+    <svg class="plot" viewBox="0 0 800 260" role="img" aria-label="Simulated model accuracy over 60 days with an alert line"></svg>
+    <p class="say" aria-live="polite"></p>
+    <p class="note">Simulated data. The model starts getting worse on day 25.</p>
+  </div>
+</section>
+
+<section class="course wrap" id="software-design">
+  <h2>Software Design and Testing</h2>
+  <p class="meta">FEUP, University of Porto. Fall 2024</p>
+  <p>Writing Java that other people can change without fear: SOLID principles, design patterns and software testing.</p>
+  <div class="demo" id="tests">
+    <h3>Which test finds the bug?</h3>
+    <p>Tickets are free for children under 12 and for people aged 65 or over. This method has two bugs. Pick the ages worth testing.</p>
+    <pre class="src" tabindex="0">boolean isFree(int age) {
+    return age &lt;= 12 || age &gt; 65;
+}</pre>
+    <div class="seg" role="group" aria-label="Ages to test"></div>
+    <p class="say" aria-live="polite">Each button runs one test.</p>
+  </div>
+</section>
+
+<section class="course wrap" id="operating-systems">
+  <h2>Operating Systems</h2>
+  <p class="meta">FEUP, University of Porto. Fall 2022 and Fall 2023</p>
+  <p>What happens underneath, in C: Unix system calls, processes, threads and synchronisation.</p>
+  <div class="demo" id="race">
+    <h3>Make two threads lose count</h3>
+    <p>Both threads add 1 to the same counter, so it should end at 2. You decide who runs next. Can you make it end at 1?</p>
+    <div class="threads">
+      <div><button type="button" data-run="0">Run thread A</button><ol></ol></div>
+      <div class="mem">counter<strong>0</strong></div>
+      <div><button type="button" data-run="1">Run thread B</button><ol></ol></div>
+    </div>
+    <p class="say" aria-live="polite"></p>
+    <div class="seg"><button type="button" data-again>Start over</button><button type="button" data-lock aria-pressed="false">Use a mutex</button></div>
+  </div>
+</section>
+
+<script>
+(() => { // Monitoring
+  const root = document.getElementById("drift"), svg = root.querySelector("svg"), input = root.querySelector("input");
+  const noise = (i) => Math.sin(i * 2.3) * 1.5 + Math.sin(i * 5.1 + 1) * 1.4;
+  const acc = Array.from({ length: 60 }, (_, d) => 88 + noise(d) - Math.max(0, d + 1 - 25) * 0.65);
+  const X = (d) => 50 + (d / 59) * 730, Y = (a) => 20 + ((95 - a) / 40) * 200;
+  function render() {
+    const lim = +input.value, day = acc.findIndex((a) => a < lim) + 1;
+    root.querySelector("output").textContent = lim;
+    svg.innerHTML = [60, 70, 80, 90].map((a) => `<path d="M50 ${Y(a)}H780" stroke="#dde4e8"/><text x="8" y="${Y(a) + 5}">${a}%</text>`).join("")
+      + [1, 20, 40, 60].map((d) => `<text x="${X(d - 1)}" y="250" text-anchor="middle">${d === 1 ? "Day 1" : d}</text>`).join("")
+      + `<polyline points="${acc.map((a, d) => X(d) + "," + Y(a)).join(" ")}" fill="none" stroke="#1f5fd0" stroke-width="2.5" stroke-linejoin="round"/>`
+      + `<path d="M50 ${Y(lim)}H780" stroke="#17191f" stroke-width="2" stroke-dasharray="7 6"/>`
+      + (day ? `<circle cx="${X(day - 1)}" cy="${Y(acc[day - 1])}" r="8" fill="#cf3a2e" stroke="#fff" stroke-width="2"/>` : "");
+    root.querySelector(".say").textContent = !day ? "It never fires. Your users find out before you do."
+      : day < 25 ? `It fires on day ${day}, when nothing is wrong. After a few of those, people stop looking.`
+      : `It fires on day ${day}, ${day - 25} days after the trouble started.`;
+  }
+  input.addEventListener("input", render);
+  render();
+})();
+(() => { // Boundary testing
+  const root = document.getElementById("tests"), seg = root.querySelector(".seg"), say = root.querySelector(".say"), hit = new Set();
+  const wants = (a) => a < 12 || a >= 65, does = (a) => a <= 12 || a > 65;
+  [5, 11, 12, 13, 40, 64, 65, 66, 80].forEach((a) => seg.insertAdjacentHTML("beforeend", `<button type="button" data-a="${a}">age ${a}</button>`));
+  seg.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const a = +b.dataset.a, ok = wants(a) === does(a), word = (x) => (x ? "free" : "paid");
+    b.textContent = `age ${a} ${ok ? "✓ pass" : "✗ fail"}`;
+    b.style.borderColor = ok ? "var(--green)" : "var(--red)";
+    if (!ok) hit.add(a);
+    say.textContent = ok ? `Passes: age ${a} should be ${word(wants(a))}, and it is. ${hit.size === 2 ? "You already have both bugs." : "This test tells you nothing about the bugs."}`
+      : `Fails: age ${a} should be ${word(wants(a))}, but the method says ${word(does(a))}. ${hit.size === 2 ? "That's both. Bugs like to sit right on the boundary." : "One more to find."}`;
+  });
+})();
+(() => { // Race condition
+  const root = document.getElementById("race"), lists = root.querySelectorAll("ol"), say = root.querySelector(".say"), runs = root.querySelectorAll("[data-run]"), lockBtn = root.querySelector("[data-lock]");
+  let mutex = false, s;
+  const ops = () => (mutex ? ["lock(&m)", "tmp = counter", "tmp = tmp + 1", "counter = tmp", "unlock(&m)"] : ["tmp = counter", "tmp = tmp + 1", "counter = tmp"]);
+  function draw(msg) {
+    const o = ops();
+    lists.forEach((l, t) => (l.innerHTML = o.map((x, i) => `<li class="${i === s.pc[t] ? (s.wait === t ? "wait" : "now") : ""}">${i < s.pc[t] ? "✓ " : ""}${x}</li>`).join("") + `<li>tmp is ${s.tmp[t] ?? "empty"}</li>`));
+    root.querySelector(".mem strong").textContent = s.counter;
+    runs.forEach((b, t) => (b.disabled = s.pc[t] >= o.length));
+    say.textContent = msg;
+  }
+  function reset() { s = { pc: [0, 0], tmp: [null, null], counter: 0, owner: null, wait: null }; draw(mutex ? "Now a thread has to hold the lock before it touches the counter. Try to break it." : "Each press runs one line."); }
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if ("again" in b.dataset) return reset();
+    if ("lock" in b.dataset) { mutex = !mutex; lockBtn.setAttribute("aria-pressed", mutex); return reset(); }
+    const t = +b.dataset.run, op = ops()[s.pc[t]], me = "AB"[t];
+    s.wait = null;
+    if (op.startsWith("lock") && s.owner !== null) { s.wait = t; return draw(`Thread ${me} has to wait. Thread ${"AB"[s.owner]} holds the lock.`); }
+    if (op.startsWith("lock")) s.owner = t;
+    else if (op.startsWith("unlock")) s.owner = null;
+    else if (op === "tmp = counter") s.tmp[t] = s.counter;
+    else if (op === "counter = tmp") s.counter = s.tmp[t];
+    else s.tmp[t]++;
+    s.pc[t]++;
+    const done = s.pc.every((p) => p >= ops().length);
+    draw(!done ? `Thread ${me} ran ${op}.` : s.counter === 1 ? "You lost an update. Both threads read 0 before either wrote. Now turn on the mutex." : mutex ? "It ends at 2, whatever order you choose." : "It ends at 2. This time. Try letting both threads read before either one writes.");
+  });
+  reset();
+})();
+</script>

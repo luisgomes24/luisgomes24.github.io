@@ -1,0 +1,19 @@
+---
+layout: default
+title: Research
+permalink: /research/
+description: Papers by Luís F. Gomes on sketches, code and AI, each with an interactive page.
+---
+<header class="page-head wrap">
+  <h1>Research</h1>
+  <p>Seven papers, grouped by the question they answer. Open one to try the idea and see what we found.</p>
+</header>
+<div class="wrap">
+{% for d in site.data.directions %}
+  <section class="group">
+    <h2>{{ d.name }}</h2>
+    <p>{{ d.text }}</p>
+    <div class="rows">{% assign pubs = site.publications | where: "direction", d.id | sort: "date" | reverse %}{% for p in pubs %}{% include row.html p=p %}{% endfor %}</div>
+  </section>
+{% endfor %}
+</div>

@@ -1,5 +1,8 @@
-pages:
-- name: Home
-  url: /
-- name: Publications
-  url: /publications
+- name: Research
+  url: /research/
+- name: Teaching
+  url: /teaching/
+- name: Experience
+  url: /#experience
+- name: CV
+  url: /assets/cv.pdf

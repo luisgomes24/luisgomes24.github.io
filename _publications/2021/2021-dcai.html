@@ -1,0 +1,103 @@
+---
+title:          "Distress Detection in Road Pavements Using Neural Networks"
+date:           2021-06-01 00:01:00 +0000
+selected:       false
+pub:            "International Conference on Distributed Computing and Artificial Intelligence (DCAI)"
+pub_date:       "2021"
+authors:
+  - Luís F. Gomes
+  - César Analide
+  - Elisabete Freitas
+paper_url: /assets/papers/pavement-dcai21.pdf
+links:
+  DOI: https://doi.org/10.1007/978-3-030-86887-1_14
+short:          "Finding cracks in roads"
+permalink:      /research/road-distress/
+direction:      earlier
+venue:          "DCAI 2021"
+image:          /assets/images/figures/road-crack-2.webp
+finding: >-
+  A network that has only seen good road can spot damaged road, because it fails to redraw it.
+---
+
+<section class="sec wrap">
+  <h2>Find the crack</h2>
+  <p>Damaged road is usually darker than the asphalt around it. Before any neural network sees a photo, we blur it to hide the texture and turn the darkest areas black. Move the slider to set how dark is too dark.</p>
+  <div class="demo" id="roads">
+    <label for="dark">Mark as black anything darker than <output>25</output>%</label>
+    <input type="range" id="dark" min="15" max="70" value="25">
+    <div class="roads"></div>
+    <p class="say" aria-live="polite"></p>
+    <p class="note">This runs on real photos from the paper, in your browser. It uses a plain blur where the paper used a bilateral filter. Photos: Asphalt Crack Dataset, Balaji et al., 2019.</p>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>Teach it only what good road looks like</h2>
+  <p>A brightness limit alone is fooled by shade, as you may have noticed. So we trained autoencoders, networks that squeeze an image down and draw it again, on good road only. Show one a crack and it redraws it badly. The size of that mistake is the alarm.</p>
+  <p>It also means you can start without photos of every kind of damage, which are slow and expensive to label.</p>
+  <div class="scroll" style="margin-top:2rem"><table>
+    <thead><tr><th>Model</th><th>Alarm level set using</th><th class="n">Accuracy</th><th class="n">Precision</th><th class="n">Recall</th></tr></thead>
+    <tbody>
+      <tr><td>Image classifier</td><td>Labelled photos</td><td class="n">0.91</td><td class="n">0.97</td><td class="n">0.85</td></tr>
+      <tr><td>Autoencoder</td><td>Labelled photos</td><td class="n">0.94</td><td class="n">0.94</td><td class="n">0.94</td></tr>
+      <tr><td>Autoencoder</td><td>Good road only</td><td class="n">0.81</td><td class="n">1.00</td><td class="n">0.62</td></tr>
+      <tr><td>Variational autoencoder</td><td>Labelled photos</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr>
+      <tr><td>Variational autoencoder</td><td>Good road only</td><td class="n">0.72</td><td class="n">1.00</td><td class="n">0.44</td></tr>
+    </tbody>
+  </table></div>
+  <p style="margin-top:1.4rem">The perfect score comes from a small test set: 20% of a dataset of 400 photos. With no labelled damage, the autoencoder never raised a false alarm, but it missed more than a third of the cracks.</p>
+  <p>The same idea came back years later. <a href="/research/visdocsketcher/">VisDocSketcher</a> grades a drawing by how well the code can be rebuilt from it.</p>
+</section>
+
+<script>
+(() => {
+  const N = 240, root = document.getElementById("roads"), input = root.querySelector("input"), box = root.querySelector(".roads"), say = root.querySelector(".say");
+  const photos = [["road-good-1", "Good"], ["road-good-2", "Good"], ["road-crack-1", "Cracked"], ["road-crack-2", "Cracked"]].map(([f, truth], i) => {
+    box.insertAdjacentHTML("beforeend", `<div><canvas width="${N}" height="${N}" role="img" aria-label="Road photo ${i + 1}, ${truth.toLowerCase()}"></canvas><p><strong>${truth} road</strong><span></span></p></div>`);
+    return { f, el: box.lastElementChild };
+  });
+  const blur = (g, r) => { // box blur, rows then columns
+    for (const [step, line] of [[1, N], [N, 1]]) {
+      const o = new Float32Array(g.length);
+      for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) {
+        let s = 0, c = 0;
+        for (let k = Math.max(0, b - r); k <= Math.min(N - 1, b + r); k++) (s += g[a * line + k * step]), c++;
+        o[a * line + b * step] = s / c;
+      }
+      g = o;
+    }
+    return g;
+  };
+  function render() {
+    const limit = input.value / 100;
+    root.querySelector("output").textContent = input.value;
+    const share = photos.map((p) => {
+      if (!p.grey) return 0;
+      const ctx = p.el.querySelector("canvas").getContext("2d"), img = ctx.createImageData(N, N);
+      let dark = 0;
+      p.grey.forEach((v, i) => { const x = v < limit ? (dark++, 0) : v * 255; img.data.set([x, x, x, 255], i * 4); });
+      ctx.putImageData(img, 0, 0);
+      const s = Math.round((dark / p.grey.length) * 100);
+      p.el.querySelector("span").textContent = `${s}% black`;
+      return s;
+    });
+    if (!photos.every((p) => p.grey)) return;
+    const good = Math.max(share[0], share[1]), bad = Math.min(share[2], share[3]);
+    say.textContent = bad >= 3 && good < 1 ? "This works: only the damaged roads show black." : good >= 1 ? "Too strict. Good road is being marked as damaged." : "Too relaxed. A crack is slipping through.";
+  }
+  photos.forEach((p) => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement("canvas"); c.width = c.height = N;
+      const x = c.getContext("2d"); x.drawImage(im, 0, 0, N, N);
+      const d = x.getImageData(0, 0, N, N).data, g = new Float32Array(N * N);
+      for (let i = 0; i < g.length; i++) g[i] = (0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]) / 255;
+      p.grey = blur(blur(g, 2), 2);
+      render();
+    };
+    im.src = `/assets/images/figures/${p.f}.webp`;
+  });
+  input.addEventListener("input", render);
+})();
+</script>

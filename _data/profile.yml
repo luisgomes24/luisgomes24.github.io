@@ -1,111 +1,69 @@
-primary_name: "Luís F. Gomes"
-secondary_name: ""
-navbar_name: "Luís F. Gomes"
-
-positions:
-- name: PhD Candidate, Software Engineering
-- name: Carnegie Mellon University & University of Porto
-
-email: "lfgomes@andrew.cmu.edu"
-cv_link: /assets/cv.pdf
-gscholar: ndwFploAAAAJ
-github: luisgomes24
-# twitter: your_twitter_id
-linkedin: luisgomes24
-
-short_bio_text_justify: false
-short_bio: >-
-  <p>
-    I am a PhD candidate in Software Engineering at <strong>Carnegie Mellon University</strong>
-    and the <strong>University of Porto</strong> (CMU Portugal dual degree), graduating in August 2026.
-  </p>
-  <p>
-    Developers naturally think and communicate in sketches, yet software is built purely through
-    text. My research makes sketches a first-class interface to code, across three big ideas:
-  </p>
-  <ol>
-    <li>
-      <strong>Code generation from sketches</strong> — a Visual Code Assistant that turns
-      hand-drawn ML sketches into runnable notebooks
-      (<a href="/assets/papers/ml-sketches-icse25.pdf" target="_blank">ICSE'25</a>);
-    </li>
-    <li>
-      <strong>Code explanation with sketches</strong> — agentic systems that generate visual
-      documentation from source code: VisDocSketcher
-      (<a href="/assets/papers/visdocsketcher.pdf" target="_blank">arXiv'25</a>) and JupyterDraw
-      (<a href="/assets/papers/jupyterdraw-preprint.pdf" target="_blank">preprint'26</a>), whose
-      diagrams help reviewers catch flaws in AI-generated code;
-    </li>
-    <li>
-      <strong>Code–sketch co-evolution</strong> — Visual Loop, a development environment that
-      keeps code and sketches in bidirectional synchronization
-      (<a href="/assets/papers/visual-loop-forge26.pdf" target="_blank">FORGE'26</a>).
-    </li>
-  </ol>
-  <p>
-    Running through all three is the question of how to <strong>evaluate</strong> generated
-    artifacts at scale, from ensemble LLM-as-judge metrics calibrated against human raters
-    (<a href="/assets/papers/llm-judge-ase26.pdf" target="_blank">ASE'25</a>) to reference-free
-    scoring of diagrams with no ground truth
-    (<a href="/assets/papers/visdocsketcher.pdf" target="_blank">AutoSketchEval</a>).
-    <a href="/publications">See all publications <i class="fas fa-angle-double-right"></i></a>
-  </p>
-  <p>
-    Open to <strong>Research Scientist / Research Engineer </strong> roles in
-    AI for software engineering, agents, and reasoning.
-  </p>
-
-portrait_url: /assets/images/photos/portrait.jpg
-# portrait_caption: >-
-#   Optional caption.
+name: "Luís F. Gomes"
+email: lfgomes@andrew.cmu.edu
+cv: /assets/cv.pdf
+links:
+- name: Google Scholar
+  url: https://scholar.google.com/citations?user=ndwFploAAAAJ
+- name: GitHub
+  url: https://github.com/luisgomes24
+- name: LinkedIn
+  url: https://www.linkedin.com/in/luisgomes24
 
 education:
 - name: Carnegie Mellon University
   logo: /assets/images/badges/cmu.png
-  position: >-
-    School of Computer Science <br/>
-    Ph.D. in Software Engineering (CMU Portugal)
-  date: Aug. 2021 - Aug. 2026
-  collaborators:
-  - name: Jonathan Aldrich
-    url: https://www.cs.cmu.edu/~aldrich/
-  - name: Vincent Hellendoorn
-    url: https://vhellendoorn.github.io/
+  role: Ph.D. in Software Engineering, CMU Portugal dual degree
+  date: Aug 2021 – Aug 2026
+  text: Advised by Vincent Hellendoorn and Jonathan Aldrich.
 - name: University of Porto
   logo: /assets/images/badges/uporto.png
-  position: >-
-    Ph.D. in Computer Science (CMU Portugal) <br/>
-    Dual Degree
-  date: Aug. 2021 - Aug. 2026
-  collaborators:
-  - name: Rui Abreu
-    url: https://ruimaranhao.com/
+  role: Ph.D. in Computer Science, CMU Portugal dual degree
+  date: Aug 2021 – Aug 2026
+  text: Advised by Rui Abreu.
 - name: University of Minho
   logo: /assets/images/badges/uminho.png
-  position: B.Sc. + M.Sc. in Computer Science (Intelligent Systems & Data Science)
-  date: Sep. 2015 - Aug. 2021
+  role: B.Sc. and M.Sc. in Computer Science, Intelligent Systems and Data Science
+  date: Sep 2015 – Aug 2021
 
 experience:
 - name: Singapore Management University
   logo: /assets/images/badges/smu.png
-  position: Visiting PhD Researcher
-  date: Jan. 2025 - Nov. 2025
-  collaborators:
-  - name: David Lo
-    url: http://www.mysmu.edu/faculty/davidlo/
+  role: Visiting researcher with David Lo
+  date: Jan – Nov 2025
+  text: Built VisDocSketcher, a multi-agent system that draws documentation from source code, and AutoSketchEval, which scores those drawings without a reference answer.
+- name: Fashable
+  logo: /assets/images/badges/fashable.png
+  role: Affiliate AI researcher at a start-up
+  date: 2022 – 2025
 - name: Hubs
   logo: /assets/images/badges/hubs.png
-  position: Data Science Intern, Amsterdam
-  date: 2021
+  role: Data science intern, Amsterdam
+  date: Mar – Jul 2021
+  text: Improved price-prediction accuracy by 3% and built the dashboards that explained the predictions to the rest of the company.
 - name: Instituto Superior Técnico
   logo: /assets/images/badges/ist.png
-  position: Junior Software Engineer
-  date: 2020 - 2021
+  role: Junior software engineer, Lisbon
+  date: Aug 2020 – Jan 2021
+  text: Predicted crowded areas on campus from Wi-Fi data during Covid-19, for an app serving 12,000 students and 1,000 staff.
 
 awards:
+- name: Huawei Portugal scholarship, 1% selection rate
+  date: "2023"
 - name: CMU Portugal Fellowship
-  date: 2021 - 2026
-- name: Huawei Scholarship — Top Students in Portugal (top 1%)
-  date: 2023
-- name: FCT Research Fellowships (×2)
-  date: 2018 - 2021
+  date: 2021 – 2026
+- name: Two FCT research grants
+  date: 2018 – 2021
+- name: Three medals in university kickboxing and national team selection
+  date: 2018, 2019
+
+service:
+- name: ICSE Shadow Program Committee
+  date: "2025"
+- name: ICSE Artifact Evaluation
+  date: "2024"
+- name: IJCAI sub-reviewer
+  date: "2022"
+- name: Student Volunteer Chair, SPLASH and ICFP/SPLASH
+  date: 2024, 2025
+- name: Communications for the CMU Software and Societal Systems group (SSSG), SPLASH and ICSE
+  date: 2021 – 2025

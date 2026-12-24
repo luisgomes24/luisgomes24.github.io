@@ -1,0 +1,2 @@
+{%- comment -%} label, value, max, optional: show (text shown for the value), color (red|grey) {%- endcomment -%}
+<div class="bar {{ include.color }}"><span>{{ include.label }}</span><i><b style="width:{{ include.value | times: 100.0 | divided_by: include.max }}%"></b></i><em>{{ include.show | default: include.value }}</em></div>

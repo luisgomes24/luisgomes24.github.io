@@ -1,0 +1,107 @@
+---
+title:          "SE-Jury: An LLM-as-Ensemble-Judge Metric for Narrowing the Gap with Human Evaluation in SE"
+date:           2025-11-16 00:01:00 +0000
+selected:       true
+pub:            "International Conference on Automated Software Engineering (ASE)"
+pub_date:       "2025"
+core:           "A*"
+authors:
+  - Xin Zhou
+  - Kisub Kim
+  - Ting Zhang
+  - Martin Weyssow
+  - Luís F. Gomes
+  - Guang Yang
+  - Kui Liu
+  - Xin Xia
+  - David Lo
+paper_url: /assets/papers/llm-judge-ase26.pdf
+links:
+  arXiv: https://arxiv.org/abs/2505.20854
+short:          "SE-Jury"
+permalink:      /research/se-jury/
+direction:      evaluate
+venue:          "ASE 2025"
+image:          /assets/images/figures/se-jury.svg
+finding: >-
+  A small, well-chosen panel of AI judges agrees with human reviewers more than any single automatic metric we tested.
+---
+
+<section class="sec wrap">
+  <h2>Pick the judges</h2>
+  <p>Each judge is the same language model given a different way to decide if code is correct. SE-Jury tries out teams on 20 examples that people have already scored, then keeps the best team for that kind of task. Choose a task, guess the team, and check.</p>
+  <div class="demo" id="jury">
+    <div class="seg" role="group" aria-label="Task"></div>
+    <p class="say" aria-live="polite"></p>
+    <ul class="steps"></ul>
+    <div class="seg"><button type="button" data-check>Check my team</button></div>
+    <div data-result></div>
+    <p class="note">Scores are the average of Kendall's τ and Spearman's r, times 100, between the judge's scores and human scores (Tables I and II in the paper). Higher is better.</p>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>Closer to human judgement than the usual metrics</h2>
+  <p>Many popular metrics measure how much generated code looks like a reference answer. Correct code can look very different, so they often get it wrong. SE-Jury asks whether the code is right.</p>
+  <div class="chart">
+    {% include bar.html label="SE-Jury" value=64.3 max=100 %}
+    {% include bar.html label="ICE-Score" value=49.6 max=100 color="grey" %}
+    {% include bar.html label="One LLM, simple prompt" value=48.4 max=100 color="grey" %}
+    {% include bar.html label="METEOR" value=44.7 max=100 color="grey" %}
+    {% include bar.html label="CodeBERTScore" value=32.9 max=100 color="grey" %}
+    {% include bar.html label="BLEU" value=30.4 max=100 color="grey" %}
+    {% include bar.html label="CodeBLEU" value=26.7 max=100 color="grey" %}
+    <p class="note">Average correlation with human scores over four datasets. The paper compares 13 metrics.</p>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>Where it can stand in for a person</h2>
+  <p>In program repair, SE-Jury agreed with human annotators about as much as they agreed with each other. In code generation it came close. In code summarisation it did not: people agreed with each other far more than with SE-Jury, so we would not use it to replace them there.</p>
+  <p>Choosing a team also cuts the cost of running the judges by about half compared with asking all five.</p>
+</section>
+
+<script>
+(() => {
+  const judges = [
+    ["Direct assess", "Reads the code and gives a score."],
+    ["Rethink", "Gives a score, then questions its own reasons."],
+    ["Equivalence", "Asks if the code behaves like a known correct answer."],
+    ["Key points", "Lists what makes the correct answer correct, then checks for each point."],
+    ["Write tests", "Invents test cases and works out if the code would pass."],
+  ];
+  // name, individual scores S1..S5, chosen team, team score, all five merged
+  const tasks = [
+    ["Python from Stack Overflow", [60.1, 56.4, 55.6, 47.9, 49.3], [0, 3], 63.5, 62.9],
+    ["Python from a card game", [59.8, 76.4, 79.4, 67.8, 55.8], [0, 1, 2], 80.3, 76.9],
+    ["Bug fixes", [68.6, 63.1, 76.9, 56.1, 68.2], [0, 3], 76.2, 73.6],
+    ["Code summaries", [36.1, 34.9, 21.4, 20.3, null], [0, 1], 37.3, 34.0],
+  ];
+  const root = document.getElementById("jury"), [seg] = root.querySelectorAll(".seg"), list = root.querySelector("ul"), say = root.querySelector(".say"), res = root.querySelector("[data-result]");
+  let t = 0, team = new Set();
+  tasks.forEach(([n], i) => seg.insertAdjacentHTML("beforeend", `<button type="button" data-t="${i}">${n}</button>`));
+  const bar = (label, v, grey) => `<div class="bar ${grey ? "grey" : ""}"><span>${label}</span><i><b style="width:${v}%"></b></i><em>${v.toFixed(1)}</em></div>`;
+  function show() {
+    seg.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === t));
+    list.innerHTML = judges.map(([n, d], i) => {
+      const off = tasks[t][1][i] === null;
+      return `<li><button type="button" data-j="${i}" aria-pressed="${team.has(i)}" ${off ? "disabled" : ""} style="${team.has(i) ? "background:#cfe0fb" : ""}"><strong>${team.has(i) ? "✓ " : ""}${n}</strong>${off ? "Can't be used here: you can't run tests on a comment." : d}</button></li>`;
+    }).join("");
+  }
+  const reset = () => { team = new Set(); res.innerHTML = ""; say.textContent = "Choose at least two judges."; show(); };
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.t) { t = +b.dataset.t; reset(); }
+    else if (b.dataset.j) { const j = +b.dataset.j; team.has(j) ? team.delete(j) : team.add(j); show(); list.querySelector(`[data-j="${j}"]`).focus(); }
+    else {
+      if (team.size < 2) return void (say.textContent = "A team needs at least two judges.");
+      const [, solo, best, score, all] = tasks[t], names = best.map((i) => judges[i][0].toLowerCase()).join(" + ");
+      const same = best.length === team.size && best.every((i) => team.has(i)), top = Math.max(...solo.filter((x) => x !== null));
+      say.textContent = (same ? "That's the team SE-Jury picked." : `SE-Jury picked ${names}.`) + (top > score ? " On this task one judge alone did slightly better, but you can't know which one in advance." : "");
+      res.innerHTML = bar("SE-Jury's team", score) + solo.map((v, i) => (v === null ? "" : bar(judges[i][0] + " alone", v, true))).join("") + bar("All five together", all, true).replace("All five", solo.includes(null) ? "All" : "All five");
+    }
+  });
+  reset();
+})();
+</script>

@@ -1,0 +1,96 @@
+---
+title:          "An Exploratory Study of ML Sketches and Visual Code Assistants"
+date:           2025-05-01 00:01:00 +0000
+selected:       true
+pub:            "International Conference on Software Engineering (ICSE)"
+pub_date:       "2025"
+core:           "A*"
+authors:
+  - Luís F. Gomes
+  - Jonathan Aldrich
+  - Rui Abreu
+  - Vincent Hellendoorn
+paper_url: /assets/papers/ml-sketches-icse25.pdf
+links:
+  arXiv: https://arxiv.org/abs/2412.13386
+  Artifacts: https://zenodo.org/doi/10.5281/zenodo.13184028
+short:          "Visual Code Assistant"
+permalink:      /research/visual-code-assistant/
+direction:      to-code
+venue:          "ICSE 2025"
+image:          /assets/images/figures/whiteboard.webp
+focus:          "50% 60%"
+finding: >-
+  A photo of a whiteboard sketch becomes a Jupyter notebook, with 79% of the planned steps in place.
+---
+
+<section class="sec wrap">
+  <h2>From this whiteboard to that notebook</h2>
+  <p>A participant drew this plan for predicting who survived the Titanic. The assistant had nothing else to go on. Press a part of the sketch to see the code it became, and whether the AI got it right.</p>
+  <div class="demo" id="vca">
+    <div class="two">
+      <div class="shot" style="min-width:0"><img src="/assets/images/figures/whiteboard.webp" width="926" height="748" alt="Photo of a whiteboard with a hand-drawn table named train.csv, arrows to a histogram, a mapping from sex to numbers, and a split"></div>
+      <div class="cells" aria-live="polite"></div>
+    </div>
+    <div class="seg" role="group" aria-label="Parts of the sketch"></div>
+    <p class="note">The photo and the generated cells are from the study (Figure 1 in the paper).</p>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>It gets the plan, and misses the details</h2>
+  <p>We scored notebooks generated from 19 people's sketches in two ways. The plan is whether every main step is there. The details are whether each step does exactly what was asked. Three leading models from 2024 showed the same pattern, and the differences between them were not statistically significant.</p>
+  <div class="chart">
+    <div class="key"><span>Plan</span><span class="grey">Details</span></div>
+    {% assign models = "GPT-4o,79,36|Claude 3.5 Sonnet,71,33|Gemini 1.5 Pro,68,26" | split: "|" %}
+    {% for m in models %}{% assign v = m | split: "," %}{% assign a = v[1] | plus: 0 %}{% assign b = v[2] | plus: 0 %}
+    <p class="bar sub-head">{{ v[0] }}</p>
+    {% include bar.html label="Plan" value=a max=100 %}
+    {% include bar.html label="Details" value=b max=100 color="grey" %}
+    {% endfor %}
+    <p class="note">Percent of criteria met, graded by an LLM judge that we checked against manual grading (92.6% agreement on the plan, 78.3% on the details).</p>
+  </div>
+  <p style="margin-top:2rem">That is still a useful head start. People sketched for 9 minutes on average, and starting from the generated notebook cut the lines they had to write by 49%.</p>
+</section>
+
+<section class="sec wrap">
+  <h2>How data scientists draw</h2>
+  <p>Participants could draw however they liked. About half chose diagrams with arrows, and nearly all of them cared about showing the order of the steps.</p>
+  <div class="chart">
+    {% include bar.html label="Diagrams" value=52.6 max=100 show="52.6%" %}
+    {% include bar.html label="Lists" value=42.1 max=100 show="42.1%" %}
+    {% include bar.html label="Numbered steps" value=36.8 max=100 show="36.8%" %}
+    {% include bar.html label="Free-form" value=10 max=100 show="10%" %}
+    <p class="note">Share of 19 sketches. One sketch can use more than one style.</p>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>What developers asked for</h2>
+  <p>They wanted to go back and forth. Almost half returned to their sketch while coding, and one said that to change the code they would have updated the drawing. That request became <a href="/research/visual-loop/">Visual Loop</a>.</p>
+</section>
+
+<script>
+(() => {
+  // name, [left, top, right, bottom] in % of the photo, generated text, generated code, ok?, verdict
+  const parts = [
+    ["The train.csv table", [20, 20, 60, 56], "Load the training data from a CSV file using pandas.", "import pandas as pd\ndata = pd.read_csv('train.csv')", true, "Right. It read the file name off the board."],
+    ["Male and female to 0 and 1", [72, 42, 99, 78], "Convert the 'Sex' column to numerical values: males to 0 and females to 1.", "data['Sex'] = data['Sex'].map({'male': 0, 'female': 1})", true, "Right, down to which value gets which number."],
+    ["The histogram", [57, 21, 94, 43], "Plot histograms of the 'Survived' column grouped by the 'Sex' column.", "data.hist(column='Survived', by='Sex')", false, "Not quite. It knew this was a histogram, but the participant wanted ages."],
+    ["The split", [40, 53, 69, 88], "Split the data into training and test sets, with 20% of the data used for testing.", "from sklearn.model_selection import train_test_split\nX = data.drop('Survived', axis=1)\ny = data['Survived']\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42)", false, "Half right. It separated the Survived column as drawn, then added a train and test split nobody asked for."],
+  ];
+  const root = document.getElementById("vca"), shot = root.querySelector(".shot"), seg = root.querySelector(".seg"), out = root.querySelector(".cells");
+  parts.forEach(([name, r], i) => {
+    seg.insertAdjacentHTML("beforeend", `<button type="button" data-i="${i}">${name}</button>`);
+    shot.insertAdjacentHTML("beforeend", `<button type="button" class="spot" data-i="${i}" tabindex="-1" aria-label="${name}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2] - r[0]}%;height:${r[3] - r[1]}%"></button>`);
+  });
+  const pick = (i) => {
+    const [, , text, code, ok, verdict] = parts[i];
+    root.querySelectorAll("[data-i]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.i == i));
+    out.innerHTML = `<p>${text}</p><pre class="src"></pre><p class="hand ${ok ? "verdict-ok" : "verdict-bad"}">${verdict}</p>`;
+    out.querySelector("pre").textContent = code;
+  };
+  root.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) pick(b.dataset.i); });
+  pick(0);
+})();
+</script>

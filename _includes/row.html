@@ -1,0 +1,5 @@
+{%- assign p = include.p -%}
+<a class="row" href="{{ p.url | relative_url }}">
+  <span class="thumb"><img src="{{ p.image | relative_url }}" alt="" loading="lazy"{% if p.focus %} style="object-position:{{ p.focus }}"{% endif %}></span>
+  <span class="txt"><strong>{{ p.short }}</strong><span>{{ p.finding }}</span><small>{{ p.venue }}</small></span>
+</a>
