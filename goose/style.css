@@ -1,0 +1,57 @@
+:root{color-scheme:light;--ink:#221504;--gold:#f4bd23;--card:#fffdf6;--red:#cf2a31;--purple:#6b46a8;--teal:#1686a3;--green:#2c7a2b;--slate:#4d5a66}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--gold);color:var(--ink);font:17px/1.42 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.big,.logo{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.08;margin:0}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
+a:focus-visible,button:focus-visible,.deck:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
+.view{min-height:100%;max-width:620px;margin:auto;display:flex;flex-direction:column;gap:14px;padding:calc(12px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom))}
+.view[hidden]{display:none}
+header{display:flex;justify-content:space-between;gap:8px}header div{display:flex;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--card);border:3px solid var(--ink);border-radius:99px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;white-space:nowrap}.chip:disabled{display:none}
+.big{display:flex;align-items:center;justify-content:center;min-height:66px;width:100%;border:4px solid var(--ink);border-radius:20px;color:#fff;font-size:29px;text-decoration:none;box-shadow:0 7px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(6px);box-shadow:0 1px 0 var(--ink)}.red{background:var(--red)}.purple{background:var(--purple)}.teal{background:#13788f}
+.panel{position:relative;background:var(--card);border:4px solid var(--ink);border-radius:24px;padding:20px 18px}
+/* menu */
+#menu{max-width:none;height:100%;min-height:540px;padding:0;position:relative;overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%}#rays{transform-origin:200px 380px;animation:spin 90s linear infinite}
+.stage{position:relative;width:100%;max-width:460px;height:100%;margin:auto;padding:calc(26px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+.logo{color:#fff;font-size:min(21vw,11.5vh,98px);line-height:.88;text-align:center;-webkit-text-stroke:.17em var(--ink);paint-order:stroke fill;filter:drop-shadow(0 .07em 0 var(--ink))}.logo span:nth-child(3){display:block}
+.hero{flex:1;width:100%;position:relative;min-height:150px}.hero img{position:absolute;bottom:0;object-fit:contain;object-position:bottom}
+.g1{height:98%;max-width:76%;left:50%;translate:-50% 0;bottom:14px!important;transform-origin:55% 95%;animation:sway 2.6s ease-in-out infinite alternate}
+.g2{display:none}
+nav{width:100%;display:grid;gap:16px;position:relative}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes sway{from{rotate:-4deg}to{rotate:5deg}}
+/* play */
+#play .panel{flex:1;display:flex;flex-direction:column;gap:14px;transition:background .2s}
+.lead{display:flex;align-items:center;gap:14px;min-height:64px}#mood{height:64px;width:84px;object-fit:contain}#say{font-weight:500;color:#5f4a2b}#say b{display:block;font:34px/1 "Lilita One",Rubik,sans-serif;color:var(--ink)}
+#q{font-size:clamp(27px,7.6vw,42px);margin:auto 0;text-wrap:balance}
+#opts{display:grid;gap:10px}#opts button{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 14px 8px 8px;font-size:19px;font-weight:500;min-height:58px;color:var(--ink)}
+#opts b{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-content:center;background:var(--gold);font:22px/1 "Lilita One",Rubik,sans-serif}#opts em{margin-left:auto;font-style:normal;font-size:15px}
+#opts .gone{opacity:.38;text-decoration:line-through;border-style:dashed}#opts .ok{background:var(--green);color:#fff}#opts .no{background:var(--red);color:#fff}#opts .ok b,#opts .no b{background:#fff;color:var(--ink)}
+.tools{display:none;grid-template-columns:1fr 1fr;gap:12px}.tools button{display:flex;align-items:center;gap:8px;min-height:76px;padding:6px 8px;text-align:left;font-size:14px;line-height:1.15;color:#fff;border:4px solid var(--ink);border-radius:20px;background:#13788f}
+.tools img{width:58px;height:56px;object-fit:contain;flex:none}.tools b{display:block;font:22px/1.1 "Lilita One",Rubik,sans-serif}.tools button:disabled{opacity:.45}#b{background:var(--slate)}
+.run .tools,.honk .tools{display:grid}.run #go,.honk #go{display:none}.honk #a{display:none}.honk .tools{grid-template-columns:1fr}.honk #b{background:var(--green)}
+.run #mood{animation:sway .35s ease-in-out infinite alternate}.honk .panel{background:#ffdf7a}
+#flash{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;background:var(--red);pointer-events:none;animation:out 1.3s forwards}#flash.on{display:flex}
+#flash img{width:min(72vw,420px)}#flash b{color:#fff;font:min(30vw,190px)/1 "Lilita One",Rubik,sans-serif;-webkit-text-stroke:.14em var(--ink);paint-order:stroke fill}
+@keyframes out{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}
+/* cards */
+#cards h1,#rules h1{font-size:40px}
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px max(16px,calc(50% - 150px)) 10px;scrollbar-width:none}.deck::-webkit-scrollbar{display:none}
+.gc{flex:none;width:min(300px,80vw);scroll-snap-align:center;background:var(--card);border:4px solid var(--ink);border-radius:26px;padding:10px}
+.gc>div{border:5px solid var(--c);border-radius:17px;padding:14px;height:100%;display:flex;flex-direction:column;gap:10px}
+.gc h2{font-size:31px}.gc small{font-size:15px;color:#5f4a2b;display:block}.gc .art{background:var(--c);border-radius:15px;height:200px;display:flex;align-items:flex-end;justify-content:center;margin-top:14px}
+.gc .art img{width:94%;height:225px;object-fit:contain;object-position:bottom}.gc strong{font:24px/1 "Lilita One",Rubik,sans-serif;color:var(--c);text-align:center}
+.dots{display:flex;justify-content:center;gap:2px}.dots button{width:44px;height:44px;border:0;background:none;display:grid;place-content:center}.dots i{width:14px;height:14px;border-radius:9px;border:3px solid var(--ink);background:var(--card)}.dots [aria-current=true] i{background:var(--ink)}
+.eggs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.eggs button{background:var(--card);border:4px solid var(--ink);border-radius:20px;padding:7px;font-size:14px}
+.eggs span{display:block;border-radius:12px;background:#ffd95e;padding:10px 4px 8px;margin-bottom:6px;font:30px/1 "Lilita One",Rubik,sans-serif}.eggs .r span{background:var(--red);color:#fff}.eggs svg{width:100%;height:84px;display:block;margin-bottom:8px}.hint{font-weight:500;margin-top:-8px}
+/* rules */
+.intro{font-size:20px;font-weight:500}#rules{gap:18px}#rules .panel{display:flex;flex-direction:column;gap:12px}#rules h2{font-size:29px}
+#rules ul,#rules ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}#rules ul{gap:8px}#rules ol{counter-reset:n}
+#rules ol li{counter-increment:n;padding-left:50px;position:relative;min-height:38px}#rules ol li::before{content:counter(n);position:absolute;left:0;top:1px;width:36px;height:36px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:var(--gold);border:3px solid var(--ink);display:grid;place-content:center;font:18px/1 "Lilita One",Rubik,sans-serif}
+.peek{position:absolute;right:16px;bottom:calc(100% - 6px);height:74px}#rules .panel:has(.peek){margin-top:52px}
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.who button{min-height:48px;border:3px solid var(--ink);border-radius:14px;background:#fff;font:22px/1 "Lilita One",Rubik,sans-serif}.who [aria-pressed=true]{background:var(--ink);color:#fff}
+.pile{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;background:var(--gold);border-radius:16px;padding:12px 6px;font-size:14px;font-weight:500}.pile b{display:block;font:30px/1.05 "Lilita One",Rubik,sans-serif}
+#rules .right{background:var(--green);color:#fff}#rules .wrong{background:var(--red);color:#fff}
+@media(max-height:680px){#play .panel{padding:12px 14px;gap:8px}#q{font-size:24px}#opts{gap:7px}#opts button{min-height:50px;font-size:17px}.lead{min-height:48px}#mood{height:48px}.big{min-height:58px;font-size:26px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#flash.on{display:none}}
