@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4bd23"><meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-180.png"><link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head><body>
 <section id="menu" class="view">
   <svg class="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -69,8 +69,9 @@
   <article class="panel right" data-t="right"><h2>Right answer</h2><p>Choose one:</p>
     <p><b>Keep.</b> Take the top egg and put it in your nest, yellow side up. Use a free space, or discard one of your eggs.</p>
     <p><b>Break.</b> Discard the top egg, then flip one whole egg in another nest to red.</p></article>
-  <article class="panel wrong" data-t="wrong"><h2>Wrong answer</h2><p>Flip one of your own whole eggs to red. Discard the top egg.</p>
-    <p><b>No whole eggs?</b> Take the top egg and put it in your nest, red side up. If your nest is full of broken eggs, discard it.</p></article>
+  <article class="panel wrong" data-t="wrong"><h2>Wrong answer</h2><p>Take the top egg and put it in your nest, <b>red side up</b>.</p>
+    <p><b>Nest full?</b> First discard your lowest whole egg to make room.</p>
+    <p><b>Only broken eggs?</b> Add the new one, then discard the least bad of the four (a −1 before a −2). A wrong answer never improves your score.</p></article>
   <article class="panel"><img class="peek" src="img/steal.webp" alt=""><div class="tx" data-t="win"><h2>Winning</h2><p>The game ends when the egg pile is empty and the last round is settled. Add your whole eggs and subtract your broken ones. The highest score is the Wisest Goose.</p>
     <p><b>Tied?</b> Play a bonus round. The app asks a question with a number for an answer. Each tied player says a different number, and the closest wins.</p></div>
     <a class="big purple" href="#tie" data-t="tieGo">Bonus round</a></article>
@@ -78,5 +79,5 @@
   <p class="credit" id="credit"></p>
 </section>
 <div id="flash" aria-hidden="true"><img src="img/target.webp" alt=""><b>Honk!</b></div>
-<script src="questions.js?v=3"></script><script src="questions.pt.js?v=3"></script><script src="bonus.js?v=3"></script><script src="i18n.js?v=3"></script><script src="app.js?v=3"></script>
+<script src="questions.js?v=4"></script><script src="questions.pt.js?v=4"></script><script src="bonus.js?v=4"></script><script src="i18n.js?v=4"></script><script src="app.js?v=4"></script>
 </body></html>
