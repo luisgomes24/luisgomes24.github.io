@@ -1,118 +1,42 @@
 ---
 layout: default
 ---
+{% assign d = site.data.profile %}
 <section class="hero">
-  <div class="wrap">
-    <div class="intro">
-      <div>
-        <h1>Software is planned in sketches and written in text. I connect the two.</h1>
-        <p>I'm Luís F. Gomes, a software engineering researcher from Carnegie Mellon and the University of Porto. I build AI tools that turn sketches into code and code into sketches, then run studies with developers to find out if they help.</p>
-      </div>
-      <img src="{{ '/assets/images/photos/portrait-face.webp' | relative_url }}" alt="Luís F. Gomes, smiling" width="190" height="190">
-    </div>
-    <div class="board" id="hero-board">
-      <svg role="group" aria-label="Whiteboard sketch of a machine learning pipeline"></svg>
-      <div class="code"><pre tabindex="0" aria-label="Code for the sketch"></pre></div>
-      <div class="bar-under">
-        <div data-said aria-live="polite"></div>
-        <div class="tools"><button type="button" data-undo>Undo</button><button type="button" data-reset>Start over</button></div>
+  <div class="who">
+    {% include top.html bare=true %}
+    <div>
+      <h1>Luís F. Gomes</h1>
+      <div class="bio">
+        <p>I'm a software engineering researcher. I build AI tools that turn sketches into code and code into diagrams, and I run user studies with developers to measure what those tools change.</p>
+        <p>I finished my PhD in 2026 at Carnegie Mellon University and the University of Porto, advised by Vincent Hellendoorn, Jonathan Aldrich and Rui Abreu.</p>
       </div>
     </div>
+    <p class="links"><a href="mailto:{{ d.email }}">Email</a>{% for l in d.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}</p>
+  </div>
+  <div class="photo"><img src="{{ '/assets/images/photos/portrait.webp' | relative_url }}" alt="Luís F. Gomes leaning on a chair, smiling" width="1400" height="1603"></div>
+</section>
+
+<section class="band wrap">
+  <h2>Research</h2>
+  <div class="tiles">
+    {% assign pubs = site.publications | sort: "date" | reverse %}
+    {% for p in pubs %}{% if p.selected %}{% if p.art == "jupyterdraw" %}{% include tile.html p=p size="big" %}{% else %}{% include tile.html p=p %}{% endif %}{% endif %}{% endfor %}
+  </div>
+  <p style="margin-top:2.5rem"><a href="/research/">All {{ pubs.size }} papers</a></p>
+</section>
+
+<section class="band wrap">
+  <h2>Teaching</h2>
+  <div class="classes">
+    {% for c in d.teaching %}<a href="/teaching/#{{ c.id }}"><h3>{{ c.name }}</h3><p>{{ c.topics | join: ", " }}</p><span>{{ c.where }}, {{ c.when }}</span></a>{% endfor %}
   </div>
 </section>
 
-<section class="sec"><div class="wrap">
-  <h2>The research in one drawing</h2>
-  <p>Developers reach for a whiteboard when code gets hard to talk about, then rub it out and go back to text. My work keeps the drawing useful, in both directions.</p>
-  <div class="map">
-    <div class="end">Sketch<small>what you mean</small></div>
-    <ul>
-      <li class="blue"><span><a href="/research/visual-code-assistant/">Visual Code Assistant</a>, ICSE 2025</span><i class="r"></i></li>
-      <li class="red"><span><a href="/research/visdocsketcher/">VisDocSketcher</a> and <a href="/research/jupyterdraw/">JupyterDraw</a></span><i class="l"></i></li>
-      <li class="black"><span><a href="/research/visual-loop/">Visual Loop</a>, FORGE 2026</span><i class="l"></i><i class="r"></i></li>
-    </ul>
-    <div class="end">Code<small>what runs</small></div>
-    <p class="under">And is the result any good? <a href="/research/se-jury/">SE-Jury</a>, ASE 2025, scores generated code the way human reviewers would.</p>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2>Papers you can try</h2>
-  <p>Every paper has its own page with something to play with and the numbers behind it.</p>
-  <div class="feature">
-    <div>
-      <h3>Can you spot the flaw an AI left in this notebook?</h3>
-      <p>Code from an AI assistant can run without errors and still be wrong. In a controlled study with 26 developers, a drawing of the code more than doubled the share of reviews that caught every planted flaw.</p>
-      <a class="btn" href="/research/jupyterdraw/">Take the review yourself</a>
-    </div>
-    <div>
-      {% include dots.html total=24 on=7 show="29%" color="grey" label="caught both flaws with a text summary" %}
-      {% include dots.html total=24 on=16 show="67%" label="caught both flaws with a drawing" %}
-    </div>
-  </div>
-  <div class="rows">
-    {% assign pubs = site.publications | sort: "date" | reverse %}
-    {% for p in pubs %}{% if p.selected and p.short != "JupyterDraw" %}{% include row.html p=p %}{% endif %}{% endfor %}
-  </div>
-  <p style="margin-top:2.4rem"><a href="/research/">See all {{ pubs.size }} papers</a></p>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2>Teaching</h2>
-  <p>I have been a teaching assistant at Carnegie Mellon and at the University of Porto, across four semesters and three courses, from C and threads to running machine learning in production.</p>
-  <ul class="plain" style="margin-top:1.8rem">
-    <li><a href="/teaching/#ml-in-production">Machine Learning in Production, CMU</a><span>Spring 2026</span></li>
-    <li><a href="/teaching/#software-design">Software Design and Testing, FEUP</a><span>Fall 2024</span></li>
-    <li><a href="/teaching/#operating-systems">Operating Systems, FEUP</a><span>Fall 2022, Fall 2023</span></li>
-  </ul>
-</div></section>
-
-<section class="sec" id="experience"><div class="wrap">
-  <h2>Experience</h2>
-  <div class="cols">
-    {% assign d = site.data.profile %}
-    <div><h3>Work</h3><ul class="cv">{% for i in d.experience %}<li><img src="{{ i.logo | relative_url }}" alt="" loading="lazy"><div><p><strong>{{ i.name }}</strong></p><p>{{ i.role }}</p><p class="soft">{{ i.date }}</p>{% if i.text %}<p>{{ i.text }}</p>{% endif %}</div></li>{% endfor %}</ul></div>
-    <div><h3>Education</h3><ul class="cv">{% for i in d.education %}<li><img src="{{ i.logo | relative_url }}" alt="" loading="lazy"><div><p><strong>{{ i.name }}</strong></p><p>{{ i.role }}</p><p class="soft">{{ i.date }}</p>{% if i.text %}<p>{{ i.text }}</p>{% endif %}</div></li>{% endfor %}</ul></div>
-    <div><h3>Awards</h3><ul class="plain">{% for i in d.awards %}<li><span>{{ i.name }}</span><span>{{ i.date }}</span></li>{% endfor %}</ul></div>
-    <div><h3>Service</h3><ul class="plain">{% for i in d.service %}<li><span>{{ i.name }}</span><span>{{ i.date }}</span></li>{% endfor %}</ul></div>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2>News</h2>
-  <ul class="news">{% assign news = site.news | sort: "date" | reverse %}{% for n in news %}<li><span>{{ n.date | date: "%b %Y" }}</span><div>{{ n.title }}</div></li>{% endfor %}</ul>
-</div></section>
-
-<script src="{{ '/assets/js/board.js' | relative_url }}"></script>
-<script>
-mountBoard(document.getElementById("hero-board"), {
-  size: [760, 330], smallSize: [360, 500],
-  noLinks: "Arrows work too, on the Visual Loop page. Here, try crossing out a box.",
-  nodes: [
-    { id: "csv", label: "reviews.csv", ink: "blue", at: [28, 42], small: [20, 24] },
-    { id: "clean", label: "clean text", ink: "black", at: [302, 42], small: [190, 124] },
-    { id: "split", label: "split", sub: "80% train, 20% test", ink: "black", at: [576, 42], small: [20, 224], w: 156 },
-    { id: "train", label: "train model", ink: "red", at: [440, 218], small: [190, 324] },
-    { id: "score", label: "score", ink: "green", at: [130, 218], small: [20, 420] },
-  ],
-  edges: [["csv", "clean"], ["clean", "split"], ["split", "train"], ["train", "score"]],
-  opening: [{ remove: "split" }],
-  code: ({ alive }) => {
-    const out = [[null, "import pandas as pd"], [null, ""]], data = alive("split") ? ["train", "test"] : ["df", "df"];
-    if (alive("csv")) out.push(["csv", 'df = pd.read_csv("reviews.csv")']);
-    if (alive("clean")) out.push(["clean", "df.text = df.text.map(clean)"]);
-    if (alive("split")) out.push(["split", "train, test = train_test_split(df, test_size=0.2)"]);
-    if (alive("train")) out.push([null, ""], ["train", "model = make_pipeline("], ["train", "    TfidfVectorizer(),"], ["train", "    LogisticRegression())"], ["train", `model.fit(${data[0]}.text, ${data[0]}.label)`]);
-    if (alive("score")) out.push([null, ""], ["score", `model.score(${data[1]}.text, ${data[1]}.label)`]);
-    return out;
-  },
-  say: ({ alive }, s) => {
-    if (!s.gone.length) return "This is a working sketch. Cross out a box and watch the code.";
-    if (!alive("csv")) return "Now it crashes, because there is no data. That kind of mistake is easy to notice.";
-    if (!alive("train")) return alive("score") ? "Now it crashes, because there is no model to score." : "It runs, and it does nothing useful.";
-    if (!alive("score")) return "It runs. Nobody knows how good the model is.";
-    if (!alive("split")) return "It still runs, and the score looks great. But the model is graded on data it has already seen.";
-    return "It runs, on reviews still full of leftover HTML.";
-  },
-});
-</script>
+<section class="band wrap" id="experience">
+  <div class="split"><h2>Experience</h2><ul class="list">{% for i in d.experience %}<li><time>{{ i.date }}</time><div><p><strong>{{ i.name }}</strong></p><p>{{ i.role }}</p>{% if i.text %}<p class="soft">{{ i.text }}</p>{% endif %}</div></li>{% endfor %}</ul></div>
+  <div class="split"><h2>Education</h2><ul class="list">{% for i in d.education %}<li><time>{{ i.date }}</time><div><p><strong>{{ i.name }}</strong></p><p>{{ i.role }}</p>{% if i.text %}<p class="soft">{{ i.text }}</p>{% endif %}</div></li>{% endfor %}</ul></div>
+  <div class="split"><h2>Awards</h2><ul class="list">{% for i in d.awards %}<li><time>{{ i.date }}</time><p>{{ i.name }}</p></li>{% endfor %}</ul></div>
+  <div class="split"><h2>Service</h2><ul class="list">{% for i in d.service %}<li><time>{{ i.date }}</time><p>{{ i.name }}</p></li>{% endfor %}</ul></div>
+  <div class="split"><h2>News</h2><ul class="list">{% assign news = site.news | sort: "date" | reverse %}{% for n in news %}<li><time>{{ n.date | date: "%b %Y" }}</time><p>{{ n.title }}</p></li>{% endfor %}</ul></div>
+</section>

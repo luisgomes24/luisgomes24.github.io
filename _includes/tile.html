@@ -1,0 +1,5 @@
+{%- assign p = include.p -%}
+<a class="tile {{ include.size }}" href="{{ p.url | relative_url }}">
+  <div class="art{% if p.art == 'jupyterdraw' %} on-blue{% endif %}">{% include art/{{ p.art }}.svg %}</div>
+  <div class="cap"><h3>{{ p.short }}</h3><span>{{ p.venue }}</span><p>{{ p.finding }}</p></div>
+</a>

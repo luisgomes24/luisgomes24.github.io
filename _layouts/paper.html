@@ -9,12 +9,12 @@ layout: default
       <p class="full">{{ page.title }}</p>
       <p>{% include authors.html authors=page.authors %}</p>
       <p>{{ page.pub }}, {{ page.pub_date }}{% if page.core %} (CORE {{ page.core }}){% endif %}{{ page.pub_post }}</p>
-      <p class="links"><a class="btn" href="{{ page.paper_url | relative_url }}">Read the paper (PDF)</a>{% for link in page.links %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}</p>
+      <p class="links"><a class="btn" href="{{ page.paper_url | relative_url }}">Paper (PDF)</a>{% for link in page.links %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}</p>
     </div>
   </header>
   {{ content }}
   {% assign pubs = site.publications | sort: "date" | reverse %}
   {% for p in pubs %}{% if p.url == page.url %}{% assign n = forloop.index %}{% endif %}{% endfor %}
   {% assign next = pubs[n] | default: pubs[0] %}
-  <nav class="next wrap" aria-label="Next paper"><a href="{{ next.url | relative_url }}"><span>Next paper</span><strong>{{ next.short }}</strong>{{ next.finding }}</a></nav>
+  <nav class="next wrap" aria-label="Next paper"><a href="{{ next.url | relative_url }}"><span>Next paper</span><strong>{{ next.short }}</strong></a></nav>
 </article>

@@ -13,53 +13,44 @@ paper_url: /assets/papers/visual-loop-forge26.pdf
 links:
   DOI: https://doi.org/10.1145/3793655.3793729
 short:          "Visual Loop"
+art:            visual-loop
 permalink:      /research/visual-loop/
-direction:      loop
 venue:          "FORGE 2026"
-image:          /assets/images/figures/visual-loop-annotated.webp
 finding: >-
-  Draw on a diagram of your program and an AI works out the code change you meant.
+  A prototype for changing code by drawing on its diagram. The model interpreted 25 of 30 test drawings correctly.
+image:          /assets/images/figures/visual-loop-annotated.webp
 ---
 
-<section class="sec wrap">
-  <h2>Change this program by drawing on it</h2>
-  <p>This is the weather app from the paper. <code>WeatherService</code> adds a layer nobody needs. Cross it out, then draw a line from <code>main.py</code> to <code>utils.py</code>.</p>
-  <div class="board draws" id="loop" style="margin-top:2rem">
+<section class="sec wrap wide">
+  <h2>Demo</h2>
+  <p>This is the weather app from the paper. Cross out <code>WeatherService</code>, then draw a line from <code>main.py</code> to <code>utils.py</code>. The code updates to match.</p>
+  <div class="board" id="loop">
     <svg role="group" aria-label="Diagram of the weather app"></svg>
     <div class="code"><pre tabindex="0" aria-label="main.py"></pre></div>
     <div class="bar-under">
       <div data-said aria-live="polite"></div>
-      <div class="tools"><button type="button" data-show>Draw it for me</button><button type="button" data-undo>Undo</button><button type="button" data-reset>Start over</button></div>
+      <div class="tools"><button type="button" data-show>Play example</button><button type="button" data-undo>Undo</button><button type="button" data-reset>Reset</button></div>
     </div>
   </div>
-  <p class="soft" style="margin-top:1rem">This page recognises strokes with a few geometric rules. The prototype sends your drawing, with facts about the code, to a multimodal language model, so it can also read handwriting. It then asks you to confirm what it understood; writing the edit into the code is the next step for the project.</p>
+  <p class="note">This demo recognises strokes with simple geometry. The prototype in the paper sends the drawing and facts about the code to a multimodal model, which can also read handwriting, and asks the developer to confirm its interpretation. It does not yet write the change into the code.</p>
 </section>
 
 <section class="sec wrap">
-  <h2>How often the AI understood the drawing</h2>
-  <p>We tried 30 drawings of four kinds. The model read 25 of them correctly.</p>
+  <h2>Results</h2>
+  <p>We tested 30 drawings covering four kinds of change.</p>
   <div class="cols">
-    <div>
-      {% include dots.html total=10 on=9 show="9 of 10" label="adding a call" %}
-      {% include dots.html total=7 on=6 show="6 of 7" label="adding a component" %}
-    </div>
-    <div>
-      {% include dots.html total=5 on=4 show="4 of 5" label="removing a component" %}
-      {% include dots.html total=8 on=6 show="6 of 8" label="removing a call" %}
-    </div>
+    {% include dots.html total=10 on=9 show="9 of 10" label="add a call" %}
+    {% include dots.html total=7 on=6 show="6 of 7" label="add a component" %}
+    {% include dots.html total=5 on=4 show="4 of 5" label="remove a component" %}
+    {% include dots.html total=8 on=6 show="6 of 8" label="remove a call" %}
   </div>
 </section>
 
 <section class="sec wrap">
-  <h2>The prototype</h2>
-  <p>A code editor and a tablet show the same program. The editor analyses the code and draws it. Tap a box on the tablet and the editor jumps to that code. Switch to drawing and your strokes become a request for a change.</p>
-  <figure><img src="/assets/images/figures/visual-loop-workflow.webp" width="2000" height="1698" loading="lazy" alt="Five steps: generate the diagram, sync to the tablet, click a box to highlight code, annotate by hand, and the AI's reading of the annotation"><figcaption>The full round trip on the weather app, from the paper.</figcaption></figure>
-</section>
-
-<section class="sec wrap">
-  <h2>Why bother</h2>
-  <p>Teams already design on whiteboards. Then someone photographs the board, someone else retypes it as code, and the photo is out of date within a week. If the drawing and the code stay connected, a new teammate can open the diagram on day one and trust it.</p>
-  <p>This is a vision paper with a working prototype. We have not yet run a study with professional developers, and that is the next thing to do.</p>
+  <h2>How it works</h2>
+  <p>A code editor plugin analyses the program and sends a diagram of it to a tablet. Tapping a component on the tablet highlights its code in the editor. Drawing on the diagram produces a description of the change the developer wants.</p>
+  <p>This is a vision paper. The prototype has not been evaluated with professional developers.</p>
+  <figure><img src="/assets/images/figures/visual-loop-workflow.webp" width="2000" height="1698" loading="lazy" alt="Five steps: generate the diagram, sync to the tablet, click a box to highlight code, annotate by hand, and the AI's reading of the annotation"><figcaption>The workflow on the weather app, from the paper.</figcaption></figure>
 </section>
 
 <script src="/assets/js/board.js"></script>
@@ -67,10 +58,10 @@ finding: >-
 mountBoard(document.getElementById("loop"), {
   size: [700, 400], smallSize: [360, 460],
   nodes: [
-    { id: "user", label: "User", ink: "black", at: [40, 40], small: [14, 20], w: 130 },
-    { id: "main", label: "main.py", sub: "starts the app", ink: "blue", at: [30, 270], small: [14, 300], w: 150, h: 72 },
-    { id: "service", label: "WeatherService", sub: "gets the temperature", ink: "red", at: [450, 60], small: [176, 130], w: 172, h: 72 },
-    { id: "utils", label: "utils.py", sub: "helper functions", ink: "green", at: [460, 290], small: [196, 370], w: 150, h: 72 },
+    { id: "user", label: "User", at: [40, 40], small: [14, 20], w: 130 },
+    { id: "main", label: "main.py", sub: "starts the app", at: [30, 270], small: [14, 300], w: 150, h: 72 },
+    { id: "service", label: "WeatherService", sub: "gets the temperature", at: [450, 60], small: [176, 130], w: 172, h: 72 },
+    { id: "utils", label: "utils.py", sub: "helper functions", at: [460, 290], small: [196, 370], w: 150, h: 72 },
   ],
   edges: [["user", "main", "runs"], ["main", "service", "calls"], ["service", "utils", "uses"]],
   example: [{ remove: "service" }, { link: ["main", "utils"] }],
@@ -95,7 +86,7 @@ mountBoard(document.getElementById("loop"), {
     for (const [a, b] of [["user", "main"], ["main", "service"], ["service", "utils"]])
       if (alive(a) && alive(b) && !link(a, b)) did.push(`stop ${name[a]} calling ${name[b]}`);
     for (const [a, b] of s.added) if (link(a, b)) did.push(`add a direct call from ${name[a]} to ${name[b]}`);
-    return did.length ? "You want to " + did.join(", then ") + "." : "Cross out a box or an arrow, or draw from one box to another.";
+    return did.length ? "Requested change: " + did.join(", ") + "." : "Cross out a box or an arrow, or draw a line between two boxes.";
   },
 });
 </script>

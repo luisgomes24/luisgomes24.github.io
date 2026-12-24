@@ -16,22 +16,16 @@
   <link rel="icon" href="{{ '/assets/images/icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400&family=Shantell+Sans:wght@400..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Geist+Mono:wght@400&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="top wrap">
-    <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav aria-label="Main">
-      {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}"{% if item.url == page.url or item.url == '/research/' and page.collection == 'publications' %} aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
-    </nav>
-  </header>
+  {% unless page.url == '/' %}{% include top.html %}{% endunless %}
   <main id="main">{{ content }}</main>
   <footer class="foot">
     <div class="wrap">
-      <p class="hand">Want to talk about any of this?</p>
-      <p><a href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a></p>
+      <a class="mail" href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a>
       <p class="links">{% for l in site.data.profile.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}<a href="{{ site.data.profile.cv | relative_url }}">CV (PDF)</a></p>
     </div>
   </footer>

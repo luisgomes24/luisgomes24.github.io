@@ -1,4 +1,4 @@
-// A whiteboard whose drawing is tied to code. Cross out a box or an arrow, or draw
+// A diagram tied to code. Cross out a box or an arrow, or draw
 // from one box to another, and the code panel changes to match.
 // ponytail: strokes are read with a few geometric rules, not a model. That is enough for
 // crossing out and connecting; reading handwriting would need the real prototype.
@@ -70,18 +70,12 @@ function mountBoard(root, cfg) {
     for (const k in attrs) e.setAttribute(k, attrs[k]);
     return parent ? parent.appendChild(e) : e;
   };
-  let state, history, lines, nodes, marks, timer, touched = false;
+  let state, history, lines, nodes, marks, timer;
 
   const start = () => ({ gone: [], edges: cfg.edges.map((e) => [...e]), added: [] });
   const has = (s, a, b) => s.edges.some((e) => e[0] === a && e[1] === b);
   const view = (s) => ({ alive: (id) => !s.gone.includes(id), link: (a, b) => has(s, a, b) && !s.gone.includes(a) && !s.gone.includes(b) });
 
-  // Hand-drawn look: the same wobble every time, so nothing jitters on redraw.
-  const wob = (seed) => ((Math.sin(seed * 91.7) * 1e4) % 1) * 2.6;
-  function box(n, k) {
-    const { x, y, w, h } = n, j = (i) => wob(k * 13 + i);
-    return `M${x + j(1)} ${y + j(2)} Q${x + w / 2} ${y + j(3) * 1.6} ${x + w + j(4)} ${y + j(5)} Q${x + w + j(6) * 1.6} ${y + h / 2} ${x + w + j(7)} ${y + h + j(8)} Q${x + w / 2} ${y + h + j(9) * 1.6} ${x + j(10)} ${y + h + j(11)} Q${x + j(12) * 1.6} ${y + h / 2} ${x + j(1)} ${y + j(2)}Z`;
-  }
   function edgePoint(n, toward) {
     const c = mid(n), dx = toward.x - c.x, dy = toward.y - c.y;
     const t = Math.min((n.w / 2 + 5) / Math.abs(dx || 1e-6), (n.h / 2 + 5) / Math.abs(dy || 1e-6));
@@ -99,25 +93,25 @@ function mountBoard(root, cfg) {
       const p = edgePoint(by[a], mid(by[b])), q = edgePoint(by[b], mid(by[a]));
       const ang = Math.atan2(q.y - p.y, q.x - p.x), added = state.added.some((e) => e[0] === a && e[1] === b);
       const g = el("g", { class: "edge" + (added ? " added" : "") }, svg);
-      const bend = 6;
-      el("path", { d: `M${p.x} ${p.y} Q${(p.x + q.x) / 2 - Math.sin(ang) * bend} ${(p.y + q.y) / 2 + Math.cos(ang) * bend} ${q.x} ${q.y}` }, g);
+      el("path", { d: `M${p.x} ${p.y} L${q.x} ${q.y}` }, g);
       const tip = (o) => `${q.x - 12 * Math.cos(ang + o)} ${q.y - 12 * Math.sin(ang + o)}`;
       el("path", { d: `M${tip(0.5)} L${q.x} ${q.y} L${tip(-0.5)}` }, g);
       if (label) el("text", { x: (p.x + q.x) / 2 + (Math.abs(Math.cos(ang)) < 0.4 ? 10 : 0), y: (p.y + q.y) / 2 - (Math.abs(Math.cos(ang)) < 0.4 ? -4 : 10), "text-anchor": Math.abs(Math.cos(ang)) < 0.4 ? "start" : "middle" }, g).textContent = label;
     }
-    nodes.forEach((n, k) => {
+    nodes.forEach((n) => {
       const dead = !v.alive(n.id);
-      const g = el("g", { class: `node ${n.ink || ""}${dead ? " gone" : ""}`, "data-id": n.id }, svg);
+      const g = el("g", { class: "node" + (dead ? " gone" : ""), "data-id": n.id }, svg);
       if (!dead) {
         g.setAttribute("tabindex", "0");
         g.setAttribute("role", "button");
         g.setAttribute("aria-label", `${n.label}. Enter shows its code, Delete crosses it out.`);
         g.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") e.preventDefault(), point(n.id);
-          if (e.key === "Delete" || e.key === "Backspace") e.preventDefault(), (touched = true), act({ remove: n.id });
+          if (e.key === "Delete" || e.key === "Backspace") e.preventDefault(), act({ remove: n.id });
         });
       }
-      el("path", { d: box(n, k + 1) }, g);
+      g.addEventListener("pointerenter", () => { if (!pts) point(n.id); });
+      el("rect", { x: n.x, y: n.y, width: n.w, height: n.h, rx: 6 }, g);
       const c = mid(n);
       el("text", { x: c.x, y: c.y + (n.sub ? -2 : 6), class: "label" }, g).textContent = n.label;
       if (n.sub) el("text", { x: c.x, y: c.y + 18, class: "sub" }, g).textContent = n.sub;
@@ -129,7 +123,7 @@ function mountBoard(root, cfg) {
   function print(show) {
     code.replaceChildren(...show.map((l) => {
       const s = document.createElement("span");
-      s.className = `line ${l.op || ""} ${(cfg.nodes.find((n) => n.id === l.node) || {}).ink || ""}`;
+      s.className = `line ${l.op || ""}`;
       s.dataset.node = l.node || "";
       s.textContent = l.text || " ";
       return s;
@@ -152,12 +146,11 @@ function mountBoard(root, cfg) {
   function act(a) {
     const next = { gone: [...state.gone], edges: state.edges.map((e) => [...e]), added: [...state.added] };
     if (a.tap) return point(a.tap);
-    if (a.link && cfg.noLinks) return void (said.textContent = cfg.noLinks);
     if (a.link && has(state, ...a.link)) return void (said.textContent = "Those two are already connected.");
     if (a.remove) next.gone.push(a.remove);
     else if (a.link) next.edges.push([...a.link, "calls"]), next.added.push(a.link);
     else if (a.cut) next.edges = next.edges.filter((e) => !(e[0] === a.cut[0] && e[1] === a.cut[1]));
-    else return void (said.textContent = "That stroke did not touch anything. Cross out a box" + (cfg.noLinks ? "." : ", or draw from one box to another."));
+    else return void (said.textContent = "That stroke did not touch a box or an arrow.");
     history.push(state);
     state = next;
     refresh();
@@ -169,7 +162,6 @@ function mountBoard(root, cfg) {
   const path = (ps) => "M" + ps.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" L");
   svg.addEventListener("pointerdown", (e) => {
     if (e.button) return;
-    touched = true;
     svg.setPointerCapture(e.pointerId);
     pts = [pos(e)];
     ink = el("path", { class: "ink" }, marks);
@@ -192,7 +184,7 @@ function mountBoard(root, cfg) {
     ink.remove();
   });
 
-  // Draws strokes by itself, then acts on them. Used by "show me" and the opening move.
+  // Draws strokes by itself, then acts on them. Used by the example button.
   async function play(steps) {
     for (const s of steps) {
       if (!calm) {
@@ -210,20 +202,13 @@ function mountBoard(root, cfg) {
   }
 
   const reset = () => { state = start(); history = []; refresh(); };
-  root.querySelector("[data-undo]").addEventListener("click", () => { touched = true; if (history.length) state = history.pop(), refresh(); });
-  root.querySelector("[data-reset]").addEventListener("click", () => { touched = true; reset(); });
+  root.querySelector("[data-undo]").addEventListener("click", () => { if (history.length) state = history.pop(), refresh(); });
+  root.querySelector("[data-reset]").addEventListener("click", () => { reset(); });
   const show = root.querySelector("[data-show]");
-  if (show) show.addEventListener("click", async () => { touched = true; show.disabled = true; reset(); await play(cfg.example); show.disabled = false; });
+  if (show) show.addEventListener("click", async () => { show.disabled = true; reset(); await play(cfg.example); show.disabled = false; });
   code.addEventListener("click", (e) => { const l = e.target.closest(".line"); if (l && l.dataset.node) point(l.dataset.node); });
   narrow.addEventListener("change", draw);
   reset();
-
-  if (cfg.opening && !calm)
-    new IntersectionObserver((seen, o) => {
-      if (!seen[0].isIntersecting) return;
-      o.disconnect();
-      setTimeout(() => { if (!touched) play(cfg.opening); }, 1400);
-    }, { threshold: 0.6 }).observe(svg);
 }
 
 if (typeof module !== "undefined") module.exports = { readStroke, diff };

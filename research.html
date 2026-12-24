@@ -2,18 +2,18 @@
 layout: default
 title: Research
 permalink: /research/
-description: Papers by Luís F. Gomes on sketches, code and AI, each with an interactive page.
+description: Publications by Luís F. Gomes on sketches, diagrams, code review and evaluation of AI-generated code.
 ---
 <header class="page-head wrap">
   <h1>Research</h1>
-  <p>Seven papers, grouped by the question they answer. Open one to try the idea and see what we found.</p>
+  <p>My PhD was about sketches and diagrams in programming with AI. Each paper below has a page with its main results, and all but one have a demo.</p>
 </header>
 <div class="wrap">
-{% for d in site.data.directions %}
-  <section class="group">
-    <h2>{{ d.name }}</h2>
-    <p>{{ d.text }}</p>
-    <div class="rows">{% assign pubs = site.publications | where: "direction", d.id | sort: "date" | reverse %}{% for p in pubs %}{% include row.html p=p %}{% endfor %}</div>
-  </section>
+{% assign pubs = site.publications | sort: "date" | reverse %}{% for p in pubs %}
+<article class="pub">
+  <a class="art{% if p.art == 'jupyterdraw' %} on-blue{% endif %}" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include art/{{ p.art }}.svg %}</a>
+  <div><h2><a href="{{ p.url | relative_url }}">{{ p.short }}</a></h2><p>{{ p.finding }}</p></div>
+  <div class="ref"><p>{{ p.title }}</p><p class="soft">{% include authors.html authors=p.authors %}</p><p class="soft">{{ p.venue }}</p><p class="links"><a href="{{ p.paper_url | relative_url }}">PDF</a>{% for link in p.links %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}</p></div>
+</article>
 {% endfor %}
 </div>

@@ -14,67 +14,59 @@ authors:
   - David Lo
 paper_url: /assets/papers/jupyterdraw-preprint.pdf
 short:          "JupyterDraw"
+art:            jupyterdraw
 permalink:      /research/jupyterdraw/
-direction:      to-sketch
 venue:          "Preprint, 2026"
-image:          /assets/images/figures/jupyterdraw-overview.webp
-focus:          "0% 50%"
 finding: >-
-  Showing reviewers a drawing of AI-written code raised the share who caught every hidden flaw from 29% to 67%.
+  Developers reviewed AI-written notebooks with either a text summary or a diagram. 29% found both planted errors with the text and 67% with the diagram.
+image:          /assets/images/figures/jupyterdraw-overview.webp
 ---
 
-<section class="sec wrap">
-  <h2>Review this notebook before it ships</h2>
-  <p>An AI assistant wrote a notebook that predicts whether a film review is positive. It runs with no errors and recommends deploying Model B. Two things are badly wrong with it. Pick a view, then press the steps you don't trust.</p>
+<section class="sec wrap wide">
+  <h2>Demo</h2>
+  <p>This is one of the notebooks from the study. It classifies film reviews, runs without errors and recommends deploying Model B. It contains two serious errors. Select the steps where you think they are.</p>
   <div class="demo" id="review">
     <div class="seg" role="group" aria-label="How to see the notebook">
-      <button type="button" data-view="draw" aria-pressed="true">Drawing</button>
+      <button type="button" data-view="draw" aria-pressed="true">Diagram</button>
       <button type="button" data-view="text" aria-pressed="false">Text summary</button>
-      <button type="button" data-answer>Show the answers</button>
+      <button type="button" data-answer>Show the errors</button>
     </div>
-    <p class="say" aria-live="polite">Two flaws to find. Switch to the text summary to feel the difference.</p>
-    <ul class="steps split" data-pane="text" hidden></ul>
+    <p class="say" aria-live="polite">0 of 2 errors found.</p>
     <div class="pan" data-pane="draw"><div class="shot"><img src="/assets/images/figures/jupyterdraw-overview.webp" alt="Diagram of the notebook drawn by JupyterDraw, from the data file to the deployed model" width="2600" height="1055"></div></div>
-    <p class="note">The drawing is real JupyterDraw output and was used in the study. The text summary is condensed from the same steps. In the study, people had 15 minutes and the code as well.</p>
+    <ul class="steps" data-pane="text" hidden></ul>
+    <p class="note">The diagram is JupyterDraw output used in the study. The text version here is shortened. Study participants also had the code and 15 minutes per notebook.</p>
   </div>
 </section>
 
 <section class="sec wrap">
-  <h2>What happened with 26 developers</h2>
-  <p>Each person reviewed two notebooks, one with a text summary and one with a drawing. Every notebook hid exactly two flaws. These are the 24 participants who had some experience with machine learning.</p>
+  <h2>Results</h2>
+  <p>26 developers each reviewed two notebooks, one with a text summary and one with a diagram. The numbers below cover the 24 participants with machine learning experience.</p>
   <div class="cols">
-    <div>
-      {% include dots.html total=24 on=7 show="29%" color="grey" label="caught both flaws with text" %}
-      {% include dots.html total=24 on=16 show="67%" label="caught both flaws with a drawing" %}
-    </div>
-    <div>
-      <p>On average, the drawing helped people catch half a flaw more per notebook (1.67 of 2, against 1.17). The difference is statistically significant (Wilcoxon p = 0.005).</p>
-      <p>It did not slow anyone down. Among reviewers who found both flaws, those with a drawing got to the second one about two minutes sooner.</p>
-      <p>Asked which they preferred, 18 of 24 chose the drawing.</p>
-    </div>
+    {% include dots.html total=24 on=7 show="29%" color="grey" label="found both errors with text" %}
+    {% include dots.html total=24 on=16 show="67%" label="found both errors with a diagram" %}
   </div>
+  <p style="margin-top:2rem">Participants found 1.67 of 2 errors on average with the diagram and 1.17 with text (Wilcoxon p = 0.005). Among those who found both errors, the diagram group found the second about two minutes sooner. 18 of 24 preferred the diagram.</p>
 </section>
 
 <section class="sec wrap">
-  <h2>Why a drawing helps</h2>
-  <p>The flaws were not hiding inside a line of code. They were in how the steps connect, and arrows make connections visible. For each flaw they caught, reviewers rated how much the summary and the code had helped.</p>
+  <h2>How much each format helped</h2>
+  <p>For every error they found, participants rated how much the summary and the code had contributed.</p>
   <div class="chart">
-    <div class="key"><span>Drawing</span><span class="grey">Text</span></div>
-    <p class="bar sub-head">Helped more than the code did</p>
-    {% include bar.html label="Drawing" value=39 max=100 show="39%" %}
+    <div class="key"><span>Diagram</span><span class="grey">Text</span></div>
+    <p class="bar sub-head">Summary helped more than the code</p>
+    {% include bar.html label="Diagram" value=39 max=100 show="39%" %}
     {% include bar.html label="Text" value=8 max=100 show="8%" color="grey" %}
-    <p class="bar sub-head">Helped strongly or very strongly</p>
-    {% include bar.html label="Drawing" value=66 max=100 show="66%" %}
+    <p class="bar sub-head">Summary helped strongly or very strongly</p>
+    {% include bar.html label="Diagram" value=66 max=100 show="66%" %}
     {% include bar.html label="Text" value=40 max=100 show="40%" color="grey" %}
-    <p class="note">Share of caught flaws. The first difference is significant (p = 0.008), the second is marginal (p = 0.069).</p>
+    <p class="note">Share of errors found. p = 0.008 for the first comparison and p = 0.069 for the second.</p>
   </div>
 </section>
 
 <section class="sec wrap">
-  <h2>How JupyterDraw works</h2>
-  <p>JupyterDraw is an MCP server, so it runs inside the assistant a developer already uses. The model reads the notebook, draws it with Excalidraw, then looks at a picture of its own drawing and repairs overlaps and hidden labels before showing it.</p>
-  <p>To check that the drawings tell the truth, one model wrote questions about each notebook and another answered them from the drawing alone. It got 80% and 84% right on the two study notebooks. Every miss was "the drawing doesn't say", never a wrong answer.</p>
-  <p>Reviewers still want to check for themselves. Eight of them said a drawing is only useful as long as it can be trusted.</p>
+  <h2>How it works</h2>
+  <p>JupyterDraw is an MCP server that runs inside an AI coding assistant. The model reads the notebook, draws it in Excalidraw, looks at an image of the result, and fixes overlaps and hidden labels before returning it.</p>
+  <p>To measure accuracy, one model wrote questions about each notebook and another answered them using only the diagram. It answered 80% and 84% correctly on the two study notebooks. In every other case the diagram lacked the information; none of the answers were misleading.</p>
 </section>
 
 <script>
@@ -98,8 +90,8 @@ finding: >-
     ["ship", "Step 9: save Model B for deployment", "best_model.pkl", 0, [1231, 283, 1383, 356]],
   ];
   const why = {
-    1: "Yes. Training and test text are cleaned differently, so the model is tested on words it never learned to read.",
-    2: "Yes. Model B is scored on made-up labels and made-up predictions. Nobody ever tested it, and it is the one being deployed.",
+    1: "Error found: the training and test text are cleaned differently, so the test words do not match the vocabulary the model learned.",
+    2: "Error found: Model B is scored on randomly generated labels and predictions, so its accuracy means nothing. It is also the model being deployed.",
   };
   const root = document.getElementById("review"), say = root.querySelector(".say"), found = new Set();
   const list = root.querySelector("ul"), shot = root.querySelector(".shot");
@@ -119,12 +111,12 @@ finding: >-
       root.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.view));
     } else if ("answer" in b.dataset) {
       mark(1); mark(2);
-      say.textContent = "Flaw one: training and test text are cleaned differently. Flaw two: Model B is scored on made-up data, then deployed.";
+      say.textContent = "Step 4 cleans the training and test text differently. Step 7 scores Model B on randomly generated data.";
     } else {
       const s = steps.find((x) => x[0] === b.dataset.id);
-      if (!s[3]) return void (say.textContent = `"${s[1]}" is fine. ${found.size ? "One flaw left." : "Keep looking."}`);
+      if (!s[3]) return void (say.textContent = `No error in "${s[1]}". ${found.size} of 2 errors found.`);
       mark(s[3]);
-      say.textContent = why[s[3]] + (found.size === 2 ? " That's both. You would have stopped this one." : " One flaw left.");
+      say.textContent = why[s[3]] + ` ${found.size} of 2 errors found.`;
     }
   });
 })();

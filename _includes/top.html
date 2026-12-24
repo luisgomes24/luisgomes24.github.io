@@ -1,0 +1,6 @@
+<header class="top{% unless include.bare %} wrap{% endunless %}">
+  <a class="name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <nav aria-label="Main">
+    {% for item in site.data.navigation %}<a href="{{ item.url | relative_url }}"{% if item.url == page.url or item.url == '/research/' and page.collection == 'publications' %} aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
+  </nav>
+</header>

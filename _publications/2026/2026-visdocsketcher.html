@@ -13,42 +13,41 @@ paper_url: /assets/papers/visdocsketcher.pdf
 links:
   arXiv: https://arxiv.org/abs/2509.11942
 short:          "VisDocSketcher"
+art:            visdocsketcher
 permalink:      /research/visdocsketcher/
-direction:      to-sketch
 venue:          "arXiv, 2025"
-image:          /assets/images/figures/visdocsketcher-example.webp
-focus:          "50% 0%"
 finding: >-
-  A team of AI agents reads a notebook and draws it, and a second method grades the drawing with no answer key.
+  Five LLM agents generate a diagram from a Jupyter notebook. A second method scores the diagram without needing a reference drawing.
+image:          /assets/images/figures/visdocsketcher-example.webp
 ---
 
-<section class="sec wrap">
-  <h2>Follow a notebook through the team</h2>
-  <p>One agent supervises and four do the work. Step through what each one hands over for a short notebook about advertising and sales.</p>
+<section class="sec wrap wide">
+  <h2>Demo</h2>
+  <p>What each agent produces for a short notebook that analyses advertising spend and sales.</p>
   <div class="demo" id="agents">
     <div class="seg" role="group" aria-label="Agents"></div>
     <p class="say" aria-live="polite"></p>
     <div data-out></div>
-    <p class="note">The final drawing is real VisDocSketcher output (Figure 1 in the paper). The files in between are shortened reconstructions, written for this page to show what each agent does.</p>
+    <p class="note">The final diagram is VisDocSketcher output (Figure 1 in the paper). The intermediate files are shortened reconstructions written for this page.</p>
   </div>
 </section>
 
 <section class="sec wrap">
-  <h2>Grading a drawing with no answer key</h2>
-  <p>There is no single correct drawing of a program, so what do you compare against? Our answer is to go back the other way. Give the drawing to a tool that turns sketches into code, and compare that code with the original. If the drawing kept what matters, the code comes back similar.</p>
-  <p>To test the idea, we took drawings made by people and paired each with its own notebook and with a random one. A good score should tell the two apart. A result of 1 means it always does, and 0.5 means it is guessing.</p>
+  <h2>Scoring a diagram</h2>
+  <p>There is no single correct diagram of a program to compare against. Our method, AutoSketchEval, generates code from the diagram and compares it with the original code. A diagram that kept the important information produces similar code.</p>
+  <p>To test the method, we paired human-made diagrams with their own notebook and with a random one, and measured how well the score separated the two.</p>
   <div class="chart">
     {% include bar.html label="CodeBERTScore F1" value=1.0 max=1 show="1.000" %}
     {% include bar.html label="CodeBERTScore precision" value=1.0 max=1 show="1.000" %}
     {% include bar.html label="CodeBLEU" value=0.978 max=1 show="0.978" %}
     {% include bar.html label="CodeBLEU data flow" value=0.871 max=1 show="0.871" %}
-    <p class="note">How well each code-similarity metric separates matching from mismatched drawings (AUC).</p>
+    <p class="note">AUC by code-similarity metric. 0.5 is chance.</p>
   </div>
 </section>
 
 <section class="sec wrap">
-  <h2>Better than a template on every measure</h2>
-  <p>We compared VisDocSketcher with a simple program that fills in a template from the notebook's structure.</p>
+  <h2>Results</h2>
+  <p>Compared with a baseline that fills in a template from the notebook's structure.</p>
   <div class="chart">
     <div class="key"><span>VisDocSketcher</span><span class="grey">Template</span></div>
     {% assign rows = "CodeBERTScore F1,0.836,0.753|CodeBERTScore precision,0.863,0.784|CodeBLEU,0.333,0.177|CodeBLEU data flow,0.342,0.125" | split: "|" %}
@@ -57,55 +56,45 @@ finding: >-
     {% include bar.html label="VisDocSketcher" value=a max=1 %}
     {% include bar.html label="Template" value=b max=1 color="grey" %}
     {% endfor %}
-    <p class="note">Average similarity between the original code and the code rebuilt from the drawing, from 0 to 1.</p>
+    <p class="note">Mean similarity between the original code and the code generated from the diagram.</p>
   </div>
 </section>
 
 <section class="sec wrap">
-  <h2>Is a team worth the wait?</h2>
-  <div class="cols">
-    <div>
-      <p>The team of agents beat a single agent in 59.3% of comparisons. It also took about eleven times longer, and on 1,000 larger notebooks fewer of its drawings rendered without errors (74.4%, against 84.9% for the single agent).</p>
-      <p>Long notebooks were hard for both. Quality fell steadily as the number of lines grew.</p>
-    </div>
-    <div class="chart">
-      {% include bar.html label="One agent" value=8.27 max=100 show="8 s" color="grey" %}
-      {% include bar.html label="Team of agents" value=93.43 max=100 show="93 s" %}
-      <p class="note">Average time to draw one notebook.</p>
-    </div>
-  </div>
+  <h2>Five agents or one</h2>
+  <p>The five agents beat a single agent in 59.3% of comparisons, but took 93 seconds per notebook instead of 8. On 1,000 larger notebooks, 74.4% of their diagrams rendered without errors, against 84.9% for the single agent. Quality dropped for both as notebooks got longer.</p>
 </section>
 
 <script>
 (() => {
   const code = (s) => { const p = document.createElement("pre"); p.className = "src"; p.tabIndex = 0; p.textContent = s; return p; };
   const agents = [
-    ["Supervisor", "The supervisor takes the request and decides who works next. It can repeat a step if the result isn't good enough.",
+    ["Supervisor", "Assigns work to the other agents and repeats a step if the result is not good enough.",
       () => code(`Request: draw Advertising.ipynb
 
 1. analyser   read the notebook
 2. sketcher   draw a first version
 3. repair     make sure it renders
 4. visuals    make it easy to read`)],
-    ["Analyser", "The analyser reads the code with static analysis and writes down where data comes from and where it goes.",
+    ["Analyser", "Uses static analysis to record where data comes from and where it goes.",
       () => code(`source      Advertising.csv -> data
 variables   data -> a (TV), b (Sales), c (Radio), d (Newspaper)
 derived     data -> corr
 outputs     histogram(a), jointplot(a, b), histogram(c),
             histogram(d), heatmap(corr)`)],
-    ["Sketcher", "The sketcher turns that report into a diagram written in Mermaid, a text format for drawings.",
+    ["Sketcher", "Writes a first diagram in Mermaid, a text format for diagrams.",
       () => code(`flowchart TD
   csv[CSV File: Advertising.csv] -->|Read CSV| data[DataFrame: data]
   data -->|Extract Column TV| a[Variable: a]
   a -->|Histogram| h1[TV Histogram (Expenditures)]
   data -->|Calculate Correlation| corr[Matrix: corr]
   corr -->|Heatmap| hm[Correlation Heatmap]`)],
-    ["Repair", "The brackets inside a label would break the drawing. The repair agent checks the syntax and fixes it.",
+    ["Repair", "Checks the Mermaid syntax and fixes it. Here, brackets inside a label would stop the diagram from rendering.",
       () => code(`- a -->|Histogram| h1[TV Histogram (Expenditures)]
 + a -->|Histogram| h1["TV Expenditures Histogram"]
 
 valid Mermaid: yes`)],
-    ["Visuals", "Last, the visuals agent adds colour, icons and small example plots, so you can tell data from charts at a glance.",
+    ["Visuals", "Adds colour, icons and small example plots.",
       () => { const i = new Image(); i.src = "/assets/images/figures/visdocsketcher-example.webp"; i.alt = "Finished sketch: a CSV file feeds a data frame, which feeds four variables and a correlation matrix, each leading to a small plot"; i.width = 1568; i.height = 1084; return i; }],
   ];
   const root = document.getElementById("agents"), seg = root.querySelector(".seg");
