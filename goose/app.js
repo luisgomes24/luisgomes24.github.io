@@ -51,7 +51,7 @@ function render(){const q=S.q,M=L.mood,T=S.stage,d=T=='done',win=d&&S.sel===0;$(
     b.className=d&&!o?'ok':d&&o==S.sel?'no':g?'gone':'';b.disabled=g||T!='honk';
     b.onclick=step(()=>{S.sel=o;S.stage='done';setTimeout(()=>$('go').focus({preventScroll:true}))});return b}));
   const r=T=='run';$('bi').src=`img/${r?'deflect':'clue'}.webp`;$('bt').textContent=r?'Deflect':'Clue';$('bs').textContent=r?L.undoSwap:S.gone.length>1?L.clueMax:L.clueTap;$('b').disabled=r?!S.old:S.gone.length>1;
-  $('snd').textContent=sound?L.soundOn:L.soundOff;$('undo').disabled=!back.length;$('go').textContent=d?L.next:L.go;store.set('goose-q3',{S,back})}
+  $('snd').textContent=sound?L.soundOn:L.soundOff;$('undo').disabled=!back.length;$('tl').hidden=T!='done'&&!(T=='ask'&&!back.length);$('go').textContent=d?L.next:L.go;store.set('goose-q3',{S,back})}
 const step=f=>()=>{back.push(copy(S));f();render()};
 const arm=x=>{end=Date.now()+1e3*(x+SCRAMBLE[0]+Math.random()*(SCRAMBLE[1]-SCRAMBLE[0]));tick=0};
 $('go').onclick=()=>{
@@ -62,6 +62,14 @@ $('a').onclick=()=>{const o={q:S.q,order:S.order};S={...draw(),stage:'run',old:o
 $('b').onclick=()=>{if(S.stage=='run'){const o={q:S.q,order:S.order};Object.assign(S,S.old,{old:o});arm(READ);render()}
   else step(()=>{const w=[1,2,3].filter(o=>!S.gone.includes(o));S.gone.push(w[Math.random()*w.length|0])})()};
 $('undo').onclick=()=>{S=back.pop();render()};$('snd').onclick=()=>{sound=!sound;store.set('goose-sound',sound);render()};
+
+/* ---- tie-break ---- */
+let T1=null,shown=false,usedB=store.get('goose-bonus')||[];
+function drawB(){let c=BONUS.filter(b=>!usedB.includes(b[3]));if(!c.length){usedB=usedB.slice(-5);c=BONUS.filter(b=>!usedB.includes(b[3]))}
+  T1=c[Math.random()*c.length|0];usedB.push(T1[3]);store.set('goose-bonus',usedB);shown=false}
+function tie(){const pt=lang=='pt',[n,ue,up,qe,qp]=T1,u=pt?up:ue,x=document.createElement('b'),y=document.createElement('span'),z=document.createElement('small');$('tq').textContent=pt?qp:qe;
+  x.textContent=u?String(n).replace(/\B(?=(\d{3})+$)/g,pt?' ':','):n;y.textContent=u||'';z.textContent=L.same;$('ta').replaceChildren(...(shown?[x,y,z]:[]));$('ta').hidden=!shown;$('tgo').textContent=shown?L.more:L.reveal}
+$('tgo').onclick=()=>{if(shown)drawB();else shown=true;tie()};
 
 /* ---- cards ---- */
 const deck=()=>{$('deck').innerHTML=CARDS.map(([k,n,g,c,x],i)=>{const[w,t]=L.cardText[i];return`<article class="gc" style="--c:${c}"><div><div><h2>${n}</h2><small>${w}</small></div><div class="art"><img src="img/${k}.webp" alt=""></div><strong>${g}</strong><p>${t}</p><small style="margin-top:auto">${L.deck(x)}</small></div></article>`}).join('')};deck();
@@ -86,10 +94,10 @@ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.l==
 
 /* ---- menu and views ---- */
 $('rays').innerHTML=Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30} 200 380)" d="M200 380L120-700h160z"/>`).join('');
-function route(){const v=['play','cards','rules'].includes(location.hash.slice(1))?location.hash.slice(1):'menu';
-  for(const x of['menu','play','cards','rules'])$(x).hidden=x!=v;
+function route(){const v=['play','cards','rules','tie'].includes(location.hash.slice(1))?location.hash.slice(1):'menu';
+  for(const x of['menu','play','cards','rules','tie'])$(x).hidden=x!=v;
   if(v!='play'&&S.stage=='run'){S.stage='ask';back=[];render()}
-  if(v=='play')awake();scrollTo(0,0)}
+  if(v=='play')awake();if(v=='tie'){if(!T1)drawB();tie()}scrollTo(0,0)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('play').hidden)awake()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,back}));
 const start=d=>{const o=d?.S?.stage?d:store.get('goose-q3'),s=o?.S;if(s&&['ask','run','honk','done'].includes(s.stage)&&s.gone&&s.lang==lang&&s.q?.length==6){S=s;back=o.back||[];if(s.stage=='run'){S.stage='ask';back=[]}}else S=draw();speak();render();route();topUp();addEventListener('hashchange',route)};
