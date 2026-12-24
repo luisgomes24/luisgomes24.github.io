@@ -1,4 +1,4 @@
-<svg class="sketch" viewBox="0 0 760 400" data-scene="{{ include.scene | default: 4 }}" aria-hidden="true"><g filter="url(#rough)"><path class="pen" d="M6 352H754"/>
+<svg class="sketch" viewBox="0 0 760 400" data-scene="{{ include.scene | default: 4 }}" aria-hidden="true"><g><path class="pen" d="M6 352H754"/>
 <use href="#page" x="16" y="160" width="122" height="160"/><text x="77" y="144">code</text>
 <rect class="box" x="176" y="40" width="450" height="290" rx="18"/>
 <path class="pen draw" pathLength="1" d="M314 226L392 140M494 140V222"/><path class="tips" d="M314 226L392 140"/><path class="tips" d="M494 140V222"/>

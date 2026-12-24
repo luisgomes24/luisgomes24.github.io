@@ -1,9 +1,9 @@
-<svg class="sketch" viewBox="0 0 760 400" data-scene="{{ include.scene | default: 4 }}" aria-hidden="true"><g filter="url(#rough)"><path class="pen" d="M6 352H754"/>
+<svg class="sketch" viewBox="0 0 760 400" data-scene="{{ include.scene | default: 4 }}" aria-hidden="true"><g><path class="pen" d="M6 352H754"/>
 <use href="#page" x="24" y="150" width="130" height="170"/><text x="89" y="134">notebook</text>
 <g data-in="1"><use href="#bot" x="380" y="190" width="137" height="162"/><path class="pen draw" pathLength="1" d="M362 262Q270 210 176 236"/><path class="pen" d="M190 224L174 236L192 246"/><text x="448" y="172">AI assistant</text></g>
 <g data-in="2"><rect class="box" x="230" y="120" width="330" height="190" rx="4"/><path class="code" d="M252 152H530M252 178H508M252 204H536M252 230H470M252 256H524M252 282H420"/><text x="395" y="102">text summary</text></g>
 <g data-in="3 4"><path class="pen draw" pathLength="1" d="M296 214L352 160M296 246L352 294M450 146H496M450 306H496"/><path class="tips" d="M296 214L352 160"/><path class="tips" d="M296 246L352 294"/><path class="tips" d="M450 146H496"/><path class="tips" d="M450 306H496"/>
 <rect class="tool" x="196" y="204" width="98" height="52" rx="5"/><text x="245" y="239">data</text><rect class="tool" x="358" y="120" width="90" height="52" rx="5"/><text x="403" y="155">clean</text><rect class="tool" x="358" y="280" width="90" height="52" rx="5"/><text x="403" y="315">clean?</text><rect class="tool" x="502" y="120" width="104" height="52" rx="5"/><text x="554" y="155">model A</text><rect class="tool" x="502" y="280" width="104" height="52" rx="5"/><text x="554" y="315">random</text></g>
-<g data-in="4"><path class="hand draw" pathLength="1" d="M350 268Q400 246 456 268Q482 310 446 340Q396 356 352 338Q328 300 356 264"/><path class="hand draw" pathLength="1" d="M494 268Q550 244 614 268Q636 310 606 340Q550 358 496 338Q474 300 500 264"/></g>
+<g data-in="4"><rect class="hand draw" pathLength="1" x="346" y="268" width="114" height="76" rx="16"/><rect class="hand draw" pathLength="1" x="490" y="268" width="128" height="76" rx="16"/></g>
 <g data-in="2 4"><use href="#dev" x="636" y="124" width="120" height="230"/></g>
 </g></svg>

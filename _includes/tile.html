@@ -1,7 +1,5 @@
 {%- assign p = include.p -%}
-<a class="tile" href="{{ p.url | relative_url }}" style="--marker:{{ p.marker }}">
+<a class="tile" href="{{ p.url | relative_url }}" style="--tint:{{ p.tint }};--deep:{{ p.deep }}">
   {% include art/{{ p.art }}.svg %}
-  <h3><span class="mark">{{ p.short }}</span></h3>
-  <p>{{ p.finding }}</p>
-  <p class="soft">{{ p.venue }}</p>
+  <div><h3>{{ p.short }}</h3><p>{{ p.finding }}</p><p class="venue">{{ p.venue }}</p></div>
 </a>

@@ -1,9 +1,9 @@
-<svg class="sketch" viewBox="0 0 760 400" data-scene="{{ include.scene | default: 4 }}" aria-hidden="true"><g filter="url(#rough)"><path class="pen" d="M6 352H754"/>
+<svg class="sketch" viewBox="0 0 760 400" data-scene="{{ include.scene | default: 4 }}" aria-hidden="true"><g><path class="pen" d="M6 352H754"/>
 <g data-in="1 2"><use href="#page" x="150" y="160" width="130" height="170"/><text x="215" y="142">AI output</text></g>
 <g data-in="1"><use href="#dev" x="440" y="124" width="120" height="230"/><text class="big" x="600" y="170">?</text></g>
 <g data-in="2"><use href="#page" x="480" y="160" width="130" height="170"/><text x="545" y="142">reference</text><path class="hand draw" pathLength="1" d="M346 232H414M346 262H414M400 206L360 288"/></g>
 <g data-in="3 4"><text x="380" y="40">AI output</text><rect class="box" x="290" y="56" width="180" height="74" rx="4"/><path class="code" d="M306 76H400M306 94H444M320 112H420"/></g>
 <g data-in="3 4" class="rest"><use href="#bot" x="190" y="200" width="100" height="120"/><use href="#bot" x="330" y="200" width="100" height="120"/><use href="#bot" x="610" y="200" width="100" height="120"/></g>
 <g data-in="3 4"><use href="#bot" x="50" y="200" width="100" height="120"/><use href="#bot" x="470" y="200" width="100" height="120"/><path class="box" d="M20 312H740V352H20Z"/></g>
-<g data-in="4"><path class="hand draw" pathLength="1" d="M42 196Q100 172 160 196Q178 260 158 330Q98 346 40 330Q24 262 48 192"/><path class="hand draw" pathLength="1" d="M462 196Q520 172 580 196Q598 260 578 330Q518 346 460 330Q444 262 468 192"/></g>
+<g data-in="4"><rect class="hand draw" pathLength="1" x="34" y="186" width="132" height="150" rx="16"/><rect class="hand draw" pathLength="1" x="454" y="186" width="132" height="150" rx="16"/></g>
 </g></svg>

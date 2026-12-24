@@ -1,8 +1,8 @@
-<svg class="sketch" viewBox="0 0 760 400" data-scene="{{ include.scene | default: 3 }}" aria-hidden="true"><g filter="url(#rough)"><path class="pen" d="M6 352H754"/>
+<svg class="sketch" viewBox="0 0 760 400" data-scene="{{ include.scene | default: 3 }}" aria-hidden="true"><g><path class="pen" d="M6 352H754"/>
 <rect class="box" x="30" y="130" width="200" height="200" rx="4"/><path class="road" d="M54 328L108 150H152L206 328Z"/><path class="lane" d="M130 164V184M130 206V232M130 256V296"/><text x="130" y="112">photo</text>
 <path class="tool" d="M296 150L372 204V262L296 316ZM464 150L388 204V262L464 316Z"/><text x="380" y="112">autoencoder</text>
 <path class="pen" d="M240 232H284M476 232H518"/><path class="tips" d="M240 232H284"/><path class="tips" d="M476 232H518"/>
 <rect class="box" x="530" y="130" width="200" height="200" rx="4"/><path class="road" d="M554 328L608 150H652L706 328Z"/><path class="lane" d="M630 164V184M630 206V232M630 256V296"/><text x="630" y="112">rebuilt</text>
 <g data-in="2 3"><path class="crack draw" pathLength="1" d="M92 316L108 288L98 270L122 248L112 226L136 204L130 186"/></g>
-<g data-in="3"><path class="hand draw" pathLength="1" d="M88 180Q120 160 152 184Q168 250 138 318Q104 340 78 312Q66 240 94 176"/></g>
+<g data-in="3"><rect class="hand draw" pathLength="1" x="74" y="168" width="82" height="156" rx="16"/></g>
 </g></svg>

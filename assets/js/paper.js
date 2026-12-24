@@ -7,7 +7,6 @@ for (const story of document.querySelectorAll(".story")) {
     if (svg.dataset.scene === String(scene) && story.dataset.on) return;
     story.dataset.on = svg.dataset.scene = scene;
     story.querySelectorAll("li").forEach((li, i) => li.classList.toggle("on", i + 1 === scene));
-    story.querySelectorAll(".step i").forEach((d, i) => d.classList.toggle("on", i + 1 === scene));
   };
   addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);

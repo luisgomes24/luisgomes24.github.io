@@ -70,11 +70,28 @@ service:
 
 teaching:
 - name: Machine Learning in Production
-  where: Carnegie Mellon University (17-745)
+  logo: cmu
+  where: Carnegie Mellon University, 17-745
   when: Spring 2026
+  text: Students build a product around a machine learning model, deploy it, and keep it running for several weeks under high load.
+  url: https://mlip-cmu.github.io/s2026/
+  topics:
+  - [MLOps and CI/CD, "Docker, Kafka"]
+  - [Monitoring, "Prometheus, Grafana"]
+  - [AI agents, "LLM-as-a-judge, MCP security"]
 - name: Software Design and Testing
+  logo: uporto
   where: University of Porto (FEUP)
   when: Fall 2024
+  text: Object-oriented design and software testing in Java.
+  topics:
+  - [Design, "SOLID principles, design patterns"]
+  - [Testing, "Software testing in Java"]
 - name: Operating Systems
+  logo: uporto
   where: University of Porto (FEUP)
   when: Fall 2022 and Fall 2023
+  text: Systems programming in C on Unix.
+  topics:
+  - [Unix, "System calls, processes"]
+  - [Concurrency, "Threads, synchronisation"]
