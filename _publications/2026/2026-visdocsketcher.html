@@ -19,6 +19,20 @@ venue:          "arXiv, 2025"
 finding: >-
   Five LLM agents generate a diagram from a Jupyter notebook. A second method scores the diagram without needing a reference drawing.
 image:          /assets/images/figures/visdocsketcher-example.webp
+marker:         "#c9eecb"
+logos:          [cmu, smu, uporto]
+affil:          "Carnegie Mellon University, Singapore Management University, University of Porto"
+story:
+  - ["Unfamiliar code", "A diagram helps developers understand it, but drawing one by hand takes time."]
+  - ["Five agents share the work", "One supervises. The others analyse the code, draw the diagram, repair it and add small plots."]
+  - ["They produce a diagram", "74.4% of the diagrams for 1,000 larger notebooks rendered without errors."]
+  - ["AutoSketchEval scores it", "It writes new code from the diagram and compares that code with the original."]
+stats:
+  - ["74.4%", "of 1,000 larger notebooks gave a valid diagram"]
+  - ["0.87 to 1.00", "AUC when separating matching diagrams from random ones"]
+  - ["59.3%", "of comparisons won against a single agent"]
+abstract: >-
+  Visual documentation is an effective tool for reducing the cognitive barrier developers face when understanding unfamiliar code, enabling more intuitive comprehension. Compared to textual documentation, it provides a higher-level understanding of the system structure and data flow. Developers usually prefer visual representations over lengthy textual descriptions for large software systems. Visual documentation is both difficult to produce and challenging to evaluate. Manually creating it is time-consuming, and currently, no existing approach can automatically generate high-level visual documentation directly from code. Its evaluation is often subjective, making it difficult to standardize and automate. To address these challenges, this paper presents the first exploration of using agentic LLM systems to automatically generate visual documentation. We introduce VisDocSketcher, the first agent-based approach that combines static analysis with LLM agents to identify key elements in the code and produce corresponding visual representations. We propose a novel evaluation framework, AutoSketchEval, for assessing the quality of generated visual documentation using code-level metrics. […] Our evaluation framework can reliably distinguish high-quality (code-aligned) visual documentation from low-quality (non-aligned) ones, achieving an AUC exceeding 0.87. Our work lays the foundation for future research on automated visual documentation by introducing practical tools that not only generate valid visual representations but also reliably assess their quality.
 ---
 
 <section class="sec wrap wide">

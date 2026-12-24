@@ -11,30 +11,37 @@ links:
 
 education:
 - name: Carnegie Mellon University
+  logo: cmu
   role: Ph.D. in Software Engineering, CMU Portugal dual degree
   date: Aug 2021 – Aug 2026
   text: Advised by Vincent Hellendoorn and Jonathan Aldrich.
 - name: University of Porto
+  logo: uporto
   role: Ph.D. in Computer Science, CMU Portugal dual degree
   date: Aug 2021 – Aug 2026
   text: Advised by Rui Abreu.
 - name: University of Minho
+  logo: uminho
   role: B.Sc. and M.Sc. in Computer Science, Intelligent Systems and Data Science
   date: Sep 2015 – Aug 2021
 
 experience:
 - name: Singapore Management University
+  logo: smu
   role: Visiting researcher with David Lo
   date: Jan – Nov 2025
   text: Built VisDocSketcher, a multi-agent system that generates diagrams from source code, and AutoSketchEval, a method for scoring them without references.
 - name: Fashable
+  logo: fashable
   role: Affiliate AI researcher at a start-up
   date: 2022 – 2025
 - name: Hubs
+  logo: hubs
   role: Data science intern, Amsterdam
   date: Mar – Jul 2021
   text: Improved the accuracy of price-prediction models by 3% and built dashboards to explain predictions to other teams.
 - name: Instituto Superior Técnico
+  logo: ist
   role: Junior software engineer, Lisbon
   date: Aug 2020 – Jan 2021
   text: Built models that predicted crowded areas on campus from Wi-Fi data during Covid-19, for an app designed for 12,000 students and 1,000 staff.
@@ -62,18 +69,12 @@ service:
   date: 2021 – 2025
 
 teaching:
-- id: ml-in-production
-  name: Machine Learning in Production
+- name: Machine Learning in Production
   where: Carnegie Mellon University (17-745)
   when: Spring 2026
-  topics: [MLOps and CI with Docker and Kafka, monitoring with Prometheus and Grafana, LLM-as-a-judge, MCP security]
-- id: software-design
-  name: Software Design and Testing
+- name: Software Design and Testing
   where: University of Porto (FEUP)
   when: Fall 2024
-  topics: [Java, SOLID principles, design patterns, software testing]
-- id: operating-systems
-  name: Operating Systems
+- name: Operating Systems
   where: University of Porto (FEUP)
   when: Fall 2022 and Fall 2023
-  topics: [C, Unix system calls, processes and threads, synchronisation]

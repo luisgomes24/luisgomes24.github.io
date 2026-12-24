@@ -20,6 +20,21 @@ venue:          "Preprint, 2026"
 finding: >-
   Developers reviewed AI-written notebooks with either a text summary or a diagram. 29% found both planted errors with the text and 67% with the diagram.
 image:          /assets/images/figures/jupyterdraw-overview.webp
+marker:         "#c3d2ff"
+logos:          [cmu, smu, uporto]
+affil:          "Carnegie Mellon University, Singapore Management University, University of Porto, Meta, Google DeepMind"
+story:
+  - ["AI writes a notebook", "It runs without errors. In our study, each notebook had two planted mistakes."]
+  - ["A developer reviews a text summary", "Both mistakes were found in 29% of these reviews."]
+  - ["JupyterDraw draws the notebook", "It turns the same code into an informal diagram."]
+  - ["A developer reviews the diagram", "Both mistakes were found in 67% of these reviews."]
+stats:
+  - ["67%", "found both mistakes with the diagram"]
+  - ["29%", "found both with a text summary"]
+  - ["26", "developers took part"]
+  - ["18 of 24", "preferred the diagram"]
+abstract: >-
+  AI agents produce more and more code that developers are expected to validate. A critical challenge emerges: developers often accept generated code without sufficient scrutiny. While some defects trigger runtime errors or visibly incorrect behavior, other flaws leave the code executable and even produce plausible outputs. In Data Science, silent flaws such as data leakage or evaluation on improper data can lead to inaccurate decisions or a misinterpretation of results. Inspecting a large volume of code is inherently effortful and time-consuming. Visual representations offer a possible way to reduce this burden. We argue that visuals of generated code can help developers build a mental model of the code without requiring them to inspect it or read long textual explanations. An informal diagram may be more accessible and engaging than a textual description, while still surfacing structural properties of the code. To evaluate this hypothesis, we built JupyterDraw to automatically generate informal diagrams from Jupyter notebooks and conducted a controlled experiment with 26 participants. We investigated whether AI-generated diagrams improve developers’ ability to detect such flaws compared to a textual overview alone. Participants reviewed two Jupyter notebooks, each containing exactly two planted methodological flaws, under a counterbalanced Latin-square design that assigns each participant one Visual (V) and one Textual (T) condition. The visual overview significantly improved detection: reviewers caught +0.50 more flaws per task (𝑑𝑧 = 0.69, 95% CI [0.21, 0.79]; Wilcoxon 𝑝 = 0.005), and the share of reviews that caught both flaws (and would therefore deploy a correct model) rose from 29% to 67%. Participants also rated the diagram more helpful than text (median 5 vs. 4, Δ = +1.38 on a 1–6 scale, 𝑑𝑧 = 0.64, 𝑝 = .011), and credited it as their primary detection channel, reasoning more structurally under it. The flaws reviewers missed in the text were not hiding inside variables and function calls, they lived in the connections between steps, a structure that diagrams expose. As agents write more and we read less of it, bringing images into review keeps developers accountable for what they ship.
 ---
 
 <section class="sec wrap wide">

@@ -16,18 +16,17 @@
   <link rel="icon" href="{{ '/assets/images/icon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Geist+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Geist+Mono:wght@400&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  {% unless page.url == '/' %}{% include top.html %}{% endunless %}
+  {% include defs.html %}
+  {% include top.html %}
   <main id="main">{{ content }}</main>
-  <footer class="foot">
-    <div class="wrap">
-      <a class="mail" href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a>
-      <p class="links">{% for l in site.data.profile.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}<a href="{{ site.data.profile.cv | relative_url }}">CV (PDF)</a></p>
-    </div>
+  <footer class="foot wrap">
+    <a href="mailto:{{ site.data.profile.email }}">{{ site.data.profile.email }}</a>
+    {% for l in site.data.profile.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}<a href="{{ site.data.profile.cv | relative_url }}">CV (PDF)</a>
   </footer>
 </body>
 </html>

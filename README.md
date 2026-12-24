@@ -7,7 +7,10 @@ bundle install
 bundle exec jekyll serve
 ```
 
-- **Add a paper:** copy a file in `_publications/`. The front matter fills the header and the lists; the HTML below it is the page. `art` names a drawing in `_includes/art/`, used on the home and research pages.
-- **Experience, education, awards, teaching, links:** `_data/profile.yml`
+- **Add a paper:** copy a file in `_publications/`. The front matter fills the opening, the drawn story, the key numbers, the abstract and the BibTeX; the HTML below it is the rest of the page.
+- **Drawings:** `_includes/art/`. Elements with `data-in="2 3"` show in scenes 2 and 3. Each scene has a `[title, text]` pair under `story` in the paper's front matter. Shared figures are in `_includes/defs.html`.
+- **Experience, education, awards, courses, links:** `_data/profile.yml`
+- **Teaching cards:** `index.html`
+- **Logos:** `_data/logos.yml`
 - **News:** one file each in `_news/`
 - **Diagram demo (Visual Loop):** `assets/js/board.js`, checked with `node tests/board.test.js`

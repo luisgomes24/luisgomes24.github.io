@@ -4,16 +4,5 @@ title: Research
 permalink: /research/
 description: Publications by Luís F. Gomes on sketches, diagrams, code review and evaluation of AI-generated code.
 ---
-<header class="page-head wrap">
-  <h1>Research</h1>
-  <p>My PhD was about sketches and diagrams in programming with AI. Each paper below has a page with its main results, and all but one have a demo.</p>
-</header>
-<div class="wrap">
-{% assign pubs = site.publications | sort: "date" | reverse %}{% for p in pubs %}
-<article class="pub">
-  <a class="art{% if p.art == 'jupyterdraw' %} on-blue{% endif %}" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include art/{{ p.art }}.svg %}</a>
-  <div><h2><a href="{{ p.url | relative_url }}">{{ p.short }}</a></h2><p>{{ p.finding }}</p></div>
-  <div class="ref"><p>{{ p.title }}</p><p class="soft">{% include authors.html authors=p.authors %}</p><p class="soft">{{ p.venue }}</p><p class="links"><a href="{{ p.paper_url | relative_url }}">PDF</a>{% for link in p.links %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}</p></div>
-</article>
-{% endfor %}
-</div>
+<header class="hero wrap"><h1>Research</h1><p class="intro">My PhD was about sketches and diagrams in programming with AI. Each paper has a page with drawings, results and, for all but one, a demo.</p></header>
+<div class="wrap tiles">{% assign pubs = site.publications | sort: "date" | reverse %}{% for p in pubs %}{% include tile.html p=p %}{% endfor %}</div>

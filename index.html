@@ -2,41 +2,54 @@
 layout: default
 ---
 {% assign d = site.data.profile %}
-<section class="hero">
-  <div class="who">
-    {% include top.html bare=true %}
-    <div>
-      <h1>Luís F. Gomes</h1>
-      <div class="bio">
-        <p>I'm a software engineering researcher. I build AI tools that turn sketches into code and code into diagrams, and I run user studies with developers to measure what those tools change.</p>
-        <p>I finished my PhD in 2026 at Carnegie Mellon University and the University of Porto, advised by Vincent Hellendoorn, Jonathan Aldrich and Rui Abreu.</p>
-      </div>
-    </div>
-    <p class="links"><a href="mailto:{{ d.email }}">Email</a>{% for l in d.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}</p>
-  </div>
-  <div class="photo"><img src="{{ '/assets/images/photos/portrait.webp' | relative_url }}" alt="Luís F. Gomes leaning on a chair, smiling" width="1400" height="1603"></div>
+<header class="hero home wrap">
+  <img class="me" src="{{ '/assets/images/photos/portrait-small.webp' | relative_url }}" alt="Luís F. Gomes" width="320" height="320">
+  <h1>Luís F. Gomes</h1>
+  <p class="intro">I'm a software engineering researcher. I build AI tools that turn sketches into code and code into diagrams, and I run user studies with developers to measure what those tools change. I finished my PhD in 2026 at Carnegie Mellon University and the University of Porto, advised by Vincent Hellendoorn, Jonathan Aldrich and Rui Abreu.</p>
+  <p class="actions"><a href="mailto:{{ d.email }}">Email</a>{% for l in d.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}</p>
+</header>
+
+<section class="band wrap" id="research">
+  <h2><span class="mark">Research</span></h2>
+  <div class="tiles">{% assign pubs = site.publications | sort: "date" | reverse %}{% for p in pubs %}{% if p.selected %}{% include tile.html p=p %}{% endif %}{% endfor %}</div>
+  <p class="more"><a href="/research/">All {{ pubs.size }} papers</a></p>
 </section>
 
-<section class="band wrap">
-  <h2>Research</h2>
-  <div class="tiles">
-    {% assign pubs = site.publications | sort: "date" | reverse %}
-    {% for p in pubs %}{% if p.selected %}{% if p.art == "jupyterdraw" %}{% include tile.html p=p size="big" %}{% else %}{% include tile.html p=p %}{% endif %}{% endif %}{% endfor %}
+<section class="band wrap" id="teaching" style="--marker:#c9eecb">
+  <h2><span class="mark">Teaching</span></h2>
+  <div class="cards">
+    <article>
+      <svg class="sketch" viewBox="0 0 300 150" aria-hidden="true"><g filter="url(#rough)"><path class="pen" d="M22 12V132H286"/><path class="line" d="M24 42L52 36L78 46L104 38L132 44L158 40L184 58L210 78L238 92L280 116"/><path class="hand" d="M24 76H286" stroke-dasharray="9 8"/><circle class="hand" cx="209" cy="77" r="13"/></g></svg>
+      <h3>Monitoring</h3>
+      <p>Tracking services and models in production with Prometheus and Grafana.</p>
+      <p class="soft">Machine Learning in Production, CMU</p>
+    </article>
+    <article>
+      <svg class="sketch" viewBox="0 0 300 150" aria-hidden="true"><g filter="url(#rough)"><rect class="tool" x="8" y="50" width="72" height="50" rx="6"/><rect class="tool" x="114" y="50" width="72" height="50" rx="6"/><rect class="tool" x="220" y="50" width="72" height="50" rx="6"/><path class="tips" d="M82 75H110"/><path class="tips" d="M188 75H216"/><path class="hand" d="M258 116Q150 156 46 118M58 112L44 117L52 130"/><text x="44" y="83">build</text><text x="150" y="83">test</text><text x="256" y="83">deploy</text></g></svg>
+      <h3>CI/CD</h3>
+      <p>Automated pipelines for software and machine learning, with Docker and Kafka.</p>
+      <p class="soft">Machine Learning in Production, CMU</p>
+    </article>
+    <article>
+      <svg class="sketch" viewBox="0 0 300 150" aria-hidden="true"><g filter="url(#rough)"><rect class="box" x="60" y="12" width="180" height="126" rx="6"/><path class="code" d="M122 42H214M122 75H200M122 108H220"/><path class="hand" d="M80 42L90 52L106 30M80 75L90 85L106 63M80 108L90 118L106 96"/></g></svg>
+      <h3>Good software practices</h3>
+      <p>SOLID principles, design patterns and software testing in Java.</p>
+      <p class="soft">Software Design and Testing, University of Porto</p>
+    </article>
   </div>
-  <p style="margin-top:2.5rem"><a href="/research/">All {{ pubs.size }} papers</a></p>
+  <p class="note">Teaching assistant for {% for c in d.teaching %}{{ c.name }} ({{ c.where }}, {{ c.when }}){% unless forloop.last %}, {% endunless %}{% endfor %}.</p>
 </section>
 
-<section class="band wrap">
-  <h2>Teaching</h2>
-  <div class="classes">
-    {% for c in d.teaching %}<a href="/teaching/#{{ c.id }}"><h3>{{ c.name }}</h3><p>{{ c.topics | join: ", " }}</p><span>{{ c.where }}, {{ c.when }}</span></a>{% endfor %}
-  </div>
+<section class="band wrap" id="experience" style="--marker:#ffe0a6">
+  <h2><span class="mark">Experience</span></h2>
+  {% include places.html items=d.experience %}
 </section>
-
-<section class="band wrap" id="experience">
-  <div class="split"><h2>Experience</h2><ul class="list">{% for i in d.experience %}<li><time>{{ i.date }}</time><div><p><strong>{{ i.name }}</strong></p><p>{{ i.role }}</p>{% if i.text %}<p class="soft">{{ i.text }}</p>{% endif %}</div></li>{% endfor %}</ul></div>
-  <div class="split"><h2>Education</h2><ul class="list">{% for i in d.education %}<li><time>{{ i.date }}</time><div><p><strong>{{ i.name }}</strong></p><p>{{ i.role }}</p>{% if i.text %}<p class="soft">{{ i.text }}</p>{% endif %}</div></li>{% endfor %}</ul></div>
-  <div class="split"><h2>Awards</h2><ul class="list">{% for i in d.awards %}<li><time>{{ i.date }}</time><p>{{ i.name }}</p></li>{% endfor %}</ul></div>
-  <div class="split"><h2>Service</h2><ul class="list">{% for i in d.service %}<li><time>{{ i.date }}</time><p>{{ i.name }}</p></li>{% endfor %}</ul></div>
-  <div class="split"><h2>News</h2><ul class="list">{% assign news = site.news | sort: "date" | reverse %}{% for n in news %}<li><time>{{ n.date | date: "%b %Y" }}</time><p>{{ n.title }}</p></li>{% endfor %}</ul></div>
+<section class="band wrap" style="--marker:#e2d2ff">
+  <h2><span class="mark">Education</span></h2>
+  {% include places.html items=d.education %}
+</section>
+<section class="band wrap three">
+  <div><h2>News</h2><ul class="list">{% assign news = site.news | sort: "date" | reverse %}{% for n in news %}<li><time>{{ n.date | date: "%b %Y" }}</time><p>{{ n.title }}</p></li>{% endfor %}</ul></div>
+  <div><h2>Awards</h2><ul class="list">{% for i in d.awards %}<li><time>{{ i.date }}</time><p>{{ i.name }}</p></li>{% endfor %}</ul></div>
+  <div><h2>Service</h2><ul class="list">{% for i in d.service %}<li><time>{{ i.date }}</time><p>{{ i.name }}</p></li>{% endfor %}</ul></div>
 </section>

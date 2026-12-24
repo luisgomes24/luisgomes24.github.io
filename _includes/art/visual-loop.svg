@@ -1,1 +1,10 @@
-<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><marker id="m-visual-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs><rect class="box" x="70" y="344" width="210" height="92" rx="6"/><text x="175.0" y="397.7" font-size="22" text-anchor="middle">main.py</text><rect class="box" x="476" y="84" width="250" height="92" rx="6"/><text x="601.0" y="137.7" font-size="22" text-anchor="middle">WeatherService</text><rect class="box" x="500" y="344" width="210" height="92" rx="6"/><text x="605.0" y="397.7" font-size="22" text-anchor="middle">utils.py</text><path class="wire" d="M200 344L468 152" marker-end="url(#m-visual-loop)" /><path class="wire" d="M604 176V336" marker-end="url(#m-visual-loop)" /><path class="pen" pathLength="1" d="M462 66C540 118 640 150 742 194"/><path class="pen" pathLength="1" d="M738 72C650 110 560 152 466 190"/><path class="pen" pathLength="1" d="M286 398C350 414 420 408 488 392M466 374L490 391L470 412"/></svg>
+<svg class="sketch" viewBox="0 0 760 400" data-scene="{{ include.scene | default: 4 }}" aria-hidden="true"><g filter="url(#rough)"><path class="pen" d="M6 352H754"/>
+<use href="#page" x="16" y="160" width="122" height="160"/><text x="77" y="144">code</text>
+<rect class="box" x="176" y="40" width="450" height="290" rx="18"/>
+<path class="pen draw" pathLength="1" d="M314 226L392 140M494 140V222"/><path class="tips" d="M314 226L392 140"/><path class="tips" d="M494 140V222"/>
+<rect class="tool" x="206" y="230" width="124" height="60" rx="5"/><text x="268" y="269">main.py</text><rect class="tool" x="398" y="74" width="190" height="62" rx="5"/><text x="493" y="114">WeatherService</text><rect class="tool" x="450" y="230" width="124" height="60" rx="5"/><text x="512" y="269">utils.py</text>
+<g data-in="2 3 4"><path class="hand draw" pathLength="1" d="M388 60L598 152M596 58L390 154"/></g>
+<g data-in="3 4"><path class="hand draw" pathLength="1" d="M338 264Q390 286 440 264M424 252L442 263L428 280"/></g>
+<g data-in="2 3"><use href="#dev" x="636" y="124" width="120" height="230"/></g>
+<g data-in="4"><use href="#bot" x="640" y="212" width="116" height="138"/></g>
+</g></svg>

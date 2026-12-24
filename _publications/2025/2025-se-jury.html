@@ -24,6 +24,20 @@ permalink:      /research/se-jury/
 venue:          "ASE 2025"
 finding: >-
   A metric that scores generated code, patches and summaries by combining several LLM judges. Its scores correlate with human ratings better than every other metric we compared.
+marker:         "#e2d2ff"
+logos:          [smu]
+affil:          "Singapore Management University, DGIST, Monash University, Nanjing University of Aeronautics and Astronautics, Huawei, Zhejiang University"
+story:
+  - ["Is the AI output correct?", "People judge this well, but it takes them a lot of time."]
+  - ["Comparing with a reference", "Metrics such as BLEU penalise correct code that is written differently."]
+  - ["Five LLM judges", "Each one uses a different strategy to decide whether the output is correct."]
+  - ["SE-Jury picks a team", "It uses 20 human-scored examples to choose the judges for each dataset, then combines their scores."]
+stats:
+  - ["64.3", "mean correlation with human ratings, out of 100"]
+  - ["49.6", "for the next best metric"]
+  - ["About half", "the cost of running all five judges"]
+abstract: >-
+  Large Language Models (LLMs) and other automated techniques have been increasingly used to support software developers by generating software artifacts such as code snippets, patches, and comments. However, accurately assessing the correctness of these generated artifacts remains a significant challenge. On one hand, human evaluation provides high accuracy but is labor-intensive and lacks scalability. On the other hand, many automatic evaluation metrics are scalable and require minimal human effort, but they often fail to accurately reflect the actual correctness of generated software artifacts. In this paper, we present SE-Jury, the first evaluation metric for LLM-as-Ensemble-Judge specifically designed to accurately assess the correctness of generated software artifacts. SE-Jury first defines five distinct evaluation strategies, each implemented as an independent judge. A dynamic team selection mechanism then identifies the most appropriate subset of judges as a team to produce a final correctness score through ensembling. We evaluate SE-Jury across a diverse set of software engineering (SE) benchmarks that span three popular SE tasks: code generation, automated program repair, and code summarization. Results demonstrate that SE-Jury consistently achieves a higher correlation with human judgments, with improvements ranging from 29.6%–140.8% over existing automatic metrics. SE-Jury reaches agreement levels with human annotators that are close to inter-annotator agreement in code generation and program repair. These findings underscore SE-Jury’s potential as a scalable and reliable alternative to human evaluation in these SE tasks.
 ---
 
 <section class="sec wrap wide">
