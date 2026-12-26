@@ -66,8 +66,8 @@ $('go').onclick=()=>{
 setInterval(()=>{if(S?.stage=='answer'){if(S.left)return;count();
     if(Date.now()>=end){S.stage='done';S.sel=-1;back=[];tone(180,0,.5,.3,'square');render()}else if(++tick%10==0&&end-Date.now()<5e3)tone(900,0,.04,.08,'square');return}
   if(S?.stage!='run')return;if(Date.now()>=end){S.stage='answer';back=[];clock(FLASH+ANSWER*1e3);honk();$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),FLASH);render()}else if(++tick%5==0)tone(900,0,.04,.08,'square')},100);
-// Before the honk, a Swap changes the question at once and restarts the hidden timer. After it, only Clues, two at most.
-$('a').onclick=step(()=>{S={...draw(),stage:'run'};arm(READ)});
+// A Swap changes the question at once and restarts the timer that is running: the hidden one before the honk, the answer clock after it.
+$('a').onclick=step(()=>{const T=S.stage;S={...draw(),stage:T};if(T=='run')arm(READ);else clock(ANSWER*1e3)});
 $('b').onclick=step(()=>{const w=[1,2,3].filter(o=>!S.gone.includes(o));S.gone.push(w[Math.random()*w.length|0])});
 $('undo').onclick=()=>{S=back.pop();if(S.stage=='run')arm(READ);else resume();render()};$('snd').onclick=()=>{sound=!sound;store.set('goose-sound',sound);render()};
 
