@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4bd23"><meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-180.png"><link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head><body>
 <section id="menu" class="view">
   <svg class="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -57,7 +57,7 @@
     <ul><li>Deal <b>5 goose cards</b> to each player. Put the rest face down.</li>
     <li>Shuffle the egg pile and keep it <b>yellow side up</b>. Each egg is one round.</li></ul></div>
     <div class="who" role="group" aria-label="Number of players" id="who"></div><div class="pile" id="pile" aria-live="polite"></div>
-    <ul data-t="setup2"><li>Leave space for <b>3 eggs</b> in front of you. That is your nest.</li><li>The last person who boiled an egg starts the first round.</li></ul></article>
+    <ul data-t="setup2"><li>Leave space for <b>3 eggs</b> in front of you. That is your nest. Keep it in order, from the <b>lowest</b> value on the left to the <b>highest</b> on the right. Broken eggs count as negative, so they go first.</li><li>The last person who boiled an egg starts the first round.</li></ul></article>
   <article class="panel"><img class="peek" src="img/target.svg" alt=""><div class="tx" data-t="round"><h2>Each round</h2>
     <ol><li><b>Start.</b> The question belongs to the player who starts the round. The egg on top of the pile is the prize. Leave it there for now.</li>
     <li><b>Read.</b> The app shows the question and reads it aloud. You have <b>15 seconds</b> to read it, with no cards. All done? Tap the button to move on.</li>
@@ -73,8 +73,8 @@
     <p>Or else:</p>
     <p><b>Break.</b> Only if you have no broken eggs in your nest. Discard the top egg, then flip one whole egg in another nest to red.</p></article>
   <article class="panel wrong" data-t="wrong"><h2>Wrong answer</h2><p>Take the top egg and put it in your nest, <b>red side up</b>.</p>
-    <p><b>Nest full?</b> First discard your lowest whole egg to make room.</p>
-    <p><b>Only broken eggs?</b> Add the new one, then discard the least bad of the four (a −1 before a −2). A wrong answer never improves your score.</p></article>
+    <p><b>Nest full?</b> Swap it for your lowest egg, the first on the left, even if that one is already broken. Discard the old egg.</p>
+    <p>Then put your nest back in order.</p></article>
   <article class="panel"><img class="peek" src="img/steal.svg" alt=""><div class="tx" data-t="win"><h2>Winning</h2><p>The game ends when the egg pile is empty and the last round is settled. Add your whole eggs and subtract your broken ones. The highest score is the Wisest Goose.</p>
     <p><b>Tied?</b> Play a bonus round. The app asks a question with a number for an answer. Each tied player says a different number, and the closest wins.</p></div>
     <a class="big purple" href="#tie" data-t="tieGo">Bonus round</a></article>
@@ -82,5 +82,5 @@
   <p class="credit" id="credit"></p>
 </section>
 <div id="flash" aria-hidden="true"><img src="img/target.svg" alt=""><b>Honk!</b></div>
-<script src="questions.js?v=11"></script><script src="questions.pt.js?v=11"></script><script src="bonus.js?v=11"></script><script src="i18n.js?v=11"></script><script src="app.js?v=11"></script>
+<script src="questions.js?v=12"></script><script src="questions.pt.js?v=12"></script><script src="bonus.js?v=12"></script><script src="i18n.js?v=12"></script><script src="app.js?v=12"></script>
 </body></html>
