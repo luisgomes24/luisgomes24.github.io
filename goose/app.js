@@ -1,8 +1,8 @@
 {
 // The honk comes at a random moment between these two, in seconds
 const SCRAMBLE=[6,15];
-// Time to answer, in seconds, once the slow phase is over
-const ANSWER=15;
+// Extra seconds before the honk after a Swap, to read the new question. Then the time to answer, which starts once the honk screen (ms) is gone
+const READ=3,ANSWER=15,FLASH=1300;
 const CARDS=[['target','Target','Assault Goose','#cf2a31',12],['steal','Steal','Sneaky Goose','#6b46a8',10],['swap','Swap','Switcharo Goose','#13788f',8],['clue','Clue','Gooselings','#2c7a2b',10],['deflect','Deflect','Guardian Goose','#4d5a66',6]];
 const PILES={2:[8,4,2],3:[10,6,4],4:[10,6,4],5:[12,8,6]};
 const E='M30 4C45 4 55 28 55 44S44 70 30 70 5 60 5 44 15 4 30 4z';
@@ -44,30 +44,32 @@ const honk=()=>{for(const t of[0,.32]){tone(440,t,.26,.35,'sawtooth');tone(335,t
 const awake=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch{}};
 const say=(b,t)=>{const x=document.createElement('b');x.textContent=b;$('say').replaceChildren(...(b?[x]:[]),t)};
 function render(){const q=S.q,M=L.mood,T=S.stage,d=T=='done',late=d&&S.sel===-1,win=d&&S.sel===0;$('play').className='view '+T;$('q').textContent=q[1];$('q').classList.toggle('long',q[1].length>75);
-  $('mood').src=`img/${T=='honk'?'swap':T=='run'?'target':T=='answer'?'swap':d?(win?'clue':'deflect'):'steal'}.svg`;
-  if(T=='honk')say(...M.honk);else if(T=='run')say(...M.run);else if(T=='answer')say(...M.answer);else if(d)say(...(win?M.win:late?M.late:M.lose));else say(q[0],M.ask);
+  $('mood').src=`img/${T=='run'?'target':d?(win?'clue':'deflect'):'steal'}.svg`;
+  if(T=='run')say(...M.run);else if(T=='answer')say(...M.answer);else if(d)say(...(win?M.win:late?M.late:M.lose));else say(q[0],M.ask);
   $('opts').replaceChildren(...S.order.map((o,k)=>{const b=document.createElement('button'),g=S.gone.includes(o),l=document.createElement('b'),t=document.createElement('span'),e=document.createElement('em');
     l.textContent='ABCD'[k];t.textContent=q[2+o];e.textContent=d&&!o?L.correct:d&&o==S.sel?L.chosen:'';b.append(l,t,e);
     b.className=d&&!o?'ok':d&&o==S.sel?'no':g?'gone':'';b.disabled=g||T!='answer';
     b.onclick=step(()=>{back[back.length-1].left=end-Date.now();S.sel=o;S.stage='done';setTimeout(()=>$('go').focus({preventScroll:true}))});return b}));
-  $('bs').textContent=S.gone.length>1?L.clueMax:L.clueTap;$('a').disabled=S.gone.length>0;$('b').disabled=S.gone.length>1;
-  $('snd').textContent=sound?L.soundOn:L.soundOff;$('undo').disabled=!back.length;$('tl').hidden=T!='done'&&!(T=='ask'&&!back.length);$('go').textContent=d?L.next:T=='honk'?L.answer(ANSWER):L.go;store.set('goose-q3',{S,back})}
-const step=f=>()=>{back.push(copy(S));f();render()};
-const arm=()=>{end=Date.now()+1e3*(SCRAMBLE[0]+Math.random()*(SCRAMBLE[1]-SCRAMBLE[0]));tick=0};
+  $('bs').textContent=S.gone.length>1?L.clueMax:L.clueTap;$('b').disabled=S.gone.length>1;
+  $('snd').textContent=sound?L.soundOn:L.soundOff;$('undo').disabled=!back.length;$('tl').hidden=T!='done'&&!(T=='ask'&&!back.length);$('go').textContent=d?L.next:L.go;store.set('goose-q3',{S,back})}
+const early=()=>S.stage=='answer'&&end-Date.now()>ANSWER*1e3; // ignore taps meant for the screen before the honk
+const step=f=>()=>{if(early())return;back.push(copy(S));f();render()};
+const arm=(x=0)=>{end=Date.now()+1e3*(x+SCRAMBLE[0]+Math.random()*(SCRAMBLE[1]-SCRAMBLE[0]));tick=0};
 const clock=ms=>{end=Date.now()+ms;tick=0;count()};
-const count=()=>{const s=Math.max(0,(end-Date.now())/1e3),e=$('sec');e.textContent=Math.ceil(s);e.style.setProperty('--p',s/ANSWER);e.classList.toggle('hurry',s<=5)};
-const stopClock=()=>{if(S.stage=='run'){S.stage='ask';back=[]}else if(S.stage=='answer')S=back.pop()||{...S,stage:'honk'}};
+const count=()=>{const s=Math.min(ANSWER,Math.max(0,(end-Date.now())/1e3)),e=$('sec');e.textContent=Math.ceil(s);e.style.setProperty('--p',s/ANSWER);e.classList.toggle('hurry',s<=5)};
+// Leaving the question pauses the answer clock
+const pause=()=>{if(S.stage=='run'){S.stage='ask';back=[]}else if(S.stage=='answer'&&!S.left)S.left=Math.max(1e3,end-Date.now())};
+const resume=()=>{if(S.stage=='answer'&&S.left){clock(S.left);delete S.left}};
 $('go').onclick=()=>{
   if(S.stage=='done'){S=draw();back=[];render();scrollTo(0,0)}
-  else if(S.stage=='honk')step(()=>{S.stage='answer';clock(ANSWER*1e3)})();
   else step(()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}awake();S.stage='run';arm()})()};
-setInterval(()=>{if(S?.stage=='answer'){count();
-    if(Date.now()>=end){S.stage='done';S.sel=-1;tone(180,0,.5,.3,'square');render()}else if(++tick%10==0&&end-Date.now()<5e3)tone(900,0,.04,.08,'square');return}
-  if(S?.stage!='run')return;if(Date.now()>=end){S.stage='honk';back=[];honk();$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),1300);render()}else if(++tick%5==0)tone(900,0,.04,.08,'square')},100);
-// Slow phase, after the honk: one card per player, and whoever answers plays last. So no Swap can follow a Clue. Whoever answers may play up to two Clues.
-$('a').onclick=step(()=>{S={...draw(),stage:'honk'}});
+setInterval(()=>{if(S?.stage=='answer'){if(S.left)return;count();
+    if(Date.now()>=end){S.stage='done';S.sel=-1;back=[];tone(180,0,.5,.3,'square');render()}else if(++tick%10==0&&end-Date.now()<5e3)tone(900,0,.04,.08,'square');return}
+  if(S?.stage!='run')return;if(Date.now()>=end){S.stage='answer';back=[];clock(FLASH+ANSWER*1e3);honk();$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),FLASH);render()}else if(++tick%5==0)tone(900,0,.04,.08,'square')},100);
+// Before the honk, a Swap changes the question at once and restarts the hidden timer. After it, only Clues, two at most.
+$('a').onclick=step(()=>{S={...draw(),stage:'run'};arm(READ)});
 $('b').onclick=step(()=>{const w=[1,2,3].filter(o=>!S.gone.includes(o));S.gone.push(w[Math.random()*w.length|0])});
-$('undo').onclick=()=>{S=back.pop();if(S.stage=='answer')clock(Math.max(S.left||0,1e3));render()};$('snd').onclick=()=>{sound=!sound;store.set('goose-sound',sound);render()};
+$('undo').onclick=()=>{S=back.pop();if(S.stage=='run')arm(READ);else resume();render()};$('snd').onclick=()=>{sound=!sound;store.set('goose-sound',sound);render()};
 
 /* ---- tie-break ---- */
 let T1=null,shown=false,usedB=store.get('goose-bonus')||[];
@@ -105,10 +107,10 @@ function aim(){const h=$('hero').getBoundingClientRect(),m=$('aim').parentNode.g
 addEventListener('resize',aim);document.fonts?.ready.then(aim);
 function route(){const v=['play','cards','rules','tie'].includes(location.hash.slice(1))?location.hash.slice(1):'menu';
   for(const x of['menu','play','cards','rules','tie'])$(x).hidden=x!=v;
-  if(v!='play'&&(S.stage=='run'||S.stage=='answer')){stopClock();render()}
+  if(v!='play'){pause();render()}else resume();
   if(v=='menu')aim();if(v=='play')awake();if(v=='tie'){if(!T1)drawB();tie()}scrollTo(0,0)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('play').hidden)awake()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,back}));
-const start=d=>{const o=d?.S?.stage?d:store.get('goose-q3'),s=o?.S;if(s&&['ask','run','honk','answer','done'].includes(s.stage)&&s.gone&&s.lang==lang&&s.q?.length==6){S=s;back=o.back||[];stopClock()}else S=draw();speak();render();route();topUp();addEventListener('hashchange',route)};
+const start=d=>{const o=d?.S?.stage?d:store.get('goose-q3'),s=o?.S;if(s&&['ask','run','answer','done'].includes(s.stage)&&s.gone&&s.lang==lang&&s.q?.length==6){S=s;back=o.back||[];if(s.stage=='answer')s.left=ANSWER*1e3;pause()}else S=draw();speak();render();route();topUp();addEventListener('hashchange',route)};
 hot?.ready?hot.ready(start):start(hot?.data);
 }

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4bd23"><meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-180.png"><link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head><body>
 <section id="menu" class="view">
   <svg class="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -52,7 +52,7 @@
 <section id="rules" class="view" hidden>
   <header><a class="chip" href="#menu">Menu</a><a class="chip" href="#cards" data-t="cards">Cards</a></header>
   <h1 data-t="how">How to play</h1>
-  <p class="intro" data-t="intro">Pass the question, steal it or hide from it. When the phone honks, you know who has to answer. You just don't know what.</p>
+  <p class="intro" data-t="intro">Pass the question, steal it or hide from it. When the phone honks, whoever has it must answer.</p>
   <article class="panel"><div class="tx" data-t="setup"><h2>Setup</h2>
     <ul><li>Deal <b>5 goose cards</b> to each player. Put the rest face down.</li>
     <li>Shuffle the egg pile and keep it <b>yellow side up</b>. Each egg is one round.</li></ul></div>
@@ -61,12 +61,12 @@
   <article class="panel"><img class="peek" src="img/target.svg" alt=""><div class="tx" data-t="round"><h2>Each round</h2>
     <ol><li><b>Start.</b> The question belongs to the player who starts the round. The egg on top of the pile is the prize. Leave it there for now.</li>
     <li><b>Read.</b> Someone reads the question and options aloud, then taps the button.</li>
-    <li><b>Fast phase.</b> The timer is running. Play <b>Target, Steal and Deflect</b>, with no turns and no limit.</li>
-    <li><b>Honk!</b> Stop. Whoever has the question is the one who will answer.</li>
-    <li><b>Slow phase.</b> Go once around the table, starting left of whoever will answer. On your turn, play <b>one card</b> or pass. Whoever answers goes last and can play one Swap or <b>up to two Clues</b>. The others can only play <b>Swap</b>.</li>
-    <li><b>Answer.</b> After that one lap, whoever has the question taps Answer. They have <b>15 seconds</b>. Running out of time counts as a wrong answer.</li>
+    <li><b>Play.</b> The hidden timer is running. Play <b>Target, Steal, Swap and Deflect</b>, with no turns and no limit. For a Swap, tap the button in the app and read the new question. The timer restarts.</li>
+    <li><b>Honk!</b> Stop. Whoever has the question is the one who answers.</li>
+    <li><b>Answer.</b> You have <b>15 seconds</b> and can play <b>up to two Clues</b>, which nobody can cancel. Running out of time counts as a wrong answer.</li>
     <li><b>Refill.</b> Settle the top egg. You may discard <b>up to 2 cards</b>. Then draw back up to 5.</li></ol>
-    <p><b>Choose your hand well.</b> Some cards only work in the fast phase and others only in the slow one. <b>Deflect</b> works at any moment, even out of turn, until the answer timer starts. If the card was already used in the app, tap Undo.</p>
+    <p><b>Choose your hand well.</b> Clue only helps the player who answers. The other cards only work before the honk.</p>
+    <p><b>Deflect on a Swap?</b> Tap Undo in the app. The previous question comes back and the timer restarts.</p>
     <p>The player to the left of whoever answered starts the next round.</p>
     <p><b>Two cards at once?</b> The first to touch the table counts. If the goose pile runs out, shuffle the discards.</p></div></article>
   <article class="panel right" data-t="right"><h2>Right answer</h2><p><b>Keep.</b> Take the top egg and put it in your nest, yellow side up. Use a free space, or discard one of your eggs, whole or broken.</p>
@@ -82,5 +82,5 @@
   <p class="credit" id="credit"></p>
 </section>
 <div id="flash" aria-hidden="true"><img src="img/target.svg" alt=""><b>Honk!</b></div>
-<script src="questions.js?v=7"></script><script src="questions.pt.js?v=7"></script><script src="bonus.js?v=7"></script><script src="i18n.js?v=7"></script><script src="app.js?v=7"></script>
+<script src="questions.js?v=8"></script><script src="questions.pt.js?v=8"></script><script src="bonus.js?v=8"></script><script src="i18n.js?v=8"></script><script src="app.js?v=8"></script>
 </body></html>
