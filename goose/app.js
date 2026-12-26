@@ -41,21 +41,9 @@ function draw(){const B=bank();let c=B.filter(q=>!seen.includes(hash(q[1])));if(
   return{stage:'ask',lang,q,order:shuf([0,1,2,3]),gone:[],sel:null}}
 function tone(f,t,d,v,type){if(!ac||!sound)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*.72,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}
 const honk=()=>{for(const t of[0,.32]){tone(440,t,.26,.35,'sawtooth');tone(335,t,.26,.3,'square')}try{navigator.vibrate?.([200,100,300])}catch{}};
-/* ---- reading aloud ----
-   Uses the free voices of the phone itself. A new question is read out with its options, one short piece at a time because some browsers cut long ones. */
-const synth=window.speechSynthesis;let voiceOn=store.get('goose-voice')!==false,talk=null;
-const voices=()=>{try{return synth?.getVoices()||[]}catch{return[]}};
-const tag=v=>v.lang.replace('_','-').toLowerCase();
-const voice=()=>{const own=voices().filter(v=>tag(v).startsWith(lang)),best=lang=='pt'?['pt-pt']:['en-gb','en-us'];return best.map(b=>own.find(v=>tag(v)==b)).find(Boolean)||own[0]};
-const canTalk=()=>!!synth&&(!voices().length||!!voice()); // an empty list can just mean the voices are still loading
-const hush=()=>{talk=null;try{synth?.cancel()}catch{}};
-function readAloud(){hush();if(!voiceOn||!canTalk())return;const v=voice(),me=talk={on:false};
-  me.parts=[S.q[1],...S.order.map((o,k)=>'ABCD'[k]+': '+S.q[2+o]+'.')].map((t,i,a)=>{const u=new SpeechSynthesisUtterance(t);u.lang=v?.lang.replace('_','-')||(lang=='pt'?'pt-PT':'en-GB');if(v)u.voice=v;
-    u.onstart=()=>me.on=true;u.onerror=()=>me.on=false;if(i==a.length-1)u.onend=()=>me.on=false;return u});
-  try{me.parts.forEach(u=>synth.speak(u))}catch{talk=null}}
 const awake=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch{}};
 const say=(b,t)=>{const x=document.createElement('b');x.textContent=b;$('say').replaceChildren(...(b?[x]:[]),t)};
-function render(){const q=S.q,M=L.mood,T=S.stage,d=T=='done',late=d&&S.sel===-1,win=d&&S.sel===0;$('play').className='view '+T;$('q').textContent=T=='ask'?(!canTalk()?L.noVoiceHint:voiceOn?L.ready:L.readyQuiet):q[1];$('q').classList.toggle('long',T!='ask'&&q[1].length>75);
+function render(){const q=S.q,M=L.mood,T=S.stage,d=T=='done',late=d&&S.sel===-1,win=d&&S.sel===0;$('play').className='view '+T;$('q').textContent=T=='ask'?L.ready:q[1];$('q').classList.toggle('long',T!='ask'&&q[1].length>75);
   $('mood').src=`img/${T=='run'?'target':d?(win?'clue':'deflect'):'steal'}.svg`;
   if(T=='ask')say(...M.ask);else if(T=='run')say(...M.run);else if(T=='answer')say(...M.answer);else if(d)say(...(win?M.win:late?M.late:M.lose));else say(q[0],M.read);
   $('opts').replaceChildren(...S.order.map((o,k)=>{const b=document.createElement('button'),g=S.gone.includes(o),l=document.createElement('b'),t=document.createElement('span'),e=document.createElement('em');
@@ -63,35 +51,32 @@ function render(){const q=S.q,M=L.mood,T=S.stage,d=T=='done',late=d&&S.sel===-1,
     b.className=d&&!o?'ok':d&&o==S.sel?'no':g?'gone':'';b.disabled=g||T!='answer';
     b.onclick=step(()=>{back[back.length-1].left=end-Date.now();S.sel=o;S.stage='done';setTimeout(()=>$('go').focus({preventScroll:true}))});return b}));
   $('bs').textContent=S.gone.length>1?L.clueMax:L.clueTap;$('b').disabled=S.gone.length>1;
-  $('snd').textContent=sound?L.soundOn:L.soundOff;$('undo').disabled=!back.length;$('tl').hidden=T!='done'&&!(T=='ask'&&!back.length);$('go').textContent=d?L.next:T=='read'?L.skip:L.go;$('vo').textContent=!canTalk()?L.noVoice:voiceOn?L.voiceOn:L.voiceOff;$('vo').disabled=!canTalk();$('vo').setAttribute('aria-pressed',voiceOn&&canTalk());store.set('goose-q3',{S,back})}
+  $('snd').textContent=sound?L.soundOn:L.soundOff;$('undo').disabled=!back.length;$('tl').hidden=T!='done'&&!(T=='ask'&&!back.length);$('go').textContent=d?L.next:T=='read'?L.skip:L.go;store.set('goose-q3',{S,back})}
 const early=()=>S.stage=='answer'&&end-Date.now()>ANSWER*1e3; // ignore taps meant for the screen before the honk
 const step=f=>()=>{if(early())return;back.push(copy(S));f();render()};
 const arm=()=>{end=Date.now()+1e3*(SCRAMBLE[0]+Math.random()*(SCRAMBLE[1]-SCRAMBLE[0]));tick=0};
 const clock=ms=>{end=Date.now()+ms;tick=0;count()};
 const count=()=>{const r=S.stage=='read',all=r?READ:ANSWER,s=Math.min(all,Math.max(0,(end-Date.now())/1e3)),e=$('sec');e.textContent=Math.ceil(s);e.style.setProperty('--p',s/all);e.classList.toggle('hurry',!r&&s<=5)};
 // Every new question gets time to be read. S.then says what follows: 'run' (hidden timer) or 'answer' (Swap after the honk)
-const read=()=>{S.stage='read';clock(READ*1e3);readAloud()};
-const readDone=()=>{hush();S.stage=S.then;if(S.stage=='run')arm();else clock(ANSWER*1e3);render()};
+const read=()=>{S.stage='read';clock(READ*1e3)};
+const readDone=()=>{S.stage=S.then;if(S.stage=='run')arm();else clock(ANSWER*1e3);render()};
 // Leaving the question pauses the answer clock
-const pause=()=>{if(S.stage=='read'){hush();S.left=1}else if(S.stage=='run'){S.stage='ask';back=[]}else if(S.stage=='answer'&&!S.left)S.left=Math.max(1e3,end-Date.now())};
+const pause=()=>{if(S.stage=='read')S.left=1;else if(S.stage=='run'){S.stage='ask';back=[]}else if(S.stage=='answer'&&!S.left)S.left=Math.max(1e3,end-Date.now())};
 const resume=()=>{if(S.stage=='read'&&S.left){delete S.left;read()}else if(S.stage=='answer'&&S.left){clock(S.left);delete S.left}};
 $('go').onclick=()=>{
   // The button to skip the reading appears where "Next question" was, so ignore a double tap
   if(S.stage=='read'){if(end-Date.now()<READ*1e3-800)readDone();return}
   try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}awake();
   if(S.stage=='done')S=draw();back=[];S.then='run';read();render();scrollTo(0,0)};
-$('vo').onclick=()=>{voiceOn=!voiceOn;store.set('goose-voice',voiceOn);if(S.stage=='read')voiceOn?readAloud():hush();render()};
-try{synth?.addEventListener('voiceschanged',()=>render())}catch{}
 setInterval(()=>{
-  // Never cut the voice off, but don't wait for a stuck one either
-  if(S?.stage=='read'){if(S.left)return;count();if(Date.now()>=end&&!(talk?.on&&Date.now()<end+3e4))readDone();return}
+  if(S?.stage=='read'){if(S.left)return;count();if(Date.now()>=end)readDone();return}
   if(S?.stage=='answer'){if(S.left)return;count();
     if(Date.now()>=end){S.stage='done';S.sel=-1;back=[];tone(180,0,.5,.3,'square');render()}else if(++tick%10==0&&end-Date.now()<5e3)tone(900,0,.04,.08,'square');return}
   if(S?.stage!='run')return;if(Date.now()>=end){S.stage='answer';back=[];clock(FLASH+ANSWER*1e3);honk();$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),FLASH);render()}else if(++tick%5==0)tone(900,0,.04,.08,'square')},100);
 // A Swap changes the question at once. After the time to read it, the timer that was running starts again: the hidden one before the honk, the answer clock after it.
 $('a').onclick=step(()=>{const T=S.stage;if(T=='answer')back[back.length-1].left=Math.max(1e3,end-Date.now());S={...draw(),then:T};read()});
 $('b').onclick=step(()=>{const w=[1,2,3].filter(o=>!S.gone.includes(o));S.gone.push(w[Math.random()*w.length|0])});
-$('undo').onclick=()=>{hush();S=back.pop();if(S.stage=='run')arm();else resume();render()};$('snd').onclick=()=>{sound=!sound;store.set('goose-sound',sound);render()};
+$('undo').onclick=()=>{S=back.pop();if(S.stage=='run')arm();else resume();render()};$('snd').onclick=()=>{sound=!sound;store.set('goose-sound',sound);render()};
 
 /* ---- tie-break ---- */
 let T1=null,shown=false,usedB=store.get('goose-bonus')||[];
@@ -120,7 +105,7 @@ function speak(){L=lang=='pt'?PT:EN;document.documentElement.lang=lang=='pt'?'pt
   document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
   $('credit').innerHTML=lang=='pt'?`${BANK_PT.length} perguntas em português.`:`${BANK.length} built-in questions, plus more from the <a href="https://opentdb.com">Open Trivia Database</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>) when you are online.`;
   deck();eggCards();pile();dots.forEach((b,i)=>b.setAttribute('aria-current',i==0));at=0;$('deck').scrollLeft=0}
-document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.l==lang)return;lang=b.dataset.l;store.set('goose-lang',lang);hush();speak();S=draw();back=[];render()});
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.l==lang)return;lang=b.dataset.l;store.set('goose-lang',lang);speak();S=draw();back=[];render()});
 
 /* ---- menu and views ---- */
 $('rays').innerHTML=Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M0 0L-178-2400h356z"/>`).join('');
