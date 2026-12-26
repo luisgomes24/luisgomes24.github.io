@@ -1,8 +1,6 @@
 {
 // The honk comes at a random moment between these two, in seconds
 const SCRAMBLE=[6,15];
-// Extra seconds after a Swap, to read the new question
-const READ=3;
 const CARDS=[['target','Target','Assault Goose','#cf2a31',12],['steal','Steal','Sneaky Goose','#6b46a8',10],['swap','Swap','Switcharo Goose','#13788f',8],['clue','Clue','Gooselings','#2c7a2b',10],['deflect','Deflect','Guardian Goose','#4d5a66',6]];
 const PILES={2:[8,4,2],3:[10,6,4],4:[10,6,4],5:[12,8,6]};
 const E='M30 4C45 4 55 28 55 44S44 70 30 70 5 60 5 44 15 4 30 4z';
@@ -38,29 +36,29 @@ function draw(){const B=bank();let c=B.filter(q=>!seen.includes(hash(q[1])));if(
   if(!c.length){const h=B.map(q=>hash(q[1])),keep=new Set(seen.filter(x=>h.includes(x)).slice(-15));seen=seen.filter(x=>!h.includes(x)||keep.has(x));c=B.filter(q=>!keep.has(hash(q[1])))}
   const q=c[Math.random()*c.length|0];seen=seen.concat(hash(q[1])).slice(-4000);store.set('goose-seen',seen);
   if(web.includes(q)){web=web.filter(x=>x!=q);store.set('goose-web',web)}topUp();
-  return{stage:'ask',lang,q,order:shuf([0,1,2,3]),gone:[],sel:null,old:null}}
+  return{stage:'ask',lang,q,order:shuf([0,1,2,3]),gone:[],sel:null}}
 function tone(f,t,d,v,type){if(!ac||!sound)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*.72,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}
 const honk=()=>{for(const t of[0,.32]){tone(440,t,.26,.35,'sawtooth');tone(335,t,.26,.3,'square')}try{navigator.vibrate?.([200,100,300])}catch{}};
 const awake=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch{}};
 const say=(b,t)=>{const x=document.createElement('b');x.textContent=b;$('say').replaceChildren(...(b?[x]:[]),t)};
 function render(){const q=S.q,M=L.mood,T=S.stage,d=T=='done',win=d&&S.sel===0;$('play').className='view '+T;$('q').textContent=q[1];$('q').classList.toggle('long',q[1].length>75);
-  $('mood').src=`img/${T=='honk'?'target':T=='run'?'swap':d?(win?'clue':'deflect'):'steal'}.webp`;
-  if(T=='honk')say(...M.honk);else if(T=='run')say(M.run,q[0]);else if(d)say(...(win?M.win:M.lose));else say(q[0],M.ask);
+  $('mood').src=`img/${T=='honk'?'swap':T=='run'?'target':d?(win?'clue':'deflect'):'steal'}.webp`;
+  if(T=='honk')say(...M.honk);else if(T=='run')say(...M.run);else if(d)say(...(win?M.win:M.lose));else say(q[0],M.ask);
   $('opts').replaceChildren(...S.order.map((o,k)=>{const b=document.createElement('button'),g=S.gone.includes(o),l=document.createElement('b'),t=document.createElement('span'),e=document.createElement('em');
     l.textContent='ABCD'[k];t.textContent=q[2+o];e.textContent=d&&!o?L.correct:d&&o==S.sel?L.chosen:'';b.append(l,t,e);
     b.className=d&&!o?'ok':d&&o==S.sel?'no':g?'gone':'';b.disabled=g||T!='honk';
     b.onclick=step(()=>{S.sel=o;S.stage='done';setTimeout(()=>$('go').focus({preventScroll:true}))});return b}));
-  const r=T=='run';$('bi').src=`img/${r?'deflect':'clue'}.webp`;$('bt').textContent=r?'Deflect':'Clue';$('bs').textContent=r?L.undoSwap:S.gone.length>1?L.clueMax:L.clueTap;$('b').disabled=r?!S.old:S.gone.length>1;
+  $('bs').textContent=S.gone.length>1?L.clueMax:L.clueTap;$('b').disabled=S.gone.length>1;
   $('snd').textContent=sound?L.soundOn:L.soundOff;$('undo').disabled=!back.length;$('tl').hidden=T!='done'&&!(T=='ask'&&!back.length);$('go').textContent=d?L.next:L.go;store.set('goose-q3',{S,back})}
 const step=f=>()=>{back.push(copy(S));f();render()};
-const arm=x=>{end=Date.now()+1e3*(x+SCRAMBLE[0]+Math.random()*(SCRAMBLE[1]-SCRAMBLE[0]));tick=0};
+const arm=()=>{end=Date.now()+1e3*(SCRAMBLE[0]+Math.random()*(SCRAMBLE[1]-SCRAMBLE[0]));tick=0};
 $('go').onclick=()=>{
   if(S.stage=='done'){S=draw();back=[];render();scrollTo(0,0)}
-  else step(()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}awake();S.stage='run';arm(0)})()};
+  else step(()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}awake();S.stage='run';arm()})()};
 setInterval(()=>{if(S?.stage!='run')return;if(Date.now()>=end){S.stage='honk';back=[];honk();$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),1300);render()}else if(++tick%5==0)tone(900,0,.04,.08,'square')},100);
-$('a').onclick=()=>{const o={q:S.q,order:S.order};S={...draw(),stage:'run',old:o};arm(READ);render()};
-$('b').onclick=()=>{if(S.stage=='run'){const o={q:S.q,order:S.order};Object.assign(S,S.old,{old:o});arm(READ);render()}
-  else step(()=>{const w=[1,2,3].filter(o=>!S.gone.includes(o));S.gone.push(w[Math.random()*w.length|0])})()};
+// Slow phase, after the honk: a Swap brings a fresh question, so Clues already used are lost
+$('a').onclick=step(()=>{S={...draw(),stage:'honk'}});
+$('b').onclick=step(()=>{const w=[1,2,3].filter(o=>!S.gone.includes(o));S.gone.push(w[Math.random()*w.length|0])});
 $('undo').onclick=()=>{S=back.pop();render()};$('snd').onclick=()=>{sound=!sound;store.set('goose-sound',sound);render()};
 
 /* ---- tie-break ---- */
