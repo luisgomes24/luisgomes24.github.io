@@ -42,23 +42,25 @@ const honk=()=>{for(const t of[0,.32]){tone(440,t,.26,.35,'sawtooth');tone(335,t
 const awake=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch{}};
 const say=(b,t)=>{const x=document.createElement('b');x.textContent=b;$('say').replaceChildren(...(b?[x]:[]),t)};
 function render(){const q=S.q,M=L.mood,T=S.stage,d=T=='done',win=d&&S.sel===0;$('play').className='view '+T;$('q').textContent=q[1];$('q').classList.toggle('long',q[1].length>75);
-  $('mood').src=`img/${T=='honk'?'swap':T=='run'?'target':d?(win?'clue':'deflect'):'steal'}.webp`;
+  $('mood').src=`img/${T=='honk'?'swap':T=='run'?'target':d?(win?'clue':'deflect'):'steal'}.svg`;
   if(T=='honk')say(...M.honk);else if(T=='run')say(...M.run);else if(d)say(...(win?M.win:M.lose));else say(q[0],M.ask);
   $('opts').replaceChildren(...S.order.map((o,k)=>{const b=document.createElement('button'),g=S.gone.includes(o),l=document.createElement('b'),t=document.createElement('span'),e=document.createElement('em');
     l.textContent='ABCD'[k];t.textContent=q[2+o];e.textContent=d&&!o?L.correct:d&&o==S.sel?L.chosen:'';b.append(l,t,e);
     b.className=d&&!o?'ok':d&&o==S.sel?'no':g?'gone':'';b.disabled=g||T!='honk';
     b.onclick=step(()=>{S.sel=o;S.stage='done';setTimeout(()=>$('go').focus({preventScroll:true}))});return b}));
-  $('bs').textContent=S.gone.length>1?L.clueMax:L.clueTap;$('b').disabled=S.gone.length>1;
-  $('snd').textContent=sound?L.soundOn:L.soundOff;$('undo').disabled=!back.length;$('tl').hidden=T!='done'&&!(T=='ask'&&!back.length);$('go').textContent=d?L.next:L.go;store.set('goose-q3',{S,back})}
-const step=f=>()=>{back.push(copy(S));f();render()};
+  $('bs').textContent=S.gone.length?L.clueMax:L.clueTap;$('a').disabled=$('b').disabled=S.gone.length>0;$('c').disabled=!S.redo&&!back.length;$('cs').textContent=S.redo?L.cardBack:L.cancel;
+  $('snd').textContent=sound?L.soundOn:L.soundOff;$('undo').disabled=!back.length||T=='honk';$('tl').hidden=T!='done'&&!(T=='ask'&&!back.length);$('go').textContent=d?L.next:L.go;store.set('goose-q3',{S,back})}
+const step=f=>()=>{back.push(copy(S));delete S.redo;f();render()};
 const arm=()=>{end=Date.now()+1e3*(SCRAMBLE[0]+Math.random()*(SCRAMBLE[1]-SCRAMBLE[0]));tick=0};
 $('go').onclick=()=>{
   if(S.stage=='done'){S=draw();back=[];render();scrollTo(0,0)}
   else step(()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}awake();S.stage='run';arm()})()};
 setInterval(()=>{if(S?.stage!='run')return;if(Date.now()>=end){S.stage='honk';back=[];honk();$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),1300);render()}else if(++tick%5==0)tone(900,0,.04,.08,'square')},100);
-// Slow phase, after the honk: a Swap brings a fresh question, so Clues already used are lost
+// Slow phase, after the honk: one card per player, and whoever answers plays last. So a Clue is always the final card.
 $('a').onclick=step(()=>{S={...draw(),stage:'honk'}});
 $('b').onclick=step(()=>{const w=[1,2,3].filter(o=>!S.gone.includes(o));S.gone.push(w[Math.random()*w.length|0])});
+// Deflect cancels the last card, even after it was tapped. A second Deflect brings that card back.
+$('c').onclick=()=>{if(S.redo){const r=S.redo;delete S.redo;back.push(S);S=r}else{const r=S;S=back.pop();S.redo=r}render()};
 $('undo').onclick=()=>{S=back.pop();render()};$('snd').onclick=()=>{sound=!sound;store.set('goose-sound',sound);render()};
 
 /* ---- tie-break ---- */
@@ -70,7 +72,7 @@ function tie(){const pt=lang=='pt',[n,ue,up,qe,qp]=T1,u=pt?up:ue,x=document.crea
 $('tgo').onclick=()=>{if(shown)drawB();else shown=true;tie()};
 
 /* ---- cards ---- */
-const deck=()=>{$('deck').innerHTML=CARDS.map(([k,n,g,c,x],i)=>{const[w,t]=L.cardText[i];return`<article class="gc" style="--c:${c}"><div><div><h2>${n}</h2><small>${w}</small></div><div class="art"><img src="img/${k}.webp" alt=""></div><strong>${g}</strong><p>${t}</p><small style="margin-top:auto">${L.deck(x)}</small></div></article>`}).join('')};deck();
+const deck=()=>{$('deck').innerHTML=CARDS.map(([k,n,g,c,x],i)=>{const[w,t]=L.cardText[i];return`<article class="gc" style="--c:${c}"><div><div><h2>${n}</h2><small>${w}</small></div><div class="art"><img src="img/${k}.svg" alt=""></div><strong>${g}</strong><p>${t}</p><small style="margin-top:auto">${L.deck(x)}</small></div></article>`}).join('')};deck();
 $('dots').innerHTML=CARDS.map((c,i)=>`<button aria-label="${c[1]}" aria-current="${!i}"><i></i></button>`).join('');
 const dots=[...$('dots').children],goTo=i=>{const d=$('deck'),c=d.children[i];d.scrollTo({left:c.offsetLeft-d.offsetLeft-(d.clientWidth-c.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 let at=0;dots.forEach((b,i)=>b.onclick=()=>goTo(i));
@@ -91,11 +93,14 @@ function speak(){L=lang=='pt'?PT:EN;document.documentElement.lang=lang=='pt'?'pt
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.l==lang)return;lang=b.dataset.l;store.set('goose-lang',lang);speak();S=draw();back=[];render()});
 
 /* ---- menu and views ---- */
-$('rays').innerHTML=Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30} 200 380)" d="M200 380L120-700h160z"/>`).join('');
+$('rays').innerHTML=Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M0 0L-178-2400h356z"/>`).join('');
+// The rays spread from the goose, wherever the screen size puts it
+function aim(){const h=$('hero').getBoundingClientRect(),m=$('aim').parentNode.getScreenCTM();if(!h.height||!m)return;const p=new DOMPoint(h.x+h.width/2,h.y+h.height*.55).matrixTransform(m.inverse());$('aim').setAttribute('transform',`translate(${p.x} ${p.y})`)}
+addEventListener('resize',aim);document.fonts?.ready.then(aim);
 function route(){const v=['play','cards','rules','tie'].includes(location.hash.slice(1))?location.hash.slice(1):'menu';
   for(const x of['menu','play','cards','rules','tie'])$(x).hidden=x!=v;
   if(v!='play'&&S.stage=='run'){S.stage='ask';back=[];render()}
-  if(v=='play')awake();if(v=='tie'){if(!T1)drawB();tie()}scrollTo(0,0)}
+  if(v=='menu')aim();if(v=='play')awake();if(v=='tie'){if(!T1)drawB();tie()}scrollTo(0,0)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('play').hidden)awake()});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,back}));
 const start=d=>{const o=d?.S?.stage?d:store.get('goose-q3'),s=o?.S;if(s&&['ask','run','honk','done'].includes(s.stage)&&s.gone&&s.lang==lang&&s.q?.length==6){S=s;back=o.back||[];if(s.stage=='run'){S.stage='ask';back=[]}}else S=draw();speak();render();route();topUp();addEventListener('hashchange',route)};
