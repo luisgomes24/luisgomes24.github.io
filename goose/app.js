@@ -45,12 +45,12 @@ const awake=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.
 const say=(b,t)=>{const x=document.createElement('b');x.textContent=b;$('say').replaceChildren(...(b?[x]:[]),t)};
 function render(){const q=S.q,M=L.mood,T=S.stage,d=T=='done',late=d&&S.sel===-1,win=d&&S.sel===0;$('play').className='view '+T;$('q').textContent=T=='ask'?L.ready:q[1];$('q').classList.toggle('long',T!='ask'&&q[1].length>75);
   $('mood').src=`img/${T=='run'?'target':d?(win?'clue':'deflect'):'steal'}.svg`;
-  if(T=='ask')say(...M.ask);else if(T=='run')say(...M.run);else if(T=='answer')say(...M.answer);else if(d)say(...(win?M.win:late?M.late:M.lose));else say(q[0],M.read);
+  if(T=='ask')say(...M.ask);else if(T=='run')say(...M.run);else if(T=='answer')say(...M.answer);else if(d)say(...(win?M.win:late?M.late:M.lose));else if(S.then=='answer')say(...M.readNew);else say(q[0],M.read);
   $('opts').replaceChildren(...S.order.map((o,k)=>{const b=document.createElement('button'),g=S.gone.includes(o),l=document.createElement('b'),t=document.createElement('span'),e=document.createElement('em');
     l.textContent='ABCD'[k];t.textContent=q[2+o];e.textContent=d&&!o?L.correct:d&&o==S.sel?L.chosen:'';b.append(l,t,e);
     b.className=d&&!o?'ok':d&&o==S.sel?'no':g?'gone':'';b.disabled=g||T!='answer';
     b.onclick=step(()=>{back[back.length-1].left=end-Date.now();S.sel=o;S.stage='done';setTimeout(()=>$('go').focus({preventScroll:true}))});return b}));
-  $('bs').textContent=S.gone.length>1?L.clueMax:L.clueTap;$('b').disabled=S.gone.length>1;
+  $('as').textContent=T=='run'&&S.swap?L.swapSet:L.swapNew;$('a').disabled=T=='run'&&!!S.swap;$('bs').textContent=S.gone.length>1?L.clueMax:L.clueTap;$('b').disabled=S.gone.length>1;
   $('snd').textContent=sound?L.soundOn:L.soundOff;$('undo').disabled=!back.length;$('tl').hidden=T!='done'&&!(T=='ask'&&!back.length);$('go').textContent=d?L.next:T=='read'?L.skip:L.go;store.set('goose-q3',{S,back})}
 const early=()=>S.stage=='answer'&&end-Date.now()>ANSWER*1e3; // ignore taps meant for the screen before the honk
 const step=f=>()=>{if(early())return;back.push(copy(S));f();render()};
@@ -58,10 +58,10 @@ const arm=()=>{end=Date.now()+1e3*(SCRAMBLE[0]+Math.random()*(SCRAMBLE[1]-SCRAMB
 const clock=ms=>{end=Date.now()+ms;tick=0;count()};
 const count=()=>{const r=S.stage=='read',all=r?READ:ANSWER,s=Math.min(all,Math.max(0,(end-Date.now())/1e3)),e=$('sec');e.textContent=Math.ceil(s);e.style.setProperty('--p',s/all);e.classList.toggle('hurry',!r&&s<=5)};
 // Every new question gets time to be read. S.then says what follows: 'run' (hidden timer) or 'answer' (Swap after the honk)
-const read=()=>{S.stage='read';clock(READ*1e3)};
+const read=(wait=0)=>{S.stage='read';clock(wait+READ*1e3)};
 const readDone=()=>{S.stage=S.then;if(S.stage=='run')arm();else clock(ANSWER*1e3);render()};
 // Leaving the question pauses the answer clock
-const pause=()=>{if(S.stage=='read')S.left=1;else if(S.stage=='run'){S.stage='ask';back=[]}else if(S.stage=='answer'&&!S.left)S.left=Math.max(1e3,end-Date.now())};
+const pause=()=>{if(S.stage=='read')S.left=1;else if(S.stage=='run'){S.stage='ask';delete S.swap;back=[]}else if(S.stage=='answer'&&!S.left)S.left=Math.max(1e3,end-Date.now())};
 const resume=()=>{if(S.stage=='read'&&S.left){delete S.left;read()}else if(S.stage=='answer'&&S.left){clock(S.left);delete S.left}};
 $('go').onclick=()=>{
   // The button to skip the reading appears where "Next question" was, so ignore a double tap
@@ -72,11 +72,11 @@ setInterval(()=>{
   if(S?.stage=='read'){if(S.left)return;count();if(Date.now()>=end)readDone();return}
   if(S?.stage=='answer'){if(S.left)return;count();
     if(Date.now()>=end){S.stage='done';S.sel=-1;back=[];tone(180,0,.5,.3,'square');render()}else if(++tick%10==0&&end-Date.now()<5e3)tone(900,0,.04,.08,'square');return}
-  if(S?.stage!='run')return;if(Date.now()>=end){S.stage='answer';back=[];clock(FLASH+ANSWER*1e3);honk();$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),FLASH);render()}else if(++tick%5==0)tone(900,0,.04,.08,'square')},100);
-// A Swap changes the question at once. After the time to read it, the timer that was running starts again: the hidden one before the honk, the answer clock after it.
-$('a').onclick=step(()=>{const T=S.stage;if(T=='answer')back[back.length-1].left=Math.max(1e3,end-Date.now());S={...draw(),then:T};read()});
+  if(S?.stage!='run')return;if(Date.now()>=end){back=[];if(S.swap){S={...draw(),then:'answer'};read(FLASH)}else{S.stage='answer';clock(FLASH+ANSWER*1e3)}honk();$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),FLASH);render()}else if(++tick%5==0)tone(900,0,.04,.08,'square')},100);
+// Before the honk a Swap is blind: play goes on, and the new question only appears at the honk, with time to read it. After the honk it appears at once, and the answer clock starts again once it is read.
+$('a').onclick=step(()=>{if(S.stage=='run'){S.swap=true;return}back[back.length-1].left=Math.max(1e3,end-Date.now());S={...draw(),then:'answer'};read()});
 $('b').onclick=step(()=>{const w=[1,2,3].filter(o=>!S.gone.includes(o));S.gone.push(w[Math.random()*w.length|0])});
-$('undo').onclick=()=>{S=back.pop();if(S.stage=='run')arm();else resume();render()};$('snd').onclick=()=>{sound=!sound;store.set('goose-sound',sound);render()};
+$('undo').onclick=()=>{S=back.pop();resume();render()};$('snd').onclick=()=>{sound=!sound;store.set('goose-sound',sound);render()};
 
 /* ---- tie-break ---- */
 let T1=null,shown=false,usedB=store.get('goose-bonus')||[];
