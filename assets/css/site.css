@@ -125,7 +125,12 @@ table { border-collapse: collapse; width: 100%; line-height: 1.4; } th, td { tex
   .pin { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 2rem; } .pin ol { gap: 0; } .pin li { grid-area: 1 / 1; opacity: 0; }
 }
 @media (max-width: 640px) {
+  h1 { font-size: min(3.5rem, 12.3vw); }
   .home { grid-template-columns: 1fr; } .home img { width: 120px; grid-row: 1; border-radius: 22px; } .places li { grid-template-columns: 64px 1fr; gap: 1.1rem; padding: 1.2rem; } .places img { width: 64px; height: 64px; }
   .bar { grid-template-columns: 1fr 3.6rem; gap: .2rem .8rem; padding: .45rem 0; } .bar span { grid-column: 1 / -1; } .sketch text { font-size: 24px; } .top nav { gap: .2rem 1.2rem; }
 }
+@media (max-height: 560px) and (orientation: landscape) { /* phones held sideways: drawing beside one step at a time */
+  .pin { grid-template-columns: 1.5fr 1fr; gap: 2rem; align-content: center; } .pin svg { max-height: 88vh; } .pin ol { gap: 0; } .pin li { grid-area: 1 / 1; opacity: 0; }
+}
+@media (scripting: none) { .story { height: auto; margin-top: 0; padding-block: 2rem; } .pin { position: static; height: auto; } .pin li { opacity: 1; grid-area: auto; } .pin ol { gap: 1.6rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar b, .draw, [data-in], .pin li { transition: none; } }

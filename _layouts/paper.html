@@ -28,7 +28,7 @@ layout: default
 
   <section class="sec wrap" id="cite">
     <h2>Cite</h2>
-    <pre class="src" id="bib" tabindex="0">@{% if page.pub contains "reprint" %}misc{% else %}inproceedings{% endif %}{gomes{{ pd }}{{ page.art | remove: "-" }},
+    <pre class="src" id="bib" tabindex="0">@{% if page.pub contains "reprint" %}misc{% else %}inproceedings{% endif %}{{ "{" }}{{ page.authors[0] | split: " " | last | downcase }}{{ pd }}{{ page.art | remove: "-" }},
   title  = {{ '{' }}{{ page.title }}},
   author = {{ '{' }}{{ page.authors | join: " and " }}},
 {% if page.pub contains "reprint" %}  note   = {{ '{' }}{{ page.pub }}},{% else %}  booktitle = {{ '{' }}{{ page.pub }}},{% endif %}
