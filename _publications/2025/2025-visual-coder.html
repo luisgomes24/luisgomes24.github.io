@@ -81,7 +81,7 @@ abstract: >-
 
 <script>
 (() => {
-  // name, [left, top, right, bottom] in % of the photo, generated text, generated code, ok?, verdict
+  // name, [left, top, right, bottom] in % of the photo, generated text, generated code, verdict
   const parts = [
     ["The train.csv table", [20, 20, 60, 56], "Load the training data from a CSV file using pandas.", "import pandas as pd\ndata = pd.read_csv('train.csv')", "Correct, including the file name."],
     ["Male and female to 0 and 1", [72, 42, 99, 78], "Convert the 'Sex' column to numerical values: males to 0 and females to 1.", "data['Sex'] = data['Sex'].map({'male': 0, 'female': 1})", "Correct, including which value maps to which number."],

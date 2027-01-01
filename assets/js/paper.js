@@ -13,6 +13,12 @@ for (const story of document.querySelectorAll(".story")) {
   update();
 }
 document.querySelector("[data-copy]")?.addEventListener("click", async (e) => {
-  await navigator.clipboard.writeText(document.getElementById("bib").textContent);
-  e.target.textContent = "Copied";
+  const button = e.target, bib = document.getElementById("bib");
+  try {
+    await navigator.clipboard.writeText(bib.textContent);
+    button.textContent = "Copied";
+  } catch { // clipboard blocked: select the entry so the reader can copy it
+    getSelection().selectAllChildren(bib);
+    button.textContent = "Selected, now copy it";
+  }
 });
