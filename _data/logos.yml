@@ -1,0 +1,7 @@
+cmu: { name: Carnegie Mellon University, src: /assets/images/badges/cmu.png }
+uporto: { name: University of Porto, src: /assets/images/badges/uporto.png }
+smu: { name: Singapore Management University, src: /assets/images/badges/smu.png }
+uminho: { name: University of Minho, src: /assets/images/badges/uminho.png }
+ist: { name: Instituto Superior Técnico, src: /assets/images/badges/ist.png }
+hubs: { name: Hubs, src: /assets/images/badges/hubs.png }
+fashable: { name: Fashable, src: /assets/images/badges/fashable.png }

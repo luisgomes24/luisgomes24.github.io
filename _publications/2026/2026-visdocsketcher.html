@@ -1,0 +1,127 @@
+---
+title:          "VisDocSketcher: Towards Scalable Visual Documentation with Agentic Systems"
+date:           2025-09-15 00:01:00 +0000
+selected:       true
+group:          evals
+built:          "Five LLM agents with LangGraph"
+pub:            "arXiv preprint"
+pub_date:       "2025"
+authors:
+  - Luís F. Gomes
+  - Xin Zhou
+  - David Lo
+  - Rui Abreu
+paper_url: /assets/papers/visdocsketcher.pdf
+links:
+  arXiv: https://arxiv.org/abs/2509.11942
+short:          "VisDocSketcher"
+art:            visdocsketcher
+permalink:      /research/visdocsketcher/
+venue:          "arXiv, 2025"
+finding: >-
+  Five LLM agents generate a diagram from a Jupyter notebook. A second method scores the diagram without needing a reference drawing.
+image:          /assets/images/figures/visdocsketcher-example.webp
+tint:           "#8bdcaa"
+deep:           "#0b7a41"
+logos:          [cmu, smu, uporto]
+affil:          "Carnegie Mellon University, Singapore Management University, University of Porto"
+story:
+  - ["Unfamiliar code", "A diagram helps developers understand it, but drawing one by hand takes time."]
+  - ["Five agents share the work", "One supervises. The others analyse the code, draw the diagram, repair it and add small plots."]
+  - ["They produce a diagram", "74.4% of the diagrams for 1,000 larger notebooks rendered without errors."]
+  - ["AutoSketchEval scores it", "It writes new code from the diagram and compares that code with the original."]
+stats:
+  - ["74.4%", "of 1,000 larger notebooks gave a valid diagram"]
+  - ["0.87 to 1.00", "AUC when separating matching diagrams from random ones"]
+  - ["59.3%", "of comparisons won against a single agent"]
+abstract: >-
+  Visual documentation is an effective tool for reducing the cognitive barrier developers face when understanding unfamiliar code, enabling more intuitive comprehension. Compared to textual documentation, it provides a higher-level understanding of the system structure and data flow. Developers usually prefer visual representations over lengthy textual descriptions for large software systems. Visual documentation is both difficult to produce and challenging to evaluate. Manually creating it is time-consuming, and currently, no existing approach can automatically generate high-level visual documentation directly from code. Its evaluation is often subjective, making it difficult to standardize and automate. To address these challenges, this paper presents the first exploration of using agentic LLM systems to automatically generate visual documentation. We introduce VisDocSketcher, the first agent-based approach that combines static analysis with LLM agents to identify key elements in the code and produce corresponding visual representations. We propose a novel evaluation framework, AutoSketchEval, for assessing the quality of generated visual documentation using code-level metrics. […] Our evaluation framework can reliably distinguish high-quality (code-aligned) visual documentation from low-quality (non-aligned) ones, achieving an AUC exceeding 0.87. Our work lays the foundation for future research on automated visual documentation by introducing practical tools that not only generate valid visual representations but also reliably assess their quality.
+---
+
+<section class="sec wrap wide">
+  <h2>Demo</h2>
+  <p>What each agent produces for a short notebook that analyses advertising spend and sales.</p>
+  <div class="demo" id="agents">
+    <div class="seg" role="group" aria-label="Agents"></div>
+    <p class="say" aria-live="polite"></p>
+    <div data-out></div>
+    <p class="note">The final diagram is VisDocSketcher output (Figure 1 in the paper). The intermediate files are shortened reconstructions written for this page.</p>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>Scoring a diagram</h2>
+  <p>There is no single correct diagram of a program to compare against. Our method, AutoSketchEval, generates code from the diagram and compares it with the original code. A diagram that kept the important information produces similar code.</p>
+  <p>To test the method, we paired human-made diagrams with their own notebook and with a random one, and measured how well the score separated the two.</p>
+  <div class="chart">
+    {% include bar.html label="CodeBERTScore F1" value=1.0 max=1 show="1.000" %}
+    {% include bar.html label="CodeBERTScore precision" value=1.0 max=1 show="1.000" %}
+    {% include bar.html label="CodeBLEU" value=0.978 max=1 show="0.978" %}
+    {% include bar.html label="CodeBLEU data flow" value=0.871 max=1 show="0.871" %}
+    <p class="note">AUC by code-similarity metric. 0.5 is chance.</p>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>Results</h2>
+  <p>Compared with a baseline that fills in a template from the notebook's structure.</p>
+  <div class="chart">
+    <div class="key"><span>VisDocSketcher</span><span class="grey">Template</span></div>
+    {% assign rows = "CodeBERTScore F1,0.836,0.753|CodeBERTScore precision,0.863,0.784|CodeBLEU,0.333,0.177|CodeBLEU data flow,0.342,0.125" | split: "|" %}
+    {% for m in rows %}{% assign v = m | split: "," %}{% assign a = v[1] %}{% assign b = v[2] %}
+    <p class="bar sub-head">{{ v[0] }}</p>
+    {% include bar.html label="VisDocSketcher" value=a max=1 %}
+    {% include bar.html label="Template" value=b max=1 color="grey" %}
+    {% endfor %}
+    <p class="note">Mean similarity between the original code and the code generated from the diagram.</p>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>Five agents or one</h2>
+  <p>The five agents beat a single agent in 59.3% of comparisons, but took 93 seconds per notebook instead of 8. On 1,000 larger notebooks, 74.4% of their diagrams rendered without errors, against 84.9% for the single agent. Quality dropped for both as notebooks got longer.</p>
+</section>
+
+<script>
+(() => {
+  const code = (s) => { const p = document.createElement("pre"); p.className = "src"; p.tabIndex = 0; p.textContent = s; return p; };
+  const agents = [
+    ["Supervisor", "Assigns work to the other agents and repeats a step if the result is not good enough.",
+      () => code(`Request: draw Advertising.ipynb
+
+1. analyser   read the notebook
+2. sketcher   draw a first version
+3. repair     make sure it renders
+4. visuals    make it easy to read`)],
+    ["Analyser", "Uses static analysis to record where data comes from and where it goes.",
+      () => code(`source      Advertising.csv -> data
+variables   data -> a (TV), b (Sales), c (Radio), d (Newspaper)
+derived     data -> corr
+outputs     histogram(a), jointplot(a, b), histogram(c),
+            histogram(d), heatmap(corr)`)],
+    ["Sketcher", "Writes a first diagram in Mermaid, a text format for diagrams.",
+      () => code(`flowchart TD
+  csv[CSV File: Advertising.csv] -->|Read CSV| data[DataFrame: data]
+  data -->|Extract Column TV| a[Variable: a]
+  a -->|Histogram| h1[TV Histogram (Expenditures)]
+  data -->|Calculate Correlation| corr[Matrix: corr]
+  corr -->|Heatmap| hm[Correlation Heatmap]`)],
+    ["Repair", "Checks the Mermaid syntax and fixes it. Here, brackets inside a label would stop the diagram from rendering.",
+      () => code(`- a -->|Histogram| h1[TV Histogram (Expenditures)]
++ a -->|Histogram| h1["TV Expenditures Histogram"]
+
+valid Mermaid: yes`)],
+    ["Visuals", "Adds colour, icons and small example plots.",
+      () => { const i = new Image(); i.src = "/assets/images/figures/visdocsketcher-example.webp"; i.alt = "Finished sketch: a CSV file feeds a data frame, which feeds four variables and a correlation matrix, each leading to a small plot"; i.width = 1568; i.height = 1084; return i; }],
+  ];
+  const root = document.getElementById("agents"), seg = root.querySelector(".seg");
+  agents.forEach(([n], i) => seg.insertAdjacentHTML("beforeend", `<button type="button" data-i="${i}">${i + 1}. ${n}</button>`));
+  const pick = (i) => {
+    seg.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+    root.querySelector(".say").textContent = agents[i][1];
+    root.querySelector("[data-out]").replaceChildren(agents[i][2]());
+  };
+  seg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pick(+b.dataset.i); });
+  pick(0);
+})();
+</script>

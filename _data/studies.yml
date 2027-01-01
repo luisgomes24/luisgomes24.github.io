@@ -1,0 +1,29 @@
+# The "Studies and evaluations" section on the home page. Every number is from the linked paper.
+- question: Do developers catch more mistakes in AI-written code with a diagram?
+  result: "67% vs 29%"
+  label: of reviews found both planted mistakes, with a diagram and with text
+  method: Within-subjects experiment with 26 developers in a counterbalanced order, analysed with a Wilcoxon test and mixed-effects models.
+  limit: Two short notebooks, and only people with machine learning experience in the main analysis.
+  url: /research/jupyterdraw/
+  paper: JupyterDraw
+- question: Do LLM judges agree with people as much as people agree with each other?
+  result: "2 of 3 tasks"
+  label: where the judge came close to human agreement
+  method: Cohen's kappa between every pair of human annotators, compared with kappa between the judge and each annotator. Xin Zhou led this work.
+  limit: For code summaries the judge scored 1.9 and people 15.5 (kappa × 100), so it should not replace them there.
+  url: /research/se-jury/
+  paper: SE-Jury
+- question: How do you score a diagram when there is no correct answer?
+  result: "0.87 to 1.00"
+  label: AUC when separating matching diagrams from random ones
+  method: Generate code from the diagram, compare it with the original code, and test the score on human-made diagrams first.
+  limit: Scores fell as notebooks got longer.
+  url: /research/visdocsketcher/
+  paper: VisDocSketcher
+- question: Can an LLM grade code generated from a sketch?
+  result: "93% and 78%"
+  label: of its grades matched ours, for structure and for detail
+  method: We graded a sample of notebooks by hand and compared. The sketches came from think-aloud sessions and interviews with 19 participants.
+  limit: The judge is less reliable on detail, so we report the two scores separately.
+  url: /research/visual-code-assistant/
+  paper: Visual Code Assistant

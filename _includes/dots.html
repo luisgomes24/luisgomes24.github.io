@@ -1,0 +1,2 @@
+{%- comment -%} total, on, label, show, optional: color {%- endcomment -%}
+<div class="dots {{ include.color }}"><p><strong>{{ include.show }}</strong> {{ include.label }}</p><div role="img" aria-label="{{ include.on }} of {{ include.total }}">{% for i in (1..include.total) %}<i{% if i <= include.on %} class="on"{% endif %}></i>{% endfor %}</div></div>

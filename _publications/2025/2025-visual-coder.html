@@ -1,0 +1,107 @@
+---
+title:          "An Exploratory Study of ML Sketches and Visual Code Assistants"
+date:           2025-05-01 00:01:00 +0000
+selected:       true
+group:          people
+built:          "VS Code extension"
+pub:            "International Conference on Software Engineering (ICSE)"
+pub_date:       "2025"
+core:           "A*"
+authors:
+  - Luís F. Gomes
+  - Jonathan Aldrich
+  - Rui Abreu
+  - Vincent Hellendoorn
+paper_url: /assets/papers/ml-sketches-icse25.pdf
+links:
+  arXiv: https://arxiv.org/abs/2412.13386
+  Artifacts: https://zenodo.org/doi/10.5281/zenodo.13184028
+short:          "Visual Code Assistant"
+art:            visual-code-assistant
+permalink:      /research/visual-code-assistant/
+venue:          "ICSE 2025"
+finding: >-
+  A study of how developers sketch machine learning workflows, and a VS Code tool that turns those sketches into notebooks. GPT-4o got 79% of the planned structure right.
+image:          /assets/images/figures/visual-code-assistant.webp
+tint:           "#ffcc5c"
+deep:           "#1d4ed8"
+logos:          [cmu, uporto]
+affil:          "Carnegie Mellon University, University of Porto, INESC-ID"
+story:
+  - ["Sketch the workflow", "19 data scientists sketched a machine learning workflow, for 9 minutes on average."]
+  - ["Send a photo to the model", "The tool runs inside VS Code and passes the sketch to a multimodal model."]
+  - ["Get a notebook", "The model turns each step of the sketch into text and code."]
+  - ["Check it against the sketch", "GPT-4o met 79% of the criteria for structure and 36% for detail."]
+stats:
+  - ["19", "data scientists"]
+  - ["79%", "of the planned structure right with GPT-4o"]
+  - ["49%", "fewer lines left to write"]
+abstract: >-
+  This paper explores the integration of Visual Code Assistants in Integrated Development Environments (IDEs). In Software Engineering, whiteboard sketching is often the initial step before coding, serving as a crucial collaboration tool for developers. Previous studies have investigated patterns in SE sketches and how they are used in practice, yet methods for directly using these sketches for code generation remain limited. The emergence of visually-equipped large language models presents an opportunity to bridge this gap, which is the focus of our research. In this paper, we built a first prototype of a Visual Code Assistant to get user feedback regarding in-IDE sketch-to-code tools. We conduct an experiment with 19 data scientists, most of whom regularly sketch as part of their job. We investigate developers’ mental models by analyzing patterns commonly observed in their sketches when developing an ML workflow. Analysis indicates that diagrams were the preferred organizational component (52.6%), often accompanied by lists (42.1%) and numbered points (36.8%). Our tool converts their sketches into a Python notebook by querying an LLM. We use an LLM-as-judge setup to score the quality of the generated code, finding that even brief sketching can effectively generate useful code outlines. We also find a positive correlation between sketch time and the quality of the generated code. We conclude the study by conducting extensive interviews to assess the tool’s usefulness, explore potential use cases, and understand developers’ needs. As noted by participants, promising applications for these assistants include education, prototyping, and collaborative settings. Our findings signal promise for the next generation of Code Assistants to integrate visual information, both to improve code generation and to better leverage developers’ existing sketching practices.
+---
+
+<section class="sec wrap wide">
+  <h2>Demo</h2>
+  <p>A participant sketched this workflow for predicting survival on the Titanic, and the tool generated a notebook from the photo. Select a part of the sketch to see its code.</p>
+  <div class="demo" id="vca">
+    <div class="seg" role="group" aria-label="Parts of the sketch"></div>
+    <div class="two">
+      <div class="shot"><img src="/assets/images/figures/whiteboard.webp" width="926" height="748" alt="Photo of a whiteboard with a hand-drawn table named train.csv, arrows to a histogram, a mapping from sex to numbers, and a split"></div>
+      <div class="cells" aria-live="polite"></div>
+    </div>
+    <p class="note">Sketch and generated cells from Figure 1 of the paper.</p>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>Results</h2>
+  <p>We scored notebooks generated from the sketches of 19 participants. Structure measures whether the main steps are there. Detail measures whether each step does what the sketch asked. The differences between models were not statistically significant.</p>
+  <div class="chart">
+    <div class="key"><span>Structure</span><span class="grey">Detail</span></div>
+    {% assign models = "GPT-4o,79,36|Claude 3.5 Sonnet,71,33|Gemini 1.5 Pro,68,26" | split: "|" %}
+    {% for m in models %}{% assign v = m | split: "," %}{% assign a = v[1] | plus: 0 %}{% assign b = v[2] | plus: 0 %}
+    <p class="bar sub-head">{{ v[0] }}</p>
+    {% include bar.html label="Structure" value=a max=100 %}
+    {% include bar.html label="Detail" value=b max=100 color="grey" %}
+    {% endfor %}
+    <p class="note">Percentage of criteria met, graded by an LLM. It matched manual grading in 92.6% of cases for structure and 78.3% for detail.</p>
+  </div>
+  <p style="margin-top:2rem">Participants sketched for 9 minutes on average. Starting from the generated notebook reduced the lines they had to write by 49%.</p>
+</section>
+
+<section class="sec wrap">
+  <h2>How participants sketched</h2>
+  <p>Participants could use any format. Nearly all of them wanted to show the order of the steps, and almost half went back to the sketch while coding.</p>
+  <div class="chart">
+    {% include bar.html label="Diagrams" value=52.6 max=100 show="52.6%" %}
+    {% include bar.html label="Lists" value=42.1 max=100 show="42.1%" %}
+    {% include bar.html label="Numbered steps" value=36.8 max=100 show="36.8%" %}
+    {% include bar.html label="Free-form" value=10 max=100 show="10%" %}
+    <p class="note">Share of 19 sketches. A sketch can combine formats.</p>
+  </div>
+</section>
+
+<script>
+(() => {
+  // name, [left, top, right, bottom] in % of the photo, generated text, generated code, verdict
+  const parts = [
+    ["The train.csv table", [20, 20, 60, 56], "Load the training data from a CSV file using pandas.", "import pandas as pd\ndata = pd.read_csv('train.csv')", "Correct, including the file name."],
+    ["Male and female to 0 and 1", [72, 42, 99, 78], "Convert the 'Sex' column to numerical values: males to 0 and females to 1.", "data['Sex'] = data['Sex'].map({'male': 0, 'female': 1})", "Correct, including which value maps to which number."],
+    ["The histogram", [57, 21, 94, 43], "Plot histograms of the 'Survived' column grouped by the 'Sex' column.", "data.hist(column='Survived', by='Sex')", "Partly correct. It generated a histogram, but the participant had drawn one of ages."],
+    ["The split", [40, 53, 69, 88], "Split the data into training and test sets, with 20% of the data used for testing.", "from sklearn.model_selection import train_test_split\nX = data.drop('Survived', axis=1)\ny = data['Survived']\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, random_state=42)", "Partly correct. It separated the Survived column as drawn, but added a train and test split that is not in the sketch."],
+  ];
+  const root = document.getElementById("vca"), shot = root.querySelector(".shot"), seg = root.querySelector(".seg"), out = root.querySelector(".cells");
+  parts.forEach(([name, r], i) => {
+    seg.insertAdjacentHTML("beforeend", `<button type="button" data-i="${i}">${name}</button>`);
+    shot.insertAdjacentHTML("beforeend", `<button type="button" class="spot" data-i="${i}" tabindex="-1" aria-label="${name}" style="left:${r[0]}%;top:${r[1]}%;width:${r[2] - r[0]}%;height:${r[3] - r[1]}%"></button>`);
+  });
+  const pick = (i) => {
+    const [, , text, code, verdict] = parts[i];
+    root.querySelectorAll("[data-i]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.i == i));
+    out.innerHTML = `<p>${text}</p><pre class="src"></pre><p>${verdict}</p>`;
+    out.querySelector("pre").textContent = code;
+  };
+  root.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) pick(b.dataset.i); });
+  pick(0);
+})();
+</script>

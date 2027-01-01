@@ -1,0 +1,9 @@
+<svg class="sketch" viewBox="0 0 760 400" data-scene="{{ include.scene | default: 4 }}" aria-hidden="true"><g><path class="pen" d="M6 352H754"/>
+<use href="#whiteboard" x="16" y="124" width="310" height="228"/><text x="170" y="108">sketch</text>
+<g data-in="1 2"><use href="#dev" x="396" y="124" width="120" height="230"/></g>
+<g data-in="2 3 4"><use href="#page" x="596" y="150" width="130" height="170"/><text x="661" y="134">code</text></g>
+<g data-in="2"><path class="pen draw" pathLength="1" d="M520 236H584"/><path class="tips" d="M520 236H584"/></g>
+<g data-in="3 4"><use href="#bot" x="404" y="212" width="116" height="138"/></g>
+<g data-in="3"><path class="pen draw" pathLength="1" d="M336 250H390M534 250H584"/><path class="tips" d="M336 250H390"/><path class="tips" d="M534 250H584"/></g>
+<g data-in="4"><path class="hand draw" pathLength="1" d="M228 92Q440 -30 640 98M622 92L642 100L642 78M244 74L226 94L250 96"/><text x="440" y="66">linked</text></g>
+</g></svg>

@@ -1,0 +1,115 @@
+---
+title:          "Distress Detection in Road Pavements Using Neural Networks"
+date:           2021-06-01 00:01:00 +0000
+selected:       false
+pub:            "International Conference on Distributed Computing and Artificial Intelligence (DCAI)"
+pub_date:       "2021"
+authors:
+  - Luís F. Gomes
+  - César Analide
+  - Elisabete Freitas
+paper_url: /assets/papers/pavement-dcai21.pdf
+links:
+  DOI: https://doi.org/10.1007/978-3-030-86887-1_14
+short:          "Road distress detection"
+art:            road-distress
+permalink:      /research/road-distress/
+venue:          "DCAI 2021"
+finding: >-
+  Autoencoders trained only on photos of undamaged road flag damage by how badly they reconstruct it.
+image:          /assets/images/figures/road-crack-2.webp
+tint:           "#b3cdd4"
+deep:           "#c2410c"
+logos:          [uminho]
+affil:          "University of Minho"
+story:
+  - ["Learn from undamaged road", "An autoencoder compresses a photo and rebuilds it."]
+  - ["Show it a cracked road", "It has only seen undamaged road, so it rebuilds the crack badly."]
+  - ["Compare the two", "A large difference between the photo and the rebuilt version signals damage."]
+stats:
+  - ["94%", "accuracy for an autoencoder with a threshold set on labelled photos"]
+  - ["81%", "when the threshold is set on undamaged road only"]
+  - ["400", "photos"]
+abstract: >-
+  Combining Computer Vision (CV) and Anomaly Detection (AD), there is a convergence of methodologies using convolutional layers in AD architectures, which we consider an innovation in the field. The main goal of this work is to present different Artificial Neural Networks (ANN) architectures, applying them to distress detection in road pavements and comparing the results obtained in each approach. The experimented methods for AD in images include a binary classifier as a baseline, an Autoencoder (AE) and a Variational Autoencoder (VAE). Supervised and unsupervised practises are also compared, proving their utility in scenarios where there is no labelled data available. Using the VAE model in a supervised setting, it presents an excellent distinction between good and bad pavement. When labelled data is not available, using the AE model and the distribution of similarities of good pavement reconstructions to calculate the threshold is the best option with accuracy and precision above 94%. The development of these models shows that it is possible to develop an alternative solution to reduce operating costs compared to expensive commercial systems and to improve the usability compared to conventional methods of classifying road surfaces.
+---
+
+<section class="sec wrap wide">
+  <h2>Demo</h2>
+  <p>Cracks are usually darker than the asphalt around them. Before training, we smoothed each photo to remove texture and turned the darkest areas black. Move the slider to change the threshold.</p>
+  <div class="demo" id="roads">
+    <label for="dark">Threshold: <output>38</output>% brightness</label>
+    <input type="range" id="dark" min="15" max="70" value="38">
+    <div class="roads"></div>
+    <p class="say" aria-live="polite"></p>
+    <p class="note">Runs in your browser on photos from the paper. It uses a box blur where the paper used a bilateral filter. Photos: Asphalt Crack Dataset, Balaji et al., 2019.</p>
+  </div>
+</section>
+
+<section class="sec wrap">
+  <h2>Results</h2>
+  <p>An autoencoder compresses an image and reconstructs it. Trained only on undamaged road, it reconstructs cracks badly, and the size of the error signals damage.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Model</th><th>Threshold set with</th><th class="n">Accuracy</th><th class="n">Precision</th><th class="n">Recall</th></tr></thead>
+    <tbody>
+      <tr><td>Image classifier</td><td>Labelled photos</td><td class="n">0.91</td><td class="n">0.97</td><td class="n">0.85</td></tr>
+      <tr><td>Autoencoder</td><td>Labelled photos</td><td class="n">0.94</td><td class="n">0.94</td><td class="n">0.94</td></tr>
+      <tr><td>Autoencoder</td><td>Undamaged road only</td><td class="n">0.81</td><td class="n">1.00</td><td class="n">0.62</td></tr>
+      <tr><td>Variational autoencoder</td><td>Labelled photos</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td></tr>
+      <tr><td>Variational autoencoder</td><td>Undamaged road only</td><td class="n">0.72</td><td class="n">1.00</td><td class="n">0.44</td></tr>
+    </tbody>
+  </table></div>
+  <p>The test set was small: 20% of 400 photos.</p>
+</section>
+
+<script>
+(() => {
+  const N = 240, root = document.getElementById("roads"), input = root.querySelector("input"), box = root.querySelector(".roads"), say = root.querySelector(".say");
+  const photos = [["road-good-1", "Undamaged"], ["road-good-2", "Undamaged"], ["road-crack-1", "Cracked"], ["road-crack-2", "Cracked"]].map(([f, truth], i) => {
+    box.insertAdjacentHTML("beforeend", `<div><canvas width="${N}" height="${N}" role="img" aria-label="Road photo ${i + 1}, ${truth.toLowerCase()}"></canvas><p><strong>${truth} road</strong><span></span></p></div>`);
+    return { f, el: box.lastElementChild };
+  });
+  const blur = (g, r) => { // box blur, rows then columns
+    for (const [step, line] of [[1, N], [N, 1]]) {
+      const o = new Float32Array(g.length);
+      for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) {
+        let s = 0, c = 0;
+        for (let k = Math.max(0, b - r); k <= Math.min(N - 1, b + r); k++) (s += g[a * line + k * step]), c++;
+        o[a * line + b * step] = s / c;
+      }
+      g = o;
+    }
+    return g;
+  };
+  function render() {
+    const limit = input.value / 100;
+    root.querySelector("output").textContent = input.value;
+    const share = photos.map((p) => {
+      if (!p.grey) return 0;
+      const ctx = p.el.querySelector("canvas").getContext("2d"), img = ctx.createImageData(N, N);
+      let dark = 0;
+      p.grey.forEach((v, i) => { const x = v < limit ? (dark++, 0) : v * 255; img.data.set([x, x, x, 255], i * 4); });
+      ctx.putImageData(img, 0, 0);
+      const s = Math.round((dark / p.grey.length) * 100);
+      p.el.querySelector("span").textContent = `${s}% black`;
+      return s;
+    });
+    if (!photos.every((p) => p.grey)) return;
+    const good = Math.max(share[0], share[1]), bad = Math.min(share[2], share[3]);
+    say.textContent = bad >= 3 && good < 1 ? "Only the damaged roads are marked." : good >= 1 ? "Undamaged road is being marked." : "At least one crack is missed.";
+  }
+  photos.forEach((p) => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement("canvas"); c.width = c.height = N;
+      const x = c.getContext("2d"); x.drawImage(im, 0, 0, N, N);
+      const d = x.getImageData(0, 0, N, N).data, g = new Float32Array(N * N);
+      for (let i = 0; i < g.length; i++) g[i] = (0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]) / 255;
+      p.grey = blur(blur(g, 2), 2);
+      render();
+    };
+    im.src = `/assets/images/figures/${p.f}.webp`;
+  });
+  input.addEventListener("input", render);
+})();
+</script>

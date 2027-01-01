@@ -1,39 +1,60 @@
 ---
 layout: default
-title : Homepage
-navbar_title: Home
 ---
+{% assign d = site.data.profile %}
+<header class="home wrap">
+  <div>
+    <h1>Luís F. Gomes</h1>
+    <p class="intro">I build tools that help developers work with AI models, and I run studies to find out whether the tools help. I also test how well LLM judges agree with people.</p>
+    <p class="intro">I finished my PhD in software engineering in 2026 at Carnegie Mellon University and the University of Porto. I'm looking for a role in human-AI interaction, model evaluation or developer tools.</p>
+    <p class="actions"><a class="btn" href="{{ d.cv | relative_url }}">Read my CV</a><a class="btn light" href="mailto:{{ d.email }}">Email</a>{% for l in d.links %}<a class="btn light" href="{{ l.url }}">{{ l.name }}</a>{% endfor %}</p>
+  </div>
+  <img src="{{ '/assets/images/photos/portrait-small.webp' | relative_url }}" alt="Luís F. Gomes" width="320" height="320">
+</header>
 
-<div class="row">
-    <div class="col-lg-3 col-md-4">
-        {% include widgets/profile_card_mini.html %}
-    </div>
-    <div class="col-lg-9 col-md-8">
+<section class="band wrap" id="research">
+  <h2>Research</h2>
+  {% assign pubs = site.publications | sort: "date" | reverse %}
+  <h3 class="group">How people work with AI models</h3>
+  <div class="tiles">{% for p in pubs %}{% if p.group == "people" %}{% include tile.html p=p %}{% endif %}{% endfor %}</div>
+  <h3 class="group">How to evaluate what models produce</h3>
+  <div class="tiles pair">{% for p in pubs %}{% if p.group == "evals" %}{% include tile.html p=p %}{% endif %}{% endfor %}</div>
+  <p class="more"><a href="/research/">All {{ pubs.size }} papers</a></p>
+</section>
 
-        {% include widgets/profile_card_bio_only.html %}
+<section class="band wrap" id="studies">
+  <h2>Studies and evaluations</h2>
+  <div class="studies">{% for i in site.data.studies %}
+    <article>
+      <h3>{{ i.question }}</h3>
+      <p class="result"><strong>{{ i.result }}</strong>{{ i.label }}</p>
+      <div><p>{{ i.method }}</p><p class="limit">{{ i.limit }}</p><p><a href="{{ i.url | relative_url }}">{{ i.paper }}</a></p></div>
+    </article>{% endfor %}
+  </div>
+</section>
 
-        <!-- Debugging widgets -->
-        {% include widgets/debug_repo_name.html %}
-        {% include widgets/debug_url.html %}
+<section class="band wrap" id="teaching">
+  <h2>Teaching</h2>
+  <p class="lead">I was a teaching assistant for three courses over four semesters, at Carnegie Mellon and the University of Porto.</p>
+  <div class="courses">{% for c in d.teaching %}{% assign logo = site.data.logos[c.logo] %}
+    <article>
+      <header><img src="{{ logo.src | relative_url }}" alt="" loading="lazy"><p>{{ c.where }}<br>{{ c.when }}</p></header>
+      <div><h3>{{ c.name }}</h3><p>{{ c.text }}</p>{% if c.url %}<p><a href="{{ c.url }}">Course website</a></p>{% endif %}</div>
+      <dl>{% for t in c.topics %}<div><dt>{{ t[0] }}</dt><dd>{{ t[1] }}</dd></div>{% endfor %}</dl>
+    </article>{% endfor %}
+  </div>
+</section>
 
-        {% if site.data.display.homepage.show_experience %}
-            {% include widgets/experience_card.html %}
-        {% endif %}
-
-        {% if site.data.display.homepage.show_news %}
-        {% assign count_news = site.news | size %}
-        {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
-        {% endif %}
-        {% endif %}
-
-        {% if site.data.display.homepage.show_selected_publications %}
-        {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-        {%
-        include widgets/publication_card.html
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Publications'
-        %}
-        {% endif %}
-    </div>
-</div>
+<section class="band wrap" id="experience">
+  <h2>Experience</h2>
+  {% include places.html items=d.experience %}
+</section>
+<section class="band wrap">
+  <h2>Education</h2>
+  {% include places.html items=d.education %}
+</section>
+<section class="band wrap three">
+  <div><h2>News</h2><ul class="list">{% assign news = site.news | sort: "date" | reverse %}{% for n in news %}<li><time>{{ n.date | date: "%b %Y" }}</time><p>{{ n.title }}</p></li>{% endfor %}</ul></div>
+  <div><h2>Awards</h2><ul class="list">{% for i in d.awards %}<li><time>{{ i.date }}</time><p>{{ i.name }}</p></li>{% endfor %}</ul></div>
+  <div><h2>Service</h2><ul class="list">{% for i in d.service %}<li><time>{{ i.date }}</time><p>{{ i.name }}</p></li>{% endfor %}</ul></div>
+</section>

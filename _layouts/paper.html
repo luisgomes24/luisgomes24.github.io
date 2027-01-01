@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{% assign pd = page.pub_date | append: "" %}{% assign n = page.story | size %}
+<article class="paper">
+  <header class="opening"><div class="wrap">
+    <h1>{{ page.short }}</h1>
+    <p class="sub">{{ page.title }}</p>
+    <div class="credits">
+      <div><p>{% include authors.html authors=page.authors %}</p><p>{{ page.affil }}</p></div>
+      <div><p>{{ page.pub }}, {{ pd }}{% if page.core %} (CORE {{ page.core }}){% endif %}{{ page.pub_post }}</p>{% if page.built %}<p>Built: {{ page.built }}</p>{% endif %}
+      <p class="actions"><a class="btn" href="{{ page.paper_url | relative_url }}">Read the paper</a>{% for link in page.links %}<a class="btn light" href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}<a class="btn light" href="#cite">Cite</a></p></div>
+    </div>
+  </div></header>
+
+  <section class="story" style="--n:{{ n }}" aria-label="The paper in {{ n }} steps">
+    <div class="pin wrap">
+      {% include art/{{ page.art }}.svg scene=1 %}
+      <ol>{% for s in page.story %}<li{% if forloop.first %} class="on"{% endif %}><h2>{{ s[0] }}</h2><p>{{ s[1] }}</p></li>{% endfor %}</ol>
+    </div>
+  </section>
+
+  {% if page.stats %}<section class="wrap stats">{% for s in page.stats %}<p><strong>{{ s[0] }}</strong>{{ s[1] }}</p>{% endfor %}</section>{% endif %}
+
+  {{ content }}
+
+  <section class="sec wrap"><h2>Abstract</h2><p>{{ page.abstract }}</p></section>
+
+  <section class="sec wrap" id="cite">
+    <h2>Cite</h2>
+    <pre class="src" id="bib" tabindex="0">@{% if page.pub contains "reprint" %}misc{% else %}inproceedings{% endif %}{{ "{" }}{{ page.authors[0] | split: " " | last | downcase }}{{ pd }}{{ page.art | remove: "-" }},
+  title  = {{ '{' }}{{ page.title }}},
+  author = {{ '{' }}{{ page.authors | join: " and " }}},
+{% if page.pub contains "reprint" %}  note   = {{ '{' }}{{ page.pub }}},{% else %}  booktitle = {{ '{' }}{{ page.pub }}},{% endif %}
+  year   = {{ '{' }}{{ pd }}}
+}</pre>
+    <p><button type="button" data-copy>Copy BibTeX</button></p>
+  </section>
+
+  {% assign pubs = site.publications | sort: "date" | reverse %}
+  {% for p in pubs %}{% if p.url == page.url %}{% assign i = forloop.index %}{% endif %}{% endfor %}
+  {% assign next = pubs[i] | default: pubs[0] %}
+  <nav class="next" aria-label="Next paper" style="--tint:{{ next.tint }}"><a class="wrap" href="{{ next.url | relative_url }}"><span>Next paper</span><strong>{{ next.short }}</strong></a></nav>
+</article>
+<script src="{{ '/assets/js/paper.js' | relative_url }}"></script>
