@@ -8,7 +8,7 @@ layout: default
     <p class="sub">{{ page.title }}</p>
     <div class="credits">
       <div><p>{% include authors.html authors=page.authors %}</p><p>{{ page.affil }}</p></div>
-      <div><p>{{ page.pub }}, {{ pd }}{% if page.core %} (CORE {{ page.core }}){% endif %}{{ page.pub_post }}</p>
+      <div><p>{{ page.pub }}, {{ pd }}{% if page.core %} (CORE {{ page.core }}){% endif %}{{ page.pub_post }}</p>{% if page.built %}<p>Built: {{ page.built }}</p>{% endif %}
       <p class="actions"><a class="btn" href="{{ page.paper_url | relative_url }}">Read the paper</a>{% for link in page.links %}<a class="btn light" href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}<a class="btn light" href="#cite">Cite</a></p></div>
     </div>
   </div></header>

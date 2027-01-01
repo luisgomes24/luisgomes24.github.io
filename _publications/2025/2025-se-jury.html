@@ -2,6 +2,7 @@
 title:          "SE-Jury: An LLM-as-Ensemble-Judge Metric for Narrowing the Gap with Human Evaluation in SE"
 date:           2025-11-16 00:01:00 +0000
 selected:       true
+group:          evals
 pub:            "International Conference on Automated Software Engineering (ASE)"
 pub_date:       "2025"
 core:           "A*"
@@ -72,7 +73,17 @@ abstract: >-
 <section class="sec wrap">
   <h2>Agreement with people</h2>
   <p>For program repair, SE-Jury agreed with human annotators about as much as they agreed with each other. For code generation it came close. For code summarisation, people agreed with each other much more than with SE-Jury, so it should not replace them there.</p>
-  <p>Selecting a subset of judges costs about half as much as running all five.</p>
+  <div class="chart">
+    <div class="key"><span>SE-Jury with people</span><span class="grey">People with each other</span></div>
+    {% assign rows = "Code generation (Card2Code),41.9,30.5|Code generation (CoNaLa),16.7,25.7|Code summarisation,1.9,15.5" | split: "|" %}
+    {% for m in rows %}{% assign v = m | split: "," %}{% assign a = v[1] %}{% assign b = v[2] %}
+    <p class="bar sub-head">{{ v[0] }}</p>
+    {% include bar.html label="SE-Jury" value=a max=50 %}
+    {% include bar.html label="People" value=b max=50 color="grey" %}
+    {% endfor %}
+    <p class="note">Mean Cohen's kappa over pairs of raters, times 100. Bars end at 50. The paper shows program repair only as a plot, so it has no bar here.</p>
+  </div>
+  <p style="margin-top:1.4rem">Selecting a subset of judges costs about half as much as running all five.</p>
 </section>
 
 <script>

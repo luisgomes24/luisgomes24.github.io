@@ -2,6 +2,8 @@
 title:          "“Bring the image back!” An Empirical Study of Visual Summaries in Code Review"
 date:           2026-08-03 00:01:00 +0000
 selected:       true
+group:          people
+built:          "MCP server that runs inside AI assistants"
 pub:            "Preprint"
 pub_post:       ", under review"
 pub_date:       "2026"
@@ -77,6 +79,18 @@ abstract: >-
     {% include bar.html label="Text" value=40 max=100 show="40%" color="grey" %}
     <p class="note">Share of errors found. p = 0.008 for the first comparison and p = 0.069 for the second.</p>
   </div>
+</section>
+
+<section class="sec wrap">
+  <h2>Study design</h2>
+  <p>Each participant reviewed one notebook with a diagram and one with text, and we varied the order across four groups. The text was derived from the diagram, so both had the same steps at the same level of detail. Participants decided whether each notebook was ready to deploy. They were told it might or might not contain problems.</p>
+  <p>The result held in a mixed-effects model that accounts for the notebook and the order: 0.5 more errors found per review with the diagram. 13 participants found more errors with the diagram, 9 found the same number and 2 found fewer.</p>
+</section>
+
+<section class="sec wrap">
+  <h2>When developers trusted the diagram</h2>
+  <p>Eight participants said the diagram is useful only if it matches the code, and that they still check. Five preferred text. Eleven said they would use diagrams in their own work.</p>
+  <p>The most common request was a link from each part of the diagram to its code, which would make checking faster.</p>
 </section>
 
 <section class="sec wrap">

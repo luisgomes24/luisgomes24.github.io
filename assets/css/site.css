@@ -40,6 +40,13 @@ button[aria-pressed="true"], .btn { background: var(--ink); color: #fff; } .btn:
 .tiles > :first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: center; } .tiles > :first-child h3 { font-size: clamp(2.2rem, 4vw, 3.3rem); }
 .more { margin-top: 1.6rem; font-weight: 600; }
 
+.group { margin: 2.6rem 0 1.2rem; } h2 + .group { margin-top: 0; } .tile p.built { margin-top: .1rem; }
+.pair > :first-child { grid-column: auto; display: flex; gap: 1.6rem; align-items: stretch; } .pair > :first-child h3 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); }
+
+/* Studies: question, result, method */
+.studies article { display: grid; grid-template-columns: 1.1fr 1fr 1.25fr; gap: 1.2rem 3rem; border-top: 2px solid var(--ink); padding-block: 1.8rem 2.4rem; } .studies h3 { font-size: 1.5rem; line-height: 1.15; }
+.studies .result { line-height: 1.4; } .studies .result strong { display: block; font: 700 clamp(2rem, 3.2vw, 2.7rem)/1 var(--head); letter-spacing: -.03em; color: var(--deep); margin-bottom: .5rem; } .studies p + p { margin-top: .6rem; } .studies .limit { color: var(--soft); }
+
 /* Teaching: the first course is the largest */
 .courses { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; } .courses article { background: var(--field); border-radius: 24px; padding: clamp(1.4rem, 2.6vw, 2.2rem); display: flex; flex-direction: column; gap: 1.5rem; }
 .courses header { display: flex; align-items: center; gap: 1rem; line-height: 1.4; } .courses header img { width: 60px; height: 60px; object-fit: contain; } .courses h3 { font-size: clamp(1.7rem, 2.8vw, 2.2rem); } .courses h3 + p { margin-top: .7rem; } .courses p + p { margin-top: .6rem; }
@@ -121,7 +128,7 @@ figure img { border: 1px solid var(--line); border-radius: 6px; width: 100%; } f
 table { border-collapse: collapse; width: 100%; line-height: 1.4; } th, td { text-align: left; padding: .8rem 1.2rem .8rem 0; border-bottom: 1px solid var(--line); vertical-align: top; } th { font-weight: 600; } td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; } .scroll { overflow-x: auto; }
 
 @media (max-width: 860px) {
-  .tiles, .courses, .places, .three, .two, .cols, .board, .credits { grid-template-columns: minmax(0, 1fr); } .tiles > :first-child { display: flex; gap: 1.6rem; align-items: stretch; } .roads { grid-template-columns: 1fr 1fr; } .sec, .band { padding-top: 4.5rem; }
+  .tiles, .courses, .places, .studies article, .three, .two, .cols, .board, .credits { grid-template-columns: minmax(0, 1fr); } .tiles > :first-child { display: flex; gap: 1.6rem; align-items: stretch; } .roads { grid-template-columns: 1fr 1fr; } .sec, .band { padding-top: 4.5rem; }
   .pin { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 2rem; } .pin ol { gap: 0; } .pin li { grid-area: 1 / 1; opacity: 0; }
 }
 @media (max-width: 640px) {

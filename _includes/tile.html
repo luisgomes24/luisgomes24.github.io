@@ -1,5 +1,5 @@
 {%- assign p = include.p -%}
 <a class="tile" href="{{ p.url | relative_url }}" style="--tint:{{ p.tint }};--deep:{{ p.deep }}">
   {% include art/{{ p.art }}.svg %}
-  <div><h3>{{ p.short }}</h3><p>{{ p.finding }}</p><p class="venue">{{ p.venue }}</p></div>
+  <div><h3>{{ p.short }}</h3><p>{{ p.finding }}</p><p class="venue">{{ p.venue }}</p>{% if p.built %}<p class="built">Built: {{ p.built }}</p>{% endif %}</div>
 </a>
